@@ -1,0 +1,1703 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-28T18:50:19.859Z",
+ "nextScanAt": "2026-12-29T18:50:19.859Z",
+ "intervalMinutes": 1440,
+ "degraded": false,
+ "index": {
+  "value": 19.5,
+  "weighted": 17.5,
+  "peak": 24.3,
+  "peakComponent": "markets",
+  "tier": "calm",
+  "delta24h": null
+ },
+ "config": {
+  "weights": {
+   "military": 0.35,
+   "markets": 0.25,
+   "advisories": 0.15,
+   "news": 0.15,
+   "finance": 0.1
+  },
+  "blend": {
+   "weighted": 0.7,
+   "peak": 0.3
+  },
+  "core": [
+   "military",
+   "markets",
+   "advisories"
+  ],
+  "tiers": [
+   {
+    "id": "calm",
+    "label": "平穩",
+    "en": "Calm",
+    "min": 0,
+    "max": 25,
+    "intervalMinutes": 1440
+   },
+   {
+    "id": "watch",
+    "label": "留意",
+    "en": "Watch",
+    "min": 25,
+    "max": 50,
+    "intervalMinutes": 360
+   },
+   {
+    "id": "elevated",
+    "label": "升溫",
+    "en": "Elevated",
+    "min": 50,
+    "max": 75,
+    "intervalMinutes": 60
+   },
+   {
+    "id": "severe",
+    "label": "緊繃",
+    "en": "Severe",
+    "min": 75,
+    "max": 100,
+    "intervalMinutes": 15
+   }
+  ],
+  "militaryRef": {
+   "aircraft": 80,
+   "crossing": 50,
+   "ships": 30
+  },
+  "marketMinDays": 30,
+  "marketFullScale": 0.5
+ },
+ "components": {
+  "military": {
+   "score": 9,
+   "weight": 0.35,
+   "stale": false,
+   "asOf": "2026-12-28",
+   "summary": "共機 0 架次（逾越中線 0）、共艦 6 艘、公務船 0 艘"
+  },
+  "markets": {
+   "score": 24.3,
+   "weight": 0.25,
+   "stale": false,
+   "summary": "5 個衝突相關市場，最高年化機率 17.4%（封鎖台灣）"
+  },
+  "advisories": {
+   "score": 0,
+   "weight": 0.15,
+   "stale": false,
+   "summary": "5 國皆維持最低警示等級"
+  },
+  "news": {
+   "score": 26.6,
+   "weight": 0.15,
+   "stale": false,
+   "summary": "近 24 小時 62 則標題，11 則含高強度用語、0 則提及軍演"
+  },
+  "finance": {
+   "score": 42.6,
+   "weight": 0.1,
+   "stale": false,
+   "summary": "加權指數 5 日 -0.59%、距 60 日高點 −23.65%；美元兌新台幣 5 日 -0.15%"
+  }
+ },
+ "pla": {
+  "latest": {
+   "id": 88580,
+   "date": "2026-12-28",
+   "aircraft": 0,
+   "crossing": 0,
+   "vessels": 6,
+   "official": 0,
+   "balloons": 0,
+   "url": "https://www.mnd.gov.tw/news/plaact/88580",
+   "score": 6
+  },
+  "avg7": {
+   "aircraft": 8.1,
+   "crossing": 5.7,
+   "vessels": 6,
+   "official": 2.6
+  },
+  "days": [
+   {
+    "id": 88388,
+    "date": "2026-12-02",
+    "aircraft": 7,
+    "crossing": 6,
+    "vessels": 8,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88388",
+    "score": 15.9
+   },
+   {
+    "id": 88392,
+    "date": "2026-12-03",
+    "aircraft": 7,
+    "crossing": 6,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88392",
+    "score": 14.9
+   },
+   {
+    "id": 88395,
+    "date": "2026-12-04",
+    "aircraft": 11,
+    "crossing": 10,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88395",
+    "score": 19.2
+   },
+   {
+    "id": 88398,
+    "date": "2026-12-05",
+    "aircraft": 23,
+    "crossing": 18,
+    "vessels": 9,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88398",
+    "score": 31.9
+   },
+   {
+    "id": 88400,
+    "date": "2026-12-06",
+    "aircraft": 2,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88400",
+    "score": 9.1
+   },
+   {
+    "id": 88402,
+    "date": "2026-12-07",
+    "aircraft": 3,
+    "crossing": 2,
+    "vessels": 6,
+    "official": 2,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88402",
+    "score": 10.7
+   },
+   {
+    "id": 88428,
+    "date": "2026-12-08",
+    "aircraft": 3,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 3,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88428",
+    "score": 11.7
+   },
+   {
+    "id": 88433,
+    "date": "2026-12-09",
+    "aircraft": 8,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 2,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88433",
+    "score": 13.5
+   },
+   {
+    "id": 88450,
+    "date": "2026-12-10",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 2,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88450",
+    "score": 9
+   },
+   {
+    "id": 88453,
+    "date": "2026-12-11",
+    "aircraft": 2,
+    "crossing": 0,
+    "vessels": 6,
+    "official": 2,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88453",
+    "score": 9.1
+   },
+   {
+    "id": 88456,
+    "date": "2026-12-12",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 2,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88456",
+    "score": 9
+   },
+   {
+    "id": 88459,
+    "date": "2026-12-13",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88459",
+    "score": 8
+   },
+   {
+    "id": 88461,
+    "date": "2026-12-14",
+    "aircraft": 3,
+    "crossing": 0,
+    "vessels": 6,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88461",
+    "score": 8.7
+   },
+   {
+    "id": 88464,
+    "date": "2026-12-15",
+    "aircraft": 3,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88464",
+    "score": 9.7
+   },
+   {
+    "id": 88489,
+    "date": "2026-12-16",
+    "aircraft": 2,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88489",
+    "score": 9.1
+   },
+   {
+    "id": 88495,
+    "date": "2026-12-17",
+    "aircraft": 3,
+    "crossing": 0,
+    "vessels": 7,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88495",
+    "score": 9.7
+   },
+   {
+    "id": 88498,
+    "date": "2026-12-18",
+    "aircraft": 3,
+    "crossing": 0,
+    "vessels": 6,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88498",
+    "score": 8.7
+   },
+   {
+    "id": 88507,
+    "date": "2026-12-19",
+    "aircraft": 2,
+    "crossing": 0,
+    "vessels": 5,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88507",
+    "score": 7.1
+   },
+   {
+    "id": 88510,
+    "date": "2026-12-20",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 5,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88510",
+    "score": 6
+   },
+   {
+    "id": 88518,
+    "date": "2026-12-21",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 5,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88518",
+    "score": 6
+   },
+   {
+    "id": 88533,
+    "date": "2026-12-22",
+    "aircraft": 9,
+    "crossing": 0,
+    "vessels": 6,
+    "official": 1,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88533",
+    "score": 12.1
+   },
+   {
+    "id": 88536,
+    "date": "2026-12-23",
+    "aircraft": 17,
+    "crossing": 14,
+    "vessels": 6,
+    "official": 0,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88536",
+    "score": 22.6
+   },
+   {
+    "id": 88548,
+    "date": "2026-12-24",
+    "aircraft": 23,
+    "crossing": 19,
+    "vessels": 6,
+    "official": 5,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88548",
+    "score": 33.4
+   },
+   {
+    "id": 88573,
+    "date": "2026-12-25",
+    "aircraft": 7,
+    "crossing": 7,
+    "vessels": 8,
+    "official": 5,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88573",
+    "score": 20.4
+   },
+   {
+    "id": 88576,
+    "date": "2026-12-26",
+    "aircraft": 1,
+    "crossing": 0,
+    "vessels": 5,
+    "official": 4,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88576",
+    "score": 9.6
+   },
+   {
+    "id": 88578,
+    "date": "2026-12-27",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 5,
+    "official": 3,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88578",
+    "score": 8
+   },
+   {
+    "id": 88580,
+    "date": "2026-12-28",
+    "aircraft": 0,
+    "crossing": 0,
+    "vessels": 6,
+    "official": 0,
+    "balloons": 0,
+    "url": "https://www.mnd.gov.tw/news/plaact/88580",
+    "score": 6
+   }
+  ]
+ },
+ "markets": [
+  {
+   "question": "China x Taiwan military clash before 2027?",
+   "kind": "兩岸軍事衝突",
+   "url": "https://polymarket.com/event/china-x-taiwan-military-clash-before-2027",
+   "yes": 0.02,
+   "change1d": null,
+   "change1w": 0.0135,
+   "volume": 3688765.758754,
+   "endDate": "2027-01-01T04:59:00.000Z",
+   "daysLeft": 3,
+   "p12": 0.07763184000000012,
+   "scored": false
+  },
+  {
+   "question": "Will China invade Taiwan by June 30, 2027?",
+   "kind": "入侵台灣",
+   "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
+   "yes": 0.059,
+   "change1d": 0.0185,
+   "change1w": 0.0165,
+   "volume": 742533.436542,
+   "endDate": "2027-07-01T03:59:00.000Z",
+   "daysLeft": 184,
+   "p12": 0.11341962407856365,
+   "scored": true
+  },
+  {
+   "question": "Will China blockade Taiwan by December 31, 2026?",
+   "kind": "封鎖台灣",
+   "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
+   "yes": 0.0035,
+   "change1d": 0.001,
+   "change1w": 0.0005,
+   "volume": 637002.959748,
+   "endDate": "2027-01-01T04:59:00.000Z",
+   "daysLeft": 3,
+   "p12": 0.013926671349937303,
+   "scored": false
+  },
+  {
+   "question": "Will China blockade Taiwan by December 31, 2027?",
+   "kind": "封鎖台灣",
+   "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
+   "yes": 0.175,
+   "change1d": null,
+   "change1w": 0.07,
+   "volume": 95561.238694,
+   "endDate": "2028-01-01T04:59:00.000Z",
+   "daysLeft": 368,
+   "p12": 0.17352427818682814,
+   "scored": true
+  },
+  {
+   "question": "Will China blockade Taiwan by June 30, 2027?",
+   "kind": "封鎖台灣",
+   "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
+   "yes": 0.075,
+   "change1d": 0.04,
+   "change1w": null,
+   "volume": 42489.608679,
+   "endDate": "2027-07-01T03:59:00.000Z",
+   "daysLeft": 184,
+   "p12": 0.1430128762214694,
+   "scored": true
+  }
+ ],
+ "advisories": [
+  {
+   "id": "us",
+   "country": "美國",
+   "agency": "國務院",
+   "level": 1,
+   "maxLevel": 4,
+   "severity": 0,
+   "label": "第 1 級：一般注意",
+   "updated": "2025-11-25T00:00:00.000Z",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html",
+   "stale": false
+  },
+  {
+   "id": "uk",
+   "country": "英國",
+   "agency": "外交部 FCDO",
+   "level": 0,
+   "maxLevel": 4,
+   "severity": 0,
+   "label": "無旅遊警告",
+   "updated": "2026-11-18T15:21:27.000Z",
+   "url": "https://www.gov.uk/foreign-travel-advice/taiwan",
+   "stale": false
+  },
+  {
+   "id": "ca",
+   "country": "加拿大",
+   "agency": "全球事務部",
+   "level": 1,
+   "maxLevel": 4,
+   "severity": 0,
+   "label": "採取一般安全防範",
+   "updated": "2026-11-06T13:04:55.000Z",
+   "url": "https://travel.gc.ca/destinations/taiwan",
+   "stale": false
+  },
+  {
+   "id": "jp",
+   "country": "日本",
+   "agency": "外務省",
+   "level": 0,
+   "maxLevel": 4,
+   "severity": 0,
+   "label": "未發布危險情報",
+   "updated": "2026-12-28T18:21:20.000Z",
+   "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
+   "stale": false
+  },
+  {
+   "id": "de",
+   "country": "德國",
+   "agency": "外交部",
+   "level": 0,
+   "maxLevel": 3,
+   "severity": 0,
+   "label": "無旅遊警告",
+   "updated": "2026-12-15T13:13:40.000Z",
+   "url": "https://www.auswaertiges-amt.de/de/service/laender/taiwan-node/taiwansicherheit-200896",
+   "stale": false
+  }
+ ],
+ "finance": {
+  "taiex": {
+   "last": 38040.02,
+   "asOf": "2026-12-24",
+   "change1d": 2.06,
+   "change5d": -0.59,
+   "drawdown60": 23.65,
+   "series": [
+    {
+     "d": "2026-09-29",
+     "c": 47631.961
+    },
+    {
+     "d": "2026-09-30",
+     "c": 47940.129
+    },
+    {
+     "d": "2026-10-01",
+     "c": 48353.488
+    },
+    {
+     "d": "2026-10-02",
+     "c": 48475.738
+    },
+    {
+     "d": "2026-10-05",
+     "c": 49712.039
+    },
+    {
+     "d": "2026-10-06",
+     "c": 49822.551
+    },
+    {
+     "d": "2026-10-07",
+     "c": 49806.371
+    },
+    {
+     "d": "2026-10-08",
+     "c": 49313.441
+    },
+    {
+     "d": "2026-10-12",
+     "c": 49301.961
+    },
+    {
+     "d": "2026-10-13",
+     "c": 48341.309
+    },
+    {
+     "d": "2026-10-14",
+     "c": 48625.828
+    },
+    {
+     "d": "2026-10-15",
+     "c": 46969.871
+    },
+    {
+     "d": "2026-10-16",
+     "c": 47111.262
+    },
+    {
+     "d": "2026-10-19",
+     "c": 46822.078
+    },
+    {
+     "d": "2026-10-20",
+     "c": 46292.93
+    },
+    {
+     "d": "2026-10-21",
+     "c": 46887.77
+    },
+    {
+     "d": "2026-10-22",
+     "c": 46041.43
+    },
+    {
+     "d": "2026-10-27",
+     "c": 46096.23
+    },
+    {
+     "d": "2026-10-28",
+     "c": 47035.578
+    },
+    {
+     "d": "2026-10-29",
+     "c": 46368.328
+    },
+    {
+     "d": "2026-10-30",
+     "c": 45211.828
+    },
+    {
+     "d": "2026-11-02",
+     "c": 44920.141
+    },
+    {
+     "d": "2026-11-03",
+     "c": 43307.539
+    },
+    {
+     "d": "2026-11-04",
+     "c": 42948.91
+    },
+    {
+     "d": "2026-11-05",
+     "c": 41574.719
+    },
+    {
+     "d": "2026-11-06",
+     "c": 39701.641
+    },
+    {
+     "d": "2026-11-09",
+     "c": 41661.699
+    },
+    {
+     "d": "2026-11-10",
+     "c": 42711.922
+    },
+    {
+     "d": "2026-11-11",
+     "c": 44257.148
+    },
+    {
+     "d": "2026-11-12",
+     "c": 43091.871
+    },
+    {
+     "d": "2026-11-13",
+     "c": 43675.121
+    },
+    {
+     "d": "2026-11-16",
+     "c": 41040.078
+    },
+    {
+     "d": "2026-11-17",
+     "c": 40092.109
+    },
+    {
+     "d": "2026-11-18",
+     "c": 40194.91
+    },
+    {
+     "d": "2026-11-19",
+     "c": 38426.891
+    },
+    {
+     "d": "2026-11-20",
+     "c": 36033.289
+    },
+    {
+     "d": "2026-11-23",
+     "c": 36811.891
+    },
+    {
+     "d": "2026-11-24",
+     "c": 40122.352
+    },
+    {
+     "d": "2026-11-25",
+     "c": 38195.43
+    },
+    {
+     "d": "2026-11-26",
+     "c": 39151.809
+    },
+    {
+     "d": "2026-11-27",
+     "c": 39308.078
+    },
+    {
+     "d": "2026-11-30",
+     "c": 41119.551
+    },
+    {
+     "d": "2026-12-01",
+     "c": 41540.039
+    },
+    {
+     "d": "2026-12-02",
+     "c": 41252.012
+    },
+    {
+     "d": "2026-12-03",
+     "c": 42043.09
+    },
+    {
+     "d": "2026-12-04",
+     "c": 40963.461
+    },
+    {
+     "d": "2026-12-07",
+     "c": 38886.281
+    },
+    {
+     "d": "2026-12-08",
+     "c": 38976.809
+    },
+    {
+     "d": "2026-12-09",
+     "c": 38633.289
+    },
+    {
+     "d": "2026-12-10",
+     "c": 38880.121
+    },
+    {
+     "d": "2026-12-11",
+     "c": 36814.391
+    },
+    {
+     "d": "2026-12-14",
+     "c": 37028.172
+    },
+    {
+     "d": "2026-12-15",
+     "c": 36102.059
+    },
+    {
+     "d": "2026-12-16",
+     "c": 36866.52
+    },
+    {
+     "d": "2026-12-17",
+     "c": 38267.23
+    },
+    {
+     "d": "2026-12-18",
+     "c": 38437.379
+    },
+    {
+     "d": "2026-12-21",
+     "c": 39520.691
+    },
+    {
+     "d": "2026-12-22",
+     "c": 38667.488
+    },
+    {
+     "d": "2026-12-23",
+     "c": 37271.129
+    },
+    {
+     "d": "2026-12-24",
+     "c": 38040.02
+    }
+   ],
+   "stale": false
+  },
+  "usdtwd": {
+   "last": 33.051,
+   "asOf": "2026-12-28",
+   "change1d": -0.01,
+   "change5d": -0.15,
+   "drawdown60": 0.42,
+   "series": [
+    {
+     "d": "2026-10-04",
+     "c": 31.834
+    },
+    {
+     "d": "2026-10-05",
+     "c": 31.751
+    },
+    {
+     "d": "2026-10-06",
+     "c": 31.777
+    },
+    {
+     "d": "2026-10-07",
+     "c": 31.848
+    },
+    {
+     "d": "2026-10-08",
+     "c": 31.925
+    },
+    {
+     "d": "2026-10-11",
+     "c": 31.916
+    },
+    {
+     "d": "2026-10-12",
+     "c": 31.928
+    },
+    {
+     "d": "2026-10-13",
+     "c": 32.105
+    },
+    {
+     "d": "2026-10-14",
+     "c": 32.19
+    },
+    {
+     "d": "2026-10-15",
+     "c": 32.327
+    },
+    {
+     "d": "2026-10-18",
+     "c": 32.387
+    },
+    {
+     "d": "2026-10-19",
+     "c": 32.48
+    },
+    {
+     "d": "2026-10-20",
+     "c": 32.578
+    },
+    {
+     "d": "2026-10-21",
+     "c": 32.366
+    },
+    {
+     "d": "2026-10-22",
+     "c": 32.597
+    },
+    {
+     "d": "2026-10-26",
+     "c": 32.571
+    },
+    {
+     "d": "2026-10-27",
+     "c": 32.535
+    },
+    {
+     "d": "2026-10-28",
+     "c": 32.425
+    },
+    {
+     "d": "2026-10-29",
+     "c": 32.383
+    },
+    {
+     "d": "2026-10-30",
+     "c": 32.567
+    },
+    {
+     "d": "2026-11-02",
+     "c": 32.606
+    },
+    {
+     "d": "2026-11-03",
+     "c": 32.585
+    },
+    {
+     "d": "2026-11-04",
+     "c": 32.733
+    },
+    {
+     "d": "2026-11-05",
+     "c": 32.821
+    },
+    {
+     "d": "2026-11-06",
+     "c": 33.109
+    },
+    {
+     "d": "2026-11-09",
+     "c": 32.76
+    },
+    {
+     "d": "2026-11-10",
+     "c": 32.789
+    },
+    {
+     "d": "2026-11-11",
+     "c": 32.954
+    },
+    {
+     "d": "2026-11-12",
+     "c": 32.862
+    },
+    {
+     "d": "2026-11-13",
+     "c": 32.939
+    },
+    {
+     "d": "2026-11-16",
+     "c": 32.876
+    },
+    {
+     "d": "2026-11-17",
+     "c": 32.963
+    },
+    {
+     "d": "2026-11-18",
+     "c": 32.911
+    },
+    {
+     "d": "2026-11-19",
+     "c": 32.93
+    },
+    {
+     "d": "2026-11-20",
+     "c": 33.026
+    },
+    {
+     "d": "2026-11-23",
+     "c": 32.955
+    },
+    {
+     "d": "2026-11-24",
+     "c": 32.848
+    },
+    {
+     "d": "2026-11-25",
+     "c": 32.921
+    },
+    {
+     "d": "2026-11-26",
+     "c": 33.189
+    },
+    {
+     "d": "2026-11-27",
+     "c": 32.918
+    },
+    {
+     "d": "2026-11-30",
+     "c": 32.987
+    },
+    {
+     "d": "2026-12-01",
+     "c": 32.873
+    },
+    {
+     "d": "2026-12-02",
+     "c": 32.901
+    },
+    {
+     "d": "2026-12-03",
+     "c": 32.963
+    },
+    {
+     "d": "2026-12-04",
+     "c": 32.918
+    },
+    {
+     "d": "2026-12-07",
+     "c": 33.04
+    },
+    {
+     "d": "2026-12-08",
+     "c": 32.965
+    },
+    {
+     "d": "2026-12-09",
+     "c": 32.961
+    },
+    {
+     "d": "2026-12-10",
+     "c": 32.999
+    },
+    {
+     "d": "2026-12-11",
+     "c": 33.037
+    },
+    {
+     "d": "2026-12-14",
+     "c": 33.044
+    },
+    {
+     "d": "2026-12-15",
+     "c": 33.055
+    },
+    {
+     "d": "2026-12-16",
+     "c": 33.104
+    },
+    {
+     "d": "2026-12-17",
+     "c": 33.067
+    },
+    {
+     "d": "2026-12-18",
+     "c": 33.099
+    },
+    {
+     "d": "2026-12-21",
+     "c": 33.104
+    },
+    {
+     "d": "2026-12-22",
+     "c": 33.016
+    },
+    {
+     "d": "2026-12-23",
+     "c": 33.078
+    },
+    {
+     "d": "2026-12-24",
+     "c": 33.054
+    },
+    {
+     "d": "2026-12-28",
+     "c": 33.051
+    }
+   ],
+   "stale": false
+  }
+ },
+ "news": {
+  "counts": {
+   "total": 62,
+   "high": 11,
+   "mid": 0,
+   "calming": 0
+  },
+  "headlines": [
+   {
+    "title": "A trader just placed a $10K bet on China invading Taiwan by 2027",
+    "source": "Quiver Quantitative",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNLVFWemVxRnNRNG1fU0dlVTQxS3hQWllrOHotNU1ZOXRmSU13VFZYZ1Yxc3lRVnA3bHUxczVQTVZzaUlpdTdRb1dwMGxsc1cyS1VZLXV1TzlOWTYxNWE1R0x6aVN4NEJWZnk3b2dadGNIWFhzTWJMV2MzbU13WGJRZXBnSjczMVBsdjdrUDlqU0ZraHpxTVNUNGdBejZIam55?oc=5",
+    "publishedAt": "2026-12-28T16:00:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Taiwan Fires Back After Trump Calls It Part of China in Chip Bill Row — ‘Taiwan Is Taiwan’ Warning Issued",
+    "source": "The Union Star",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbjJRRzRVQXd1S0hSN0ZoT2dIUS1LZVJxZEx4NWpKZzFQSUZTczNSSE4zWDVYM0ltSElCWE9Sb1JQakU0bEo3eE9raG4xLVU0TU8zd3psTlY3Y2g5b3B4Z3A5cmowRzZHdF94VmMxWU8tTzVyOUxhQzRrOThWWmtqczMzcVhUZU11TG5xb0JPalFObUFKVXQtVjctV09kTUQtSWhtVE54MGF1ZVREVmZQOHkxbFBkTVk4TDNLLVZPRC0wRFEtT3lQQXVMWQ?oc=5",
+    "publishedAt": "2026-12-28T15:54:14.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "China urges US to exercise prudence on Taiwan question",
+    "source": "KBC Digital",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUlFtVWpSZXdGTnBXbVZDS0pYdkFjUTA1ei1meTIxUTh3Y3lqZkhVZTNlZVV3UEVpZzktMUhtQzd6Yms1SkNBU2pySkRMWGdjcU9DbFJ6WHRXRHQ3SjhVS2c2SzRXZVRhdU1fZFFhNGxnNXpFbmdTLVJEUTN1Um5SMHhEcw?oc=5",
+    "publishedAt": "2026-12-28T13:40:41.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Ministry of National Defense Republic of China - World Wide Web - News Channel - MND News - Minister Koo: ROC Armed Forces to Engage Constru",
+    "source": "中華民國國防部- 全球資訊網",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5OZ3NvMmJPalpDemdRY0NMWHIwOWZQZE54R2wyV0lLZEVPSDJXRkVncjlteHNJZXpWX0NxTGR6WWdMSlRBa25IZFJyS3VuWlpDZHc?oc=5",
+    "publishedAt": "2026-12-28T13:33:53.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Taiwan Finds Chinese Submersible That May Be Linked to Reconnaissance Operations",
+    "source": "International Business Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fSzRTNERVNEJ3dDk5Vm1XZjJtU25LRnNfbk9SdFpHZHdzNXVlVVNKWGUxVEF5QU9WZFpWZUNyTFlWUmJ5NjZTamVrMUxzQjNjcG1ZTk5TTXVwRVhELWNId19sVnBkQWxwS1dBdE5n?oc=5",
+    "publishedAt": "2026-12-28T13:33:47.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普警告晶片出口管制恐引爆台海衝突 外交部駁錯誤言論 方恩格質疑台美關係「堅若磐石」？",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMinwRBVV95cUxNekNrenBGdENVMmhiN2hRdUtPelUyRUIwTmpibVZ5endlYjRuNmI4bVlfVHVzb0JOSXpLeWt6SUdmcG9NaHpDbDVUdXA5VzctVTMyQ2kxWnFCbzQtcUhMVTQ1ZVFfQ3hzMjBIaEtFaXVpd1kwSVZyVGE3SE1ybUUydW5GQjdveWswanZ2QVNJYXVQckxJRGRMUGVYLXZHajB5VEZQYzhQR2RsZHF0R1lyVThudU4zMEVvUmRUS0JIdVZ4QXVRU0h3WU91WUZQMFJsYmliWU1vdHI0UEJfR2dkYnBaZGZWc2RQZjJjV20ySFp6TkdaMGpIQy1xUVFhRUt5dWFHbWxaTEpNemFIU0xCVHptTi1ROFA0S1U3N0VuOGZNUjZMUzluX293S2xaVmg2QXQ3dXp6Nk0wNUxDdHlUY3l1dkZzUFdwMzFncTZLZFhjZ3ZMQlBHazJNS3dScEpVU3RudVFnYTM3d0VnTG9HWFZmMmVMak9qdFJTS0tBLUNPT2NPZlFSWDByeEpoWFd4bVdYYlg5Nnh4OFNCa2UyMUo3TjlxSE1fVG53a25SdXl5bVZHY3V2ZFNOOThvNHhvT3NnanNHY3pvdUhYSEh0eXhlWjNQdGtwSTB2eEtWczdyb09ZZm9VTGIwTXpvTHgySF9RRGp2WmVfZkJycjVJd0ZOS0g1NWFJeHl3VzI2WUMwU2YzOFo1YU93dlppUkE?oc=5",
+    "publishedAt": "2026-12-28T12:54:47.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Trump calls Taiwan part of China, and is met with pushback by the island",
+    "source": "NewsBreak: Local News & Alerts",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTzFmS3Q5UTVkekV0Qks3YTR3VWNOd0tjcHpKblctYUNZMWlTclpjZGdZMEpfSjlnRG10eVdCZmF0cllQSF9UdnJMSGJIXy1yMFdtczRlMVFTaEg5ZWE4WXZXMktyZjBWMlJfTkszREZDXzl5UHBvUnFqVS1HZ2NpUEdyQzJjbGpNMEpBRDNRem93cVJ6RGRTSzhDVUxOWjRQcTFOd2FuZ2Q4UHYzS3otU2VvNlVaZ0psVmt6UDhFVmFPRF9VdVE?oc=5",
+    "publishedAt": "2026-12-28T12:38:39.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "台灣離島澎湖 赫見中國水下載具卡廢漁網",
+    "source": "新唐人亞太電視台",
+    "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxNaXI1TUJ1Z1VHNENEZ0tLOTNkUXFtYXpmUDdaNUxjVXJZSUR2MXdzLXpOTE5WNTY2X1JZYUNYNVNVS21JZ2FBREwzeHQyLVB6VEhFdzZkSDJmMGYxT0d0dW5rdGlHM2w0MGpSLVJ2S3ZrT21pdmdvNWdzcDJyb0p6TVlLTUFkU3BlV0hHc19scnFmSjQwUzhzXzFqc2puNWMxaGFyRnkzN2U4dFJ6UFFmLXpkanhXZmNzQ1BwVVdoWUlrU1RfLUxyRE40WThfWE5BN3pRMDBKbUJLMHhNZzhWY1ZUeFpfMmRvR0VxM0NZdnBkcmwxd1lOalpFSml1dHVtdzlmMUh0UmN6ZENvQkw0OWZLSUZfRzJFNmlWdGx5QzF1VG9oREJhb1V0LUxnbm9KWDc0dXlSRms2N215UFNtamFB?oc=5",
+    "publishedAt": "2026-12-28T12:29:32.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普警告第三次世界大戰！提前甩鍋國會　台灣有事不關我的事？",
+    "source": "ETtoday新聞雲",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5mV0ZvRmR6VUJ1YXppU21ZYjJKclloVGU0YjNZVEdNVERsS2dxYmozbE9lZW5CRHlqSVlWQ0RLNi1pd0NZdmljcEpRUjI3em_SAU5BVV95cUxOT2dCZjg2NUZZZ1hBTzNoNnVwZjFfN0FiM0tTekxQajdyLXVJWVR1bHd1UmRpUXo0YXQ3a0U2U1MyYzZWaEYtZng4QUswWUE?oc=5",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "晶片管制導致台海戰爭？川普改口引發議論",
+    "source": "新唐人亞太電視台",
+    "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNZUxwdEtBRDFhVS1vZmRRdzJRZUs1SVZieHY1RXp4VzlBeTdJTWlialMxeTlVcllRdXUwZkJlc3JYZXFURlRmS2JvNkpfLUxPRTA3SFNHMkFFcUVTN1dpaGNDMmVHM0kyV0RmRHMxU2VlcWgySDdRbTh4NE9URUZEZC11c25TSi0yWG9QMHM3dloyd1pvRGNqRjItTC1nd1dMano4V0NFQ1U0dWVnTFpDeU9Ma29OT2s2eTNsUFRXY0RnclMtbkxIUnNyMkNnUVNLT0F4djJhTTJXbDlNRF93MG1oVVpqUXd5aEJDQlV5Wm9zdkd0M3EybVp2VThIQkFid2cwMDc0VFh0TndJeGRnbm9Mb3VzbHNULWNqRW5NejZ6OXhZcHFHU3E2dWg0Y0lmQU5JQmhzakE1aTdFM2thdmxqMmtVZlRpRVE?oc=5",
+    "publishedAt": "2026-12-28T10:57:12.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "新聞360》紅色統戰觸角滲透宮廟！2027共軍將攻台？學者全說了",
+    "source": "自由時報",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9WeGhvUHlwa0JkTHN0dTh3dmFKdHZSRHhGZld0eDFZR2hCM21ScEtnSmdpbzhOSXMxZDVtTFRGblhhWHVvQURibl9mXzVfY01pTXBEd0lqeXBncmc2SVpvQ05BRl9UZ9IBa0FVX3lxTE94WkxSSG1saGVRUEFsVFFoSXNycS1XbzUwNFZOcmxTTmFXMkN3VE1qUjBKMTZPdGViZnBacklxZUstNzZlRHU4eXJORTg2OTRDMXRLSXVVLVYzU0dtMWtsSEd1bkJqbG00TnI4?oc=5",
+    "publishedAt": "2026-12-28T10:56:23.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "12/28國際晚報｜台海封鎖台灣天然氣僅撐11天恐波及半導體、川普稱美軍F-35空襲古巴投32枚炸彈、新千歲機場暴雪3900人過夜| 國際中心| 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5QTDlBWnVPZ2Jiejc3b3J6Z2hEN3lDcmNWMlBhSDEwSmRkVUpLY21nbnpjZkg5MkRVeHFoWlozdS1zWGJTLVFMVlhmZUlCdw?oc=5",
+    "publishedAt": "2026-12-28T10:00:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "中國2027攻台？美情報分析「習近平明年不出兵」 關鍵原因曝光",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMi8AJBVV95cUxNSHdqbVBWR0hiWlVrQjNOc0ZQOFlTcGRzUktuWl9tR1pLNVJoS0RmdWl4RXlLUk5fdEFJZlFpTXVKSTBJTU1MRm5ISnpzcG5TZFYxVTdtbEwtVS1ISzgtN3FFSWl1eGs0TjQzcl9tSExseVNYeXdDN2xlRjJkTVNCaU5GQnI5SGJCaFl0RGNPd1V5UmtXSlEwYzFoMkh4Z3pBbDhQVHh5UHpldkVJMHB5Z09MRWlnNm5MZkg1QmdRN255c3Q2cFhtUWFKMUM1YlFibU45M2FDRU1qZ2NwZmZsUmZ4UW1Iam9nbXY3c1ZrZ21tc0FNOWNHN0lsNzJvdWtLemVmSWZqXzFMelFKSk50eEVyemZDLTZyc2tKWGdlbHRIYmRxaFhTdlZPWW5hTmhVb19BWFF3dkoyY1ZLbzNQZ3R5N2x4STRGTk54MEFJZFpGYThWV1JvQngxaGgyRWR3VnlkZ08xMTBmb3E0cFgydg?oc=5",
+    "publishedAt": "2026-12-28T09:47:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "川普一句「中國（台灣）」引爆台海危機！台灣3張王牌在手 美國棄台恐付出恐怖代價",
+    "source": "Yahoo股市",
+    "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOdnFyRXByUjBQaGxaSC1VVmxScXAtU0pycjdldWxMc28tX0dIM0IwTVEwOEZqS1ZzVktRX3RscTdiMG1NTmpnODVGQ3hhV0pteEQ4d3U4WnYxTktRYmtmSnNoV2N4TGhldFNyQzlUTE4zNDhyVUxSRWFwZ05sMGRuQmVlWC1qQWhYeVdMdk9JMXRvQU82bFIzLWNZVGNHOHpFOVBCOU1EMHNIQ0dFOUxjU1hheFpvMllTTXZJNEtKVG9tS0tpM3VaOXB5NWRmcDJvM05nd3Fib0FGNDJ0MUZDeFFDbnltcGM1emhXN2NlMF90aXZkRmhBUUkzVUk?oc=5",
+    "publishedAt": "2026-12-28T09:20:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普拒簽晶片管制法案 美中角力牽動台海安全",
+    "source": "余紀忠文教基金會",
+    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9GLU55ZnhvX3lXaFFWY2IzRi1LMUdsR0gxcWZHdVFWbFRMM2hKOHNua1N6aTNZVHhSbFY1NjdfZmlUV2tKeFU2dQ?oc=5",
+    "publishedAt": "2026-12-28T09:00:53.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "美智庫學者費學禮示警 共軍加速無人作戰重塑台海防衛",
+    "source": "商傳媒 - SUN MEDIA",
+    "url": "https://news.google.com/rss/articles/CBMihwNBVV95cUxOanRnRnFKSTNZVmFQVEZ2ZHplR1lkQmg5a1czck1rZ29DejJQR2kyTnFkcDgtZ3dqODBEN2NCT281dzBvMkRoU2pTVm9HcnJ2ZjlsemxZTmNTZFI1a2FhdVhhaGp3N3VwdVBWakhKdThvX2FzTXZvd05hRmZjZWxEU1dXY0xHNUFCdXRNMjBxREdtakk0RzNSNy1XYW1wUjA1WERuN0twNzZ4ZWxBMGVCaGFkWE1KTmhhX0ozNkc4VlV3RFZxZ3RxWVpDS3BBX2MzX1JRcGFGWEJ6bE05ZGhjaWg3dy1vNkUtU3RPaUp4NjFVdmJ3cjY4S0IxRGlpSVpKRUhCUWVJVjhBMXdIVHZpcWo3Y1oyWV9nYTdXeWVVVkQxLUlhcDVjaUhidWRuOHhib3BwNFZQbG1Xb25mT0kwSVZZUkxMTTlxdFY4Qk5DZDJhekVKMnA0WU1KSDJZTEFWNjIwdlpDOERYYUVPdU51QWJGQkhqY202RkY1VUdQT2RESURYQ0F3?oc=5",
+    "publishedAt": "2026-12-28T08:41:42.000Z",
+    "lang": "zh",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "Taiwan rejects reported Trump remarks on ‘inevitable’ Chinese invasion",
+    "source": "The Taiwan Times",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeTlNN25WYWFZMUpNQV9STzFHX0NYb1p4bXg2YUprRUVIbkhZb1ZwT1Vld3g3RC0tNWUxRmpITGV1QjhlZTJYMUk5QVhZVkx6QWRsblEtanEwZGlpejZ2RjdrN3VCQWFzdzFVZmdZN1FaR0pESG9KdU5kNk1JRUg0cENacmkweUp4QnU5WDc2dGZWUTZrQ2lPU2pDNVR3MWlLeExIR2htTEdJUTFKRkZBU2dSRTA4SHY5?oc=5",
+    "publishedAt": "2026-12-28T08:36:15.000Z",
+    "lang": "en",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "美智庫曝「中國硬攻下台灣」龐大代價 恐淪海上飛地",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxNa3laaTNVTVhjcDNVOHdxQ0wwYUNuV1dFcmNlT2NyT3h6SnhMMXZKY3pveEZQWlprM0ExMktzN2lsTGRjVDMxTUVUYmpQSkE0dFFwS1J6d3lFQ3JZQU5jSzRzUC10cWt1R1IxN3BpWkhBSWRraWlWbER1d0lCX3Zmb1V0cWFCdXpVYVpSSWhmX2gyUEZoa21JdkV1d3FLZllsVlhPc1RRb0xBSUdnR3M5cnFFeGZMS190ejhodGFpMV9GYTM2ejRyaGlXbUpmVk9lZGVmbjdXQXZROHd4d0xWenVNR1ZlQmxJbzhPU0lya3l6dWZWakhHVUpUaVY2QlZVN0ROZ2w3MHFZanA2RkdDNUk3X013aHlRdHY3cnlYMjJWVlNocU1XNFhIcHZlSERCeGlxdTA2MGV4dG0yT1hpSTRhOU5tN3NaRXk5MjlyamZLczQ?oc=5",
+    "publishedAt": "2026-12-28T08:32:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普憂晶片管制恐引爆台海衝突中方：美應慎處台灣問題- 兩岸",
+    "source": "工商時報",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fM1ZXUFpWZGRMVERBa3hTRHB4ai1vQmtSUHBDeDJXdDNGQWJPMzQ4WUY1LU9sV0h0dWFmVzBXVVBrWW9sMzdVMGdXMXRiSGhDWl9jN3RKLVRoREZsY0R3?oc=5",
+    "publishedAt": "2026-12-28T08:26:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Trump says Taiwan is part of China, Foreign Ministry responds",
+    "source": "The Taiwan Times",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR05hQ0ZUQlBiSkxBNlRxakUzWXlPT3VvOUFpZEtGaUlNNHc2aGxoS2tHRzhNX0x4NHhEUUpMOGR1YTVIaFlsblBDSDdXSTlHTTZLY3pYUmoyOWIxMDkzckk4WjNjcGlDaEJEREYwQVY1S3Q0Zms2aG10Y3cwak5LWFZwU254QTFvRnVpb3BlZ20zaUtkVVVOV1J3S3FTRzVQeXVaVkFhVllTVlFGREE?oc=5",
+    "publishedAt": "2026-12-28T08:03:45.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Donald Trump Calls Taiwan Part of China in Bizarre Post",
+    "source": "Crave Online",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQc1J1SkRrbGY0bWhYT2NtRXRkRjZzZ21NZzBGZmR6Y3JPUy1ESGFibXRGRVZuQUJUX21UWWRkdFBBOVpXVFdqUm1nelVKQWhaWVZWOXJJU3dDVjNwV0JkU3BTVGRRN1J2TXEzc3RYdEY5MkVwRDF6Ny1HVGpSdWlPenN3?oc=5",
+    "publishedAt": "2026-12-28T07:47:05.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普警告晶片法案恐引爆台海戰爭 竟稱「台灣是中國一部分」",
+    "source": "獨家報導",
+    "url": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxNQTdKMVAwdlJ1bTgxMGhyVGsyWjJqc25iNFVKOWozVzllYWFnVjFlQTFHY1JZYlNWT21aTEhHNHk1M1pwLWM1d0dTYzdJdTJTVEkwd1FTMThCY1EtSVBReDhhcW1KWDNKZGFqZjRVU3F5Mmw0RHJZVE1GSUxKTTdrUnpfUE81SFZ2SnhvX2lMekpTREJUYkExU3JGeGN6NU5hc1licHhHZ2xIRzFSQTRTOU5fTlZNRHliWV9VeFBXNVZIZzN1eWVGeVN1WmduQnJMVm1UeWhHVy1uYWxVQ2c3Y0ZkYnZSOGJISGJOLWJyOUNfM1RTYjl1V0JiX2FidXNka1lkX2Vkd3pGbHNuTVFhSHZRUHVsNnl2a3d1b1o5ckpKMWtSekh0eEMwR3pMZTFyZTgzUjZySldUTklMMjF6aU9uMHV3emdMUzRkZVNhWnktMnIwRFlBTDBKYUVsaVZFQ3Q5cQ?oc=5",
+    "publishedAt": "2026-12-28T07:43:52.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中國2027攻台？美情報揭「北京明年不會出兵」 經濟代價成關鍵",
+    "source": "TVBS新聞",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBUSlZWR2ROVVpTVkJzYVRDSG92TFE2OEdVc2lJMzdsWm9wYU5CbU9EUk5nMmIwc1dLYmRSTUpLeHFMaWx1cXhWVjlPR1pseFk?oc=5",
+    "publishedAt": "2026-12-28T07:33:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "Josh Rogin claims Trump is “ignoring or reversing” the U.S. policy maintaining the relative peace across Taiwan Strait in reaction to his re",
+    "source": "primetimer.com",
+    "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPV0lVRDA5NEEyMjZVU2VxMzI1elFjMTVvenNfX1dDTGxMYWZBSGZpUjY1Z213SzRMVDZXdWJZdjNVRmItRkEzYkZKb0pyaWstRTVRSHlrcGxfcEZqRGtxeHFyV1lmZFA5c1drNWxMLXplNFA5TDJxOHBlbVhBU3RrM3Q1dVM1N2xZbVV3Q3k1eGhqM3NXM3dWUWdTMUdhblhUTE42eEY0cF9lZGpmQlNFTTBoNG5DTVpiMV8wcDJJRFlYeXR5OFE3ZV9GYWJOWFpiLWN0eFc2d3pDOUU2ZVFibVV3Q1FDaHUyaTlxdWpWRWYzUDBqNUNsZ2VLUUdLS0JQTGZWYTFfdlc4ZEdjMnZZRA?oc=5",
+    "publishedAt": "2026-12-28T07:27:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "美反對中共騷擾台灣東部海域 斥其刻意脅迫",
+    "source": "大紀元",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9XZHI3WXpOelF1eF9BaHp4TktMVjdiZDdzUEdGY1kxUU5MX3lQc0hUY3M0QW9JdjNOcWh4c0xMZ0VlOVgxWmVRMUE2Zjh6Y0k3U2Y4T3RpRXMwVkVDMHV1S19B0gFnQVVfeXFMT1BqcGZVTHJKai1YYUtEXzRyS21yTWtQNzExUER2U3BibVlubFJWYXR6V3ctNzlLcWRaUzdYeURKc2VTM1VRVzZSc0J2aWlTZE1NblpqZmdPUUVvc2ZKb00tN1J1Nzl5aw?oc=5",
+    "publishedAt": "2026-12-28T06:39:00.000Z",
+    "lang": "zh",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "川普稱台灣是中國的還預告「攻台不可避免」 翁履中：提前為台海衝突甩鍋",
+    "source": "蕃新聞",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBaS2hTSnB3OGJzV2FtSmxpMG5HR1hrZXdSVUhWbElUUkVtUWUzd0pwOHZRY0lrUEpGQkxsaXUyNnlIeUNuOUpyanctT3VURi0teGc?oc=5",
+    "publishedAt": "2026-12-28T06:30:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "川普再提晶片與台海風險 宏碁創辦人施振榮喊全世界保護台灣",
+    "source": "鉅亨網",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9pYUxKRllxTHNjaXp5bWhGVXJHRVJMbWo4QkphUHR5cnBQVFFKTjZYUUd1YXI3NkRHSXhrTXlLMU9KQ204WjBDa1daVlhFTHc?oc=5",
+    "publishedAt": "2026-12-28T06:29:33.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "高哲翰：川普「台灣就是中國」 交易邏輯下台海新變局",
+    "source": "台灣華報",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13N3FBY1FYd2VQdzZTVHBTM05aaWkwdXNDZTg1SF92ckFWUU9lbFZtZUgyOWpfUmdnR19JSG1XeHhkcldTem5UaV8wTzdULVZ1akxWTE00OThUWGxTUzN3MnpiaHJEcFNuVzZR?oc=5",
+    "publishedAt": "2026-12-28T06:23:56.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "俄情報局長示警2027年！點名台海局勢恐惡化",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNeFp5SEh0eVJHSm5sRlFnWjA5VlRfWVRZWHZMbENmWXVJM3Q2cjRldWF2d1ZiYmVZRThCM2lCQURtb0dSYUFOMmNmOHRuUVRaeWNXdDN1R01kR2JzRkRpT3J3a1FRdE9nTU1zejR0djBxdkRrRDJqQjNjSzEyZU9xZENvTzlrODV4ZWEzUXk1Qi1SbzA0M0tWUksyNUVLMHp5NW9maWJkcDh0cWd0VWpqazJKUDhyV2Q5bnVrUTBaNjJlVzRXWlFZVy1GMndUTnBpYlRhZ2czOXZiU1pkS1BSX3U0N3cxay1CVnlNXzZTS2hDdWxFNzFsRUdpa0RIbkF5NTN2dmNMSy1JU2taUXJRVW5LMmRNQld5VUd4emhxLVdCLV93Q0E?oc=5",
+    "publishedAt": "2026-12-28T06:15:52.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中共最怕畫面成真？美日台聯手「這秘密武器」可望護台海｜20261228 自由短影音｜#sh",
+    "source": "自由時報",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPS1VUQy1TQjlDU2tYVV9vVnlPT3lZUTF4MWhNLVFrR1c2VEkyLW1MU1Z1LVl5UlIyb0pobVU4WVppTWRRMUxLdU9EUl9waVVtc1h4cEtnZlZEbWdIZ0djZ2dPRTZfaEI5b1BVXzA2Uk12aE9IeGRjTTg5Q3hIN0dDM25XWkVoUQ?oc=5",
+    "publishedAt": "2026-12-28T06:04:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中共在台灣以東海域「執法」 美國反對並批刻意脅迫(圖)",
+    "source": "看中国网",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJcUwyWmZncWpzdUdOMmRVRnB6T2tRSXFOczM4UjB3UWVZN09nd09VcWlaSmJQTjNyLUtCZWlnYlc3RWh2dHVKZVVOLXlHMlBLT0NsdzVvM0RBWHZrd2JIMmxLcVhVdTBSZ2Iw?oc=5",
+    "publishedAt": "2026-12-28T05:48:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "US State Department Opposes China's Law Enforcement East of Taiwan, Accuses Beijing of Deliberate Coercion",
+    "source": "VOCO News",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xYjFFdEdTV1FyUlBubk9pdThIc01DX2Rwa2ZlNUdNeENIS2tKOHhEWjRuTEZjRmlyaEhBbUdBbWlLa0JwRlZ5X0Rlck1iZFFHTEtNSmJTVUl6NC1yVUE4anBabzduZkNxRTZFRDI4cXdoZVpJd3N3LVd6bw?oc=5",
+    "publishedAt": "2026-12-28T05:18:38.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Torpedo-Shaped Underwater Unmanned Device Bearing Chinese Defense Firm Name Found off Taiwan Coast",
+    "source": "news.sbs.co.kr",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9WN1RQa2lELXliN2NRblJJc0pTNFpTaUlaQWNJNWtkX2t4QlBldkQ5Z1hjY3RPem9pUzEtenlmZHRHcnF3ckFJNGhybW41T0tWNm5yU1dwd0t3OXl4WHlNcTdQWnpOQnQ2RUxmNjNR?oc=5",
+    "publishedAt": "2026-12-28T04:56:22.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "不是天然氣、也不是海底電纜？日本前外交官揭「台灣真正的脆弱之處」",
+    "source": "自由財經",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9RVGdiaHlFRmc4QlJTMzVKUXBid19ZQlJaSHJBU0JMdDNILVd1YmtNLTIwYUw5MFJxdXl0Z1lEbFNNWW1ZTHlRcFd0SHd4VFFFSGs1OTVnc1d3VHAzSVBn0gFkQVVfeXFMUG5XbEVwVUhONW1HUGt2dzFVM0JIZ3NXU2Y1REFBM3dmMEZRVjlzWVRGNW1XSklxbFZLNHFFdmEyd0E5QTFHVWs1QTdYTkctNEtlVGdUTllOdDRaVHB5QkxJeEdqSw?oc=5",
+    "publishedAt": "2026-12-28T04:48:50.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Taiwan Coast Guard Finds Suspected Chinese Underwater Drone on Penghu Shore",
+    "source": "The SOFX Report",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNQjNsTTdqWkw0TE45LUN1ajZpQnhvbG5wTzN3YlpxMmV0M1BtUERIdTNDcEx2dThXMTkwM2JSemU0S1VpejRnLXR6TGIwVkRGRl9saEt2ZUJnU1p6aGFnMDVGV0lxN3VpeDZGVjY5aDJMQjc2eURYMnRHZjBLbnJCVXh6WnpOVEF5NmpxanN2NUd0SENxUXBnRWJGQlpndw?oc=5",
+    "publishedAt": "2026-12-28T04:47:54.000Z",
+    "lang": "en",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "Torpedo-Shaped Unmanned Underwater Device Bearing the Name of a Chinese Defense Company Found Off Taiwan's Coast",
+    "source": "파이낸셜뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5IbmVQbmJmRzNSNklJSURHbTlHVV9NQzhBdnBlcS00SjQxSGYwNjd6bE9ZQ21abTFKTG4yOUdWbFhlRUs1NjJvcGZOSTJ5TXF2ZTZTRTNHYUE?oc=5",
+    "publishedAt": "2026-12-28T04:40:48.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普私訊掀波！稱台灣是中國一部分，外交部重申：互不隸屬",
+    "source": "遠見雜誌",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE94dC14bFVQelJCc0RONVVmNG15LVNWMmpPdGhTbmc5NDdEa1dDOUMwV3ZwUHZBNmtMeXlLNVUyMEdsclBQZFYwalkwNzlQQQ?oc=5",
+    "publishedAt": "2026-12-28T04:09:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Trump's Claim That Taiwan Belongs to China Shakes Markets; Taiwan Stock Market Swings More Than 1,000 Points Intraday",
+    "source": "BigGo Finance",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5QMFkxWFVxeGNDMm5jakRCRzJtN3llNnduY1Y1ZTZhSXJRck55Y3RNaDF3LWl6bWxPeV9WUTJhTXB2QUQxTlAzanYwcUc2UUttRFFBTkFYd0tMcGpDaWYwU3NBNGFlQkZFbUt5NlRkSEdXX0JSekE?oc=5",
+    "publishedAt": "2026-12-28T03:55:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中美科技戰恐燒向台海？ 胡錫進：AI供應鏈盡頭是台灣、是台積電",
+    "source": "中時新聞網",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aOUtubXQ5akF1cU1VdUpPbk5zN1VDbTNFZkFzQ2FoMGhvSnNiV29idFdGZXVCZkVhOF9rdlM3RzllQzlFRjM0Q0paeTVobVFVQlVPZkVMNE9qVHJTTmgwYW4xZ2tNenZyZm1TbXRR?oc=5",
+    "publishedAt": "2026-12-28T03:53:42.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中共船艦對台海域灰色地帶襲擾增加蔡明彥：台灣與第一島鏈友盟國家建立海域知覺（MDA）協作機制",
+    "source": "民視新聞網",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9BMkNycGsydEtyUVJ4RzNBZDZhQW5EZWVDX2d2Q1F0ZHFzLXNZaktvR19KMHpQYXNDWnhMUU1LSHNBWkxERUxXQ2FqVGJmcGgtX0lfUWZYQmFHYlBBNGEtVQ?oc=5",
+    "publishedAt": "2026-12-28T03:23:51.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中共在台灣以東海域「執法」！美國批刻意脅迫 促停止施壓",
+    "source": "TVBS新聞",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE94YnpteURsTGJFeU5XTUhjOU96WkFGOFgyM1VUTVZ4RE9MT2huUG52WGREcWFZNzl3V1FlazgxU2N0dDVGb29XbzNJdHpaaVU?oc=5",
+    "publishedAt": "2026-12-28T03:07:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "台灣危機 （ 1 ）不能忽視的中共統戰",
+    "source": "蕃新聞",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5hZHBmREEwcFRweE5BVFplRDVrV1ZsRUViamZwaTFJT3RlcmxpUWhZNXV2V2dCYnZTeGozZG5MSFU1Slp1R1lCbEhJWTRpMVN1M1E?oc=5",
+    "publishedAt": "2026-12-28T03:04:44.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Taiwan tracks 6 Chinese naval ships around nation",
+    "source": "Taiwan News",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1kYTY5WER2bWx0N3NqVUhZYTl1WENEWE1NV1pmek9QUmdSQXd5Zm1lS3luZktORmVLeDF0d1ZkajJlTFN3dFRVVDZxcDFEWXBkckU2ZTN5YWQ?oc=5",
+    "publishedAt": "2026-12-28T02:59:40.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "解放軍戰場資料「分鐘級更新」！台灣也要用AI盯共軍 兩岸軍事競賽拚預警速度",
+    "source": "梅花新聞網",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yQjZOajhiLTZOa3lTQzRYUDhGQlJhS0k0dlJfUHhLbjZEOFE3ZXRwNG00QmROeVBXRS03dEVPUWczZWdhQUF1TUxMSFN0VEhOT2hJT2dTR0Q?oc=5",
+    "publishedAt": "2026-12-28T02:40:00.000Z",
+    "lang": "zh",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "The Next War May Be Closer Than We Think – Analysis",
+    "source": "Eurasia Review",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRkNnVDZPeW13SmNMc1JKQndpd1hiRWE1VmZpUlJrZnlSb2ZZWERjMFh5UDJ6Ykc5cUtEU2VKdlgwcmFRZVllalZUTXRmbWhRaFRIZnRUbE1sQ2ctT2VjRl9oaWVmazdBM3JfNFpocEpqMkVSemtkb19HemhtZm03OXNVd1BNOW9XWUp2QnhWWkFiekE?oc=5",
+    "publishedAt": "2026-12-28T02:30:03.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "中國若攻台恐付出代價！台灣「3張王牌」曝光",
+    "source": "自由財經",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBabTdxYWd6a3lfbHUxRGhQT0dnVVpBVkxPa2RJN2NKdHlOWVZWUmlkLU5MWHlMTE93dmRFbUF6T0QwdnEyYlFDaUJUbHAtMkprTXBxWExIT1k5eDRCd0JV0gFkQVVfeXFMUG56ODhIc2doQ2dqbHBfY25aTWJocHk5R0xEX25ZQk56Q2lVQXYyc2RYX2dqOHI0eGZRNGlCLVdCWjlmSGdBWUR1Qk9idkw2MzRjeGlQLVB3ZS11TTl3UUhOWUVFcw?oc=5",
+    "publishedAt": "2026-12-28T02:29:37.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "從荷莫茲海峽看台海危機！美伊衝突掀保費飆漲封鎖效應台灣天然氣斷鏈關鍵竟在「倫敦」？ | 劉煥彥 | 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBMSE1wZWZHSWpyTkU1dm9TZjFiNkFiS2dxbXMtVHdFQ3I5RDJaNkxTLWNvdmdPRG5pc085U3FiazBBcVMxWU5CanBMZ0FLQQ?oc=5",
+    "publishedAt": "2026-12-28T02:24:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "China Sheds US Treasuries, Builds Gold Buffer as Taiwan Strait Tensions Mount",
+    "source": "BigGo Finance",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5LUERUNkZ5eTJfSWRwcGNpWXdFMFVNak9tMlpyaHI3U1NsUWl1QnRPZEl4ZDdMNk9Bd204bG9BcjhGM2N6TEt2VTBOOXFnMDk1T3UzUl96LV9EMkZSZWJ4NGdRUWE3dDhobWFoeVNaM1pLbXhHV2c?oc=5",
+    "publishedAt": "2026-12-28T02:06:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "白宮示警台海風險衝擊美股 科技權值股面臨供應鏈斷鏈考驗",
+    "source": "商傳媒 - SUN MEDIA",
+    "url": "https://news.google.com/rss/articles/CBMimwNBVV95cUxNUlpFNjJMQlhUbU1TUGotcGJqTTNldGEyUHY1OTZpX2FkMVMwLUVjMjVxalZNU0hITHhpUXpVQURkZG9GbDBPSU84SWI1U1J0bDItTFRiSUtRckV0M2p6MlpFeG9rSnhTWFhOZUNyanBEQm0tcHhGa3pWT3BQbUhzcV9DY1ZZMnd4cGw4NlROejgtS2NUUmJybG5GNXpWbWk1LVp6NGdfaDlkUkJwd0dBNC1wUFJkNXRsZjBiU0ZkeGFWNm0xamNKNTJDZnByVDVHMVczaFF1NDBqMHBSaV9teWlqOERnYWVTM2dsU3diQmNneG1hdFRuNWFnUmNZOVpfTC1HX20yRTVXNDlMMEJyOHNRc1llR2c4RTJLaE9ualBVMVF6S2N3NmxQWkM1cjNOOWF0TUlQZnV4MG80U0c4Z0hHZWxCeG5BenZFNkNZdjYxQmZZeGJPQnNGYjRJUmdTVE51bEdIY1JVRmQ4eVlfNzRZekx3VnR6MXNiQW1fWVFGNGtkUjRZX0x3WVFpTnYzZHhPY3JIV0FFZzQ?oc=5",
+    "publishedAt": "2026-12-28T01:42:44.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普直言「台灣就是中國」！示警晶片法案恐引爆三戰：中國攻台將不可避免",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMivwNBVV95cUxPbnUtTWdjSWZZRnFyNl9PNDdIRUw3X3ktYjNIaEE3a2JWYVFoSDFfVkhocy1lTW1femYwRmhMcmlkczk4VUJudmt5NF9OdnBXbmlrR003bVhOeEhzN3hyTklJdTZ4TldmTkdUUnAwTG9YUmdSLW5PdHkwTkRrbXZFcnZIQjZpSHRtQmNUbkNGT1hjM1o2dFZrRktrLWJHVEVxaUoweXVFY09wU3hMMTdmQ0ViOVlWd1ZPQ0FvcGZtelkxY3pOTl94dUk1YXVaOExRVGdpbmFPV1IxeDVJZHNRVDczUTZpZWwyaFlocG9CWnBGZWhtZDJKSVlpX2RscDhQV0dNQmtvUXhRSERyN3lKVEVxX1VrbXk1U3hDeUVqRi1RaWVCbmt0b3l2aERQZmpTMnlEM2JhaG8yNlRHQm1uQ0puOEFtREdSS2FrdVhOVEFYS1JZYVhVMGZBTEpnd0FhY2EyZjMzV09IemtocjZ1WFJfYlNSTm1DUnVSQ002R1gzT0RvbVQ1SGZBeW9QOTBsa21mQVpMTWJpYUtFMFpXNk1OUWN1U0tGcTRYeXZuZGR6WldKWHBJN1l5WDU5MmM?oc=5",
+    "publishedAt": "2026-12-28T01:35:35.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "Taiwan investigates suspected underwater drone bearing Chinese firm's name",
+    "source": "Chosunbiz",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRV9fYTFsQ2xHcTZBYnlZRGtjVlhXMDF0ZWluOE1yTDdTaXJpa2ROaEtDWjBfRWdvc2RQOEhRc3FRZUlQbzB6YS0tZVVZQzZwcnlNekNjcmR2Q2gyLTlxYkRvcWJrOHZlaGNSal90RGVpNTF6MDhxdFI3bDluWWVqakN0UVpKMFJf0gGcAUFVX3lxTE1oTS1LWk5KZkZEeGZiZTdUelRsUDZveXlRV3pXLTVGNlVPc2FrVUs4Sm80WWpSY0hWbFJNYVZMVl83MU9sWm9RTWxWVHlyVGY4NnVFSXBXV1I1MVdJRTliLUs5YzFUVlBSZUhjZm5Dd3pYeXY3empPVlExM3JsYUZaREdRTGIydXNOb0ExRm5oWERtMEg3SU42em16dA?oc=5",
+    "publishedAt": "2026-12-28T01:07:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Descendants of shipping administrations on both sides of the Taiwan Strait commemorate the 160th anniversary of the founding of Fujian Shipp",
+    "source": "The Taiwan Times",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTmJpN1lEXzZpSWt5b3M2QWVLelAzUFprd21CR1JaY0RGc1ljQ3huVVVVR0djMExiVklEVktkTWVEYTlCOWlVZnhESHEwN3Y2dDJzeTZBbUp5QmUxQU5BSk80TVZuOVFzc21SSS1kZ1FPZVdUdEw1eldVS1VuVDM2Wm5GcTVWamkyQnJYTnhlUnZGVGZlS1lwc2lfRXA0WENUa2w5d01oSGJyeWdGR254M2NzQmpjdVU?oc=5",
+    "publishedAt": "2026-12-28T00:58:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "The word \"tong\" expresses the good wishes of compatriots on both sides of the Taiwan Strait (Sun Moon Talk)",
+    "source": "The Taiwan Times",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcjZ6bFlPVmVCQmFkTDlTZUdYZmlxM3pHeTduSWh0WU9tcEtTYjYzNWF5cXJIanJoeVdkS24zVjFadjJLdDhKVEVuZHB1UUNpa01yQnJDMUx6MEhSYmxOS2w1dmFxd2RhMkhQNWtfMzNoY3NGVUoxUjdEcTNnbHJvaVFwaDdEd3dmSG5WQlV2dDNYQ0VxM2ZfQmN1RmVJODlaR2ttU082YjdjUQ?oc=5",
+    "publishedAt": "2026-12-28T00:58:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "The Ministry of Transport’s special law enforcement for maritime traffic in the waters east of Taiwan Island has been successfully concluded",
+    "source": "The Taiwan Times",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb2puUU56T0EzaUQyVkF0UnRNZ3dUaVdoYTU2UXNQQU9pLWdFT1l0a1htQXhfQ2lrMm8wSjN2NUxUdnp0Y204SUpmeFZGQVZEem1lXzZBMkZyV1UzaEtBUlVQdFY0U2c2cHdhOGhzQThybk42NGRKYzFmTmhhTUNxWGoyLWhRRENsQVcwQ25DRUVjeUY5cTR2TTJRemFMNWJULW5aMjRZT1JSeFNqM0pwTDhQZw?oc=5",
+    "publishedAt": "2026-12-28T00:58:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Suspected Chinese Underwater Drone Washes Ashore in Taiwan",
+    "source": "ClashReport",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOd2VTclF2T21iM2VaVjZ0cVZUX3VvMUhrWC1nWTVFOE5ObXdNNUdEb0E4N1BOaEp6N2xwbDJoQXRPOWpKSU55ZVpzYjZoS1I1Y3hKazBEaDF2N3B0Y3BPUFhZQ2R3Vkh3UU8xUll3RHh4d256YnFvSEx4Qm4xT2NxUEtiMWl3M0NLYjR2dDdVNmJWSy1jYkhzMXhLV0JoQ1RwLXdDSVZFdml1MU1EakE?oc=5",
+    "publishedAt": "2026-12-28T00:46:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "解放軍報評出2026年度十大國際軍事新聞",
+    "source": "www.crntt.tw",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04MFZYdmdIUXhkVFJTTFd3SjNWWkVVNER0cXI4YTNvd0pEbVRtUkZTYlNsWjlkSW1WUXdRRTh1NGhDYnREaFMyZjlkWmR5WWNMRk14dTdXYkQ?oc=5",
+    "publishedAt": "2026-12-27T23:28:40.000Z",
+    "lang": "zh",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "川普私下稱台灣「就是中國」、警告攻台「不可避免」！是否放行晶片管制法，牽動AI供應鏈與美台關係| 李忠謙 | 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ydDdqcFlMRTNKMVlab09BTy1UN3kwMFBnN3FNSWNZWDJiZ3BGUGk3TTJEWk1NN1gydmVlVHBMT3VPb1pld1lWMEQ2c2paQQ?oc=5",
+    "publishedAt": "2026-12-27T23:07:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "川普稱台灣是中國的 拒簽晶片法案警告中國攻台恐「不可避免」將引爆三戰",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMiywNBVV95cUxPQzAzemxLcVZTRHlGVVlNNWgweG5DaF9MVGxwbk1IRFVOOXlGS2pNeWxQd1Exb05uRkV0dEVqaVh4RXZFN0xjazFJMHNOTWFyMy1IYTZXcnptWWJsQkhxc25SRFN1T3BrUWYwMUFnaWxYRXhtdWkxU2k5QThKZnNQRTNhMUFzVGRzNVNRVVdnUXhITEJzQlpxVDIxTmRFaFpUaC1ORUFVU1VUTWhac3I0TGNzTVRhVWNlQVI0NzNSWC11MmJ4elZnYVJmSVNnRGc0NFc1SDAwQmdUUTFPZVUwVl94WkVLdk1Gd2Q3aEVfQlgzSGc1WGFmbGhwZVZndGV6ZVF2TG8ycXd4U2NQWEE5TUlza2hCd3pYYk5sdlR6SEJTUjA5RkZlemlPelM1eGV3aUppTmh6NW1KMi1KREczVzhlV3N2WVBOZmpZa2RzWWNOUmwxS0FfZTZfYWxyeGtGSWdTdWk1Zy1uVW40NzVvTTVGWVpBaTREOFVBQXB5UGx3aEVKUE9mNFhDY044VVBpcUdqdmh6SXR4MVJJOG9WTmVIS21JMzRGRXRvbFkwTzFUSkJTLVRiRngzS3d0dEdiYVlkVVF4TG51ODg?oc=5",
+    "publishedAt": "2026-12-27T22:55:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "宮廟統戰3／揭北京宗教統戰在地化 國安防宮廟成戰時策應據點",
+    "source": "鏡週刊Mirror Media",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wLTlHOXRRMUNwN2ppRHNNdlhkNDJHYnZYTUdRMUR4UzJ4Z1JYQ3pzdnpVTlN3LUo0Vk9vcl91b2UydnBTX3pCTmJTR3Z4OXlEdDdwMjlmcndVSk0?oc=5",
+    "publishedAt": "2026-12-27T22:29:57.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "解放軍構建數據聯合治理模式賦能實戰化訓練",
+    "source": "www.crntt.tw",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BTkR0alI5TVgyWUtYRTl4cnZUU1ZrcExmSEhlMWlyYzZSOUdyTkZXbHcyM0F5R1JXZWY3V3hEUUc1MmZBWlZsc0FHUGlmZzNVM0dKYkloVXk?oc=5",
+    "publishedAt": "2026-12-27T22:18:35.000Z",
+    "lang": "zh",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "台灣有事就是東亞有事！若台海運輸受阻，進口天然氣有問題怎麼辦？該借鏡日韓兩國做的這兩件事了| 劉煥彥 | 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTGZRS2VzS0gzalBvbk80dVV6MjNMd0lQU3FFQ3hFd0RKUG40S0hUYWFqeEJpdVA1NkUzWXpQYmJpV2c0d1oyd2JIQWtuUQ?oc=5",
+    "publishedAt": "2026-12-27T21:20:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "俄示警台海升溫 美智庫籲調整戰略",
+    "source": "中時新聞網",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sbUlIZEhNT3BWMGJqc0hnRkJBYW40UXpZN3ZlaXdRYVhpaVptRUhrcjI3dUZYbk5HQlpZNmFzRnhYTlVwYUgzVWI4ZmVTM0M0TWJfQk95dF9HX3FXZU9LUjMzUGtKNkVoMkZB?oc=5",
+    "publishedAt": "2026-12-27T20:10:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "mnd",
+   "name": "中華民國國防部 即時軍事動態",
+   "url": "https://www.mnd.gov.tw/news/plaactlist",
+   "ok": true,
+   "ms": 13453
+  },
+  {
+   "id": "polymarket",
+   "name": "Polymarket 預測市場",
+   "url": "https://polymarket.com/search?_q=taiwan",
+   "ok": true,
+   "ms": 429
+  },
+  {
+   "id": "advisory-us",
+   "name": "美國國務院旅遊警示",
+   "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
+   "ok": true,
+   "ms": 208
+  },
+  {
+   "id": "advisory-uk",
+   "name": "英國 FCDO 旅遊建議",
+   "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
+   "ok": true,
+   "ms": 306
+  },
+  {
+   "id": "advisory-ca",
+   "name": "加拿大旅遊建議",
+   "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
+   "ok": true,
+   "ms": 639
+  },
+  {
+   "id": "advisory-jp",
+   "name": "日本外務省海外安全情報",
+   "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
+   "ok": true,
+   "ms": 622
+  },
+  {
+   "id": "advisory-de",
+   "name": "德國外交部旅遊警告",
+   "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
+   "ok": true,
+   "ms": 971
+  },
+  {
+   "id": "news-zh",
+   "name": "Google 新聞（中文）",
+   "url": "https://news.google.com/",
+   "ok": true,
+   "ms": 476
+  },
+  {
+   "id": "news-en",
+   "name": "Google News (English)",
+   "url": "https://news.google.com/",
+   "ok": true,
+   "ms": 391
+  },
+  {
+   "id": "taiex",
+   "name": "台股加權指數（Yahoo Finance）",
+   "url": "https://finance.yahoo.com/quote/%5ETWII",
+   "ok": true,
+   "ms": 189
+  },
+  {
+   "id": "usdtwd",
+   "name": "美元兌新台幣（Yahoo Finance）",
+   "url": "https://finance.yahoo.com/quote/TWD%3DX",
+   "ok": true,
+   "ms": 187
+  }
+ ]
+}
