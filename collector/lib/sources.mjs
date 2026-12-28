@@ -1,0 +1,257 @@
+// One fetcher + one pure parser per public source. Parsers are exported for tests.
+import { fetchText, fetchJson, stripHtml, decodeEntities, pool, sleep } from './util.mjs';
+import { annualized, headlineLevel, isCalming, MARKET_MIN_DAYS } from './score.mjs';
+
+export const URLS = {
+  mndList: 'https://www.mnd.gov.tw/news/plaactlist',
+  mndReport: (id) => `https://www.mnd.gov.tw/news/plaact/${id}`,
+  polymarket: 'https://gamma-api.polymarket.com/public-search?q=taiwan&limit_per_type=30',
+  us: 'https://travel.state.gov/_res/rss/TAsTWs.xml',
+  uk: 'https://www.gov.uk/api/content/foreign-travel-advice/taiwan',
+  ca: 'https://data.international.gc.ca/travel-voyage/index-alpha-eng.json',
+  jp: 'https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml',
+  de: 'https://www.auswaertiges-amt.de/opendata/travelwarning',
+  yahoo: (symbol) => `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d`,
+  newsZh: `https://news.google.com/rss/search?q=${encodeURIComponent('(台海 OR 共軍 OR 解放軍) 台灣 when:1d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`,
+  newsEn: `https://news.google.com/rss/search?q=${encodeURIComponent('"Taiwan Strait" OR (PLA Taiwan) when:1d')}&hl=en-US&gl=US&ceid=US:en`,
+};
+
+// ---- Taiwan MND: daily PLA activity ---------------------------------------
+
+/** List page -> [{ id, date: 'YYYY-MM-DD' }] (dates are ROC years on the page). */
+export function parseMndList(html) {
+  const out = [];
+  const re = /href="\/?news\/plaact\/(\d+)"[^>]*>\s*<div class="date[^"]*">\s*(\d{2,3})\.(\d{1,2})\.(\d{1,2})\s*<\/div>/gi;
+  for (const m of html.matchAll(re)) {
+    const date = `${Number(m[2]) + 1911}-${m[3].padStart(2, '0')}-${m[4].padStart(2, '0')}`;
+    out.push({ id: Number(m[1]), date });
+  }
+  return out;
+}
+
+/** Report text -> counts, or null when the page is not an activity report. */
+export function parseMndReport(text) {
+  const num = (re) => {
+    const m = text.match(re);
+    return m ? Number(m[1]) : null;
+  };
+  let aircraft = num(/共機\s*(\d+)\s*架次/);
+  if (aircraft == null && /未偵獲共機/.test(text)) aircraft = 0;
+  const vessels = num(/共艦\s*(\d+)\s*艘/);
+  if (aircraft == null && vessels == null) return null;
+  const crossing = num(/逾越[^。）)]*?計\s*(\d+)\s*架次/) ?? num(/其中\s*(\d+)\s*架次[^。]*?(?:逾越|進入)/) ?? 0;
+  return {
+    aircraft: aircraft ?? 0,
+    crossing: Math.min(crossing, aircraft ?? 0),
+    vessels: vessels ?? 0,
+    official: num(/公務船\s*(\d+)\s*艘/) ?? 0,
+    balloons: num(/氣球\s*(\d+)\s*[枚顆個]/) ?? 0,
+  };
+}
+
+/**
+ * cache: { 'YYYY-MM-DD': { id, date, aircraft, ... } } from earlier runs.
+ * Only reports not yet cached are downloaded, so a normal run costs one or two requests.
+ */
+export async function fetchPla(cache = {}, { pages = 3, maxNew = 35 } = {}) {
+  const listed = [];
+  for (let p = 1; p <= pages; p++) {
+    const html = await fetchText(p === 1 ? URLS.mndList : `${URLS.mndList}/${p}`);
+    const list = parseMndList(html);
+    if (p === 1 && !list.length) throw new Error('no reports found on list page');
+    listed.push(...list);
+    if (list.every((e) => cache[e.date]?.id === e.id)) break;
+    await sleep(300);
+  }
+  const todo = listed.filter((e) => cache[e.date]?.id !== e.id).slice(0, maxNew);
+  const days = { ...cache };
+  let failed = 0;
+  await pool(todo, 3, async (e) => {
+    try {
+      const parsed = parseMndReport(stripHtml(await fetchText(URLS.mndReport(e.id))));
+      if (!parsed) throw new Error('unrecognised report');
+      if (!days[e.date] || days[e.date].id < e.id) days[e.date] = { id: e.id, date: e.date, ...parsed, url: URLS.mndReport(e.id) };
+    } catch {
+      failed++;
+    }
+  });
+  if (todo.length && failed === todo.length) throw new Error('could not read any new report');
+  return { days, fetched: todo.length - failed, failed };
+}
+
+// ---- Polymarket -----------------------------------------------------------
+
+const CONFLICT = /(invade|invasion|blockade|military clash|\bwar\b|attack|quarantine|seize)/i;
+
+function marketKind(text) {
+  if (/blockade|quarantine/i.test(text)) return '封鎖台灣';
+  if (/invade|invasion/i.test(text)) return '入侵台灣';
+  if (/clash/i.test(text)) return '兩岸軍事衝突';
+  return '台海衝突';
+}
+
+export function parsePolymarket(json, now = new Date()) {
+  const out = [];
+  for (const ev of json?.events ?? []) {
+    if (ev.closed || ev.active === false) continue;
+    for (const m of ev.markets ?? []) {
+      if (m.closed || m.active === false || m.archived) continue;
+      const question = String(m.question || ev.title || '').replace(/\?+$/, '?');
+      const hay = `${question} ${ev.title ?? ''} ${ev.slug ?? ''}`;
+      if (!/taiwan/i.test(hay) || !CONFLICT.test(hay)) continue;
+      let outcomes, prices;
+      try {
+        outcomes = JSON.parse(m.outcomes ?? '[]');
+        prices = JSON.parse(m.outcomePrices ?? '[]').map(Number);
+      } catch {
+        continue;
+      }
+      const yi = outcomes.findIndex((o) => /^yes$/i.test(o));
+      const yes = prices[yi];
+      const end = Date.parse(m.endDate ?? ev.endDate ?? '');
+      if (yi < 0 || !Number.isFinite(yes) || !Number.isFinite(end)) continue;
+      const daysLeft = (end - now.getTime()) / 86400000;
+      if (daysLeft <= 0) continue;
+      out.push({
+        question: question.slice(0, 160),
+        kind: marketKind(hay),
+        url: `https://polymarket.com/event/${encodeURIComponent(ev.slug ?? '')}`,
+        yes,
+        change1d: Number.isFinite(m.oneDayPriceChange) ? m.oneDayPriceChange : null,
+        change1w: Number.isFinite(m.oneWeekPriceChange) ? m.oneWeekPriceChange : null,
+        volume: Number(m.volume) || 0,
+        endDate: new Date(end).toISOString(),
+        daysLeft: Math.round(daysLeft),
+        p12: annualized(yes, daysLeft),
+        scored: daysLeft >= MARKET_MIN_DAYS,
+      });
+    }
+  }
+  // Nothing far enough out to annualise: fall back to scoring the raw prices.
+  if (out.length && !out.some((m) => m.scored)) for (const m of out) Object.assign(m, { scored: true, p12: m.yes });
+  return out.sort((a, b) => b.volume - a.volume).slice(0, 8);
+}
+
+export const fetchMarkets = async (now) => parsePolymarket(await fetchJson(URLS.polymarket), now);
+
+// ---- travel advisories ----------------------------------------------------
+
+const tag = (xml, name) => xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`))?.[1]?.trim() ?? null;
+const isoDate = (v) => {
+  const t = typeof v === 'number' ? v * 1000 : Date.parse(v ?? '');
+  return Number.isFinite(t) ? new Date(t).toISOString() : null;
+};
+
+const US_LABELS = ['', '一般注意', '提高警覺', '重新考慮前往', '切勿前往'];
+export function parseUs(xml) {
+  const item = xml.split('<item>').slice(1).find((it) => /<category domain="Country-Tag">\s*TW\s*<\/category>/.test(it));
+  const level = Number(item?.match(/Level\s*([1-4])/)?.[1]);
+  if (!level) throw new Error('Taiwan entry not found');
+  return {
+    id: 'us', country: '美國', agency: '國務院', level, maxLevel: 4, severity: ((level - 1) / 3) * 100,
+    label: `第 ${level} 級：${US_LABELS[level]}`, updated: isoDate(tag(item, 'pubDate')),
+    url: 'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html',
+  };
+}
+
+const UK_STATUS = {
+  avoid_all_but_essential_travel_to_parts: [1, 50, '部分地區避免非必要旅行'],
+  avoid_all_travel_to_parts: [2, 60, '部分地區避免所有旅行'],
+  avoid_all_but_essential_travel_to_whole_country: [3, 80, '全境避免非必要旅行'],
+  avoid_all_travel_to_whole_country: [4, 100, '全境避免所有旅行'],
+};
+export function parseUk(json) {
+  const statuses = json?.details?.alert_status;
+  if (!Array.isArray(statuses)) throw new Error('alert_status missing');
+  const worst = statuses.map((s) => UK_STATUS[s]).filter(Boolean).sort((a, b) => b[1] - a[1])[0] ?? [0, 0, '無旅遊警告'];
+  return {
+    id: 'uk', country: '英國', agency: '外交部 FCDO', level: worst[0], maxLevel: 4, severity: worst[1], label: worst[2],
+    updated: isoDate(json.public_updated_at), url: 'https://www.gov.uk/foreign-travel-advice/taiwan',
+  };
+}
+
+const CA_LABELS = ['採取一般安全防範', '高度謹慎', '避免非必要旅行', '避免所有旅行'];
+export function parseCa(json) {
+  const tw = json?.data?.TW;
+  const state = Number(tw?.['advisory-state']);
+  if (!tw || !Number.isInteger(state) || state < 0 || state > 3) throw new Error('Taiwan entry not found');
+  return {
+    id: 'ca', country: '加拿大', agency: '全球事務部', level: state + 1, maxLevel: 4, severity: (state / 3) * 100,
+    label: CA_LABELS[state], updated: isoDate(tw['date-published']?.timestamp),
+    url: 'https://travel.gc.ca/destinations/taiwan',
+  };
+}
+
+const JP_LABELS = ['未發布危險情報', '請充分注意', '避免非必要前往', '建議停止前往', '請撤離、停止前往'];
+export function parseJp(xml) {
+  const flags = [1, 2, 3, 4].map((n) => tag(xml, `riskLevel${n}`));
+  if (flags.some((f) => f == null)) throw new Error('risk levels missing');
+  const level = flags.reduce((max, f, i) => (f === '1' ? i + 1 : max), 0);
+  const modified = xml.match(/lastModified="([^"]+)"/)?.[1]?.replace(/\//g, '-').replace(' ', 'T');
+  return {
+    id: 'jp', country: '日本', agency: '外務省', level, maxLevel: 4, severity: (level / 4) * 100, label: JP_LABELS[level],
+    updated: isoDate(modified ? `${modified}+09:00` : null), url: 'https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html',
+  };
+}
+
+export function parseDe(json) {
+  const tw = Object.values(json?.response ?? {}).find((v) => v && typeof v === 'object' && v.countryCode === 'TW');
+  if (!tw) throw new Error('Taiwan entry not found');
+  const [level, severity, label] = tw.warning ? [3, 100, '旅遊警告'] : tw.situationWarning ? [3, 80, '情勢警告']
+    : tw.partialWarning ? [2, 60, '部分地區旅遊警告'] : tw.situationPartWarning ? [1, 50, '部分地區情勢警告'] : [0, 0, '無旅遊警告'];
+  return {
+    id: 'de', country: '德國', agency: '外交部', level, maxLevel: 3, severity, label, updated: isoDate(tw.lastModified),
+    url: 'https://www.auswaertiges-amt.de/de/service/laender/taiwan-node/taiwansicherheit-200896',
+  };
+}
+
+export const ADVISORY_SOURCES = [
+  { id: 'us', name: '美國國務院旅遊警示', url: URLS.us, run: async () => parseUs(await fetchText(URLS.us)) },
+  { id: 'uk', name: '英國 FCDO 旅遊建議', url: URLS.uk, run: async () => parseUk(await fetchJson(URLS.uk)) },
+  { id: 'ca', name: '加拿大旅遊建議', url: URLS.ca, run: async () => parseCa(await fetchJson(URLS.ca)) },
+  { id: 'jp', name: '日本外務省海外安全情報', url: URLS.jp, run: async () => parseJp(await fetchText(URLS.jp, { timeout: 40000 })) },
+  { id: 'de', name: '德國外交部旅遊警告', url: URLS.de, run: async () => parseDe(await fetchJson(URLS.de)) },
+];
+
+// ---- finance --------------------------------------------------------------
+
+/** Yahoo chart JSON -> [{ d: 'YYYY-MM-DD', c: close }] oldest first. */
+export function parseYahooChart(json) {
+  const r = json?.chart?.result?.[0];
+  const ts = r?.timestamp;
+  const closes = r?.indicators?.quote?.[0]?.close;
+  if (!Array.isArray(ts) || !Array.isArray(closes)) throw new Error('unexpected chart payload');
+  const out = [];
+  ts.forEach((t, i) => {
+    if (Number.isFinite(closes[i])) out.push({ d: new Date(t * 1000).toISOString().slice(0, 10), c: Math.round(closes[i] * 1000) / 1000 });
+  });
+  if (out.length < 6) throw new Error('not enough price history');
+  return out;
+}
+
+export const fetchSeries = async (symbol) => parseYahooChart(await fetchJson(URLS.yahoo(symbol)));
+
+// ---- news -----------------------------------------------------------------
+
+export function parseNewsRss(xml, lang, now = new Date()) {
+  const out = [];
+  for (const it of xml.split('<item>').slice(1)) {
+    const source = decodeEntities(tag(it, 'source') ?? '').trim();
+    let title = decodeEntities(tag(it, 'title') ?? '').replace(/<!\[CDATA\[|\]\]>/g, '').trim();
+    if (source && title.endsWith(` - ${source}`)) title = title.slice(0, -source.length - 3).trim();
+    const link = decodeEntities(tag(it, 'link') ?? '').trim();
+    const t = Date.parse(tag(it, 'pubDate') ?? '');
+    if (!title || !/^https?:\/\//.test(link) || !Number.isFinite(t)) continue;
+    const ageH = (now.getTime() - t) / 3600000;
+    if (ageH < -1 || ageH > 36) continue;
+    out.push({ title: title.slice(0, 140), source: source.slice(0, 40), url: link, publishedAt: new Date(t).toISOString(), lang, level: headlineLevel(title), calming: isCalming(title) });
+  }
+  // Wire copy is syndicated widely: keep one headline per identical title.
+  const seen = new Set();
+  return out.filter((h) => {
+    const key = h.title.replace(/[\s\p{P}]/gu, '').toLowerCase();
+    return seen.has(key) ? false : seen.add(key);
+  });
+}
+
+export const fetchNews = async (lang, now) => parseNewsRss(await fetchText(lang === 'zh' ? URLS.newsZh : URLS.newsEn), lang, now);

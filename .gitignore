@@ -1,0 +1,5 @@
+# Generated data lives on the `data` branch, never on main.
+/data/
+/site/data/
+/_site/
+.DS_Store

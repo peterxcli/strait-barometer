@@ -1,0 +1,188 @@
+import { h, s, $, fmt, link, tierIcon, loadJson, mountMasthead, mountFooter, showError, headlineItem, COMPONENT_NAMES } from './common.js';
+import { lineChart, stackedColumns, sparkline, tableView, legend } from './charts.js';
+
+mountMasthead('index.html');
+
+const staleTag = (on) => (on ? h('span', { class: 'stale', title: '來源暫時無法連線，顯示的是上一次成功取得的資料' }, '沿用舊資料') : null);
+const card = (cls, ...kids) => h('div', { class: `card ${cls ?? ''}` }, kids);
+const section = (title, sub, ...kids) => h('section', { class: 'section' },
+  h('div', { class: 'section-head' }, h('h2', {}, title), sub ? h('p', {}, sub) : null), kids);
+
+// ---- hero -----------------------------------------------------------------
+
+function hero(d) {
+  const tiers = d.config.tiers;
+  const tier = tiers.find((t) => t.id === d.index.tier);
+  const delta = d.index.delta24h;
+  const peakName = COMPONENT_NAMES[d.index.peakComponent]?.[0];
+
+  const reading = h('div', {},
+    h('p', { class: 'eyebrow' }, '海峽壓力指數 · 0 至 100'),
+    h('div', { class: 'reading' },
+      h('span', { class: 'reading-value' }, d.index.value.toFixed(1)),
+      h('span', { class: 'tier-chip' }, tierIcon(tier.id), tier.label)),
+    h('p', { class: 'reading-note' },
+      delta == null ? '尚無 24 小時前的讀數可比較。' : ['較 24 小時前 ', h('strong', {}, fmt.signed(delta, 1, ' 點')), '。'],
+      peakName ? [' 目前讀數最高的核心分項是', h('strong', {}, peakName), `（${d.components[d.index.peakComponent].score.toFixed(1)}）。`] : null),
+    h('div', { class: 'scale', role: 'img', 'aria-label': `指數 ${d.index.value.toFixed(1)}，位於「${tier.label}」區間（${tier.min} 至 ${tier.max}）` },
+      h('div', { class: 'scale-track' },
+        tiers.map((t) => h('span', { class: `seg-${t.id}${t.id === tier.id ? ' on' : ''}` })),
+        h('div', { class: 'scale-pointer', style: `left:${Math.max(0.5, Math.min(99.5, d.index.value))}%` })),
+      h('div', { class: 'scale-labels', 'aria-hidden': 'true' }, tiers.map((t) => h('span', { class: t.id === tier.id ? 'on' : null }, h('b', {}, t.label), `${t.min}–${t.max}`)))));
+
+  const cadence = h('aside', { class: 'cadence', 'aria-label': '掃描節奏' },
+    h('h2', {}, '掃描節奏 · 指數越高掃得越勤'),
+    h('p', { class: 'cadence-now' }, `目前${fmt.interval(d.intervalMinutes)}掃描一次`),
+    h('ol', { class: 'ladder' }, tiers.map((t) => h('li', { class: t.id === tier.id ? 'on' : null, 'aria-current': t.id === tier.id ? 'true' : null },
+      tierIcon(t.id), h('span', {}, t.label), h('span', { class: 'range' }, `${t.min}–${t.max}`), h('span', { class: 'every' }, fmt.interval(t.intervalMinutes))))),
+    h('dl', { class: 'cadence-times' },
+      h('dt', {}, '上次掃描'), h('dd', {}, `${fmt.dateTime(d.generatedAt)}（${fmt.ago(d.generatedAt)}）`),
+      h('dt', {}, '下次預定'), h('dd', {}, fmt.dateTime(d.nextScanAt))));
+
+  const rings = s('svg', { class: 'isobars', viewBox: '0 0 720 560', 'aria-hidden': 'true' },
+    Array.from({ length: 9 }, (_, i) => s('ellipse', { cx: 430, cy: 250, rx: 60 + i * 46, ry: 36 + i * 31, transform: 'rotate(-18 430 250)' })));
+
+  $('#hero').replaceChildren(rings, h('div', { class: 'wrap hero-grid' }, reading, cadence));
+}
+
+// ---- sections ---------------------------------------------------------------
+
+function breakdown(d) {
+  const { weights, blend } = d.config;
+  const rows = Object.keys(weights).map((key) => {
+    const c = d.components[key];
+    const has = Number.isFinite(c?.score);
+    return h('div', { class: 'meter-row' },
+      h('div', { class: 'meter-name' }, COMPONENT_NAMES[key][0], h('small', {}, `權重 ${Math.round(weights[key] * 100)}% · ${COMPONENT_NAMES[key][1]}`)),
+      h('div', { class: 'meter-bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': has ? c.score : 0, 'aria-label': `${COMPONENT_NAMES[key][0]}分數` },
+        h('i', { style: `width:${has ? c.score : 0}%` })),
+      h('div', { class: 'meter-score' }, has ? c.score.toFixed(1) : '—'),
+      h('div', { class: 'meter-note' }, c?.summary ?? '暫無資料', staleTag(c?.stale)));
+  });
+  return section('分項讀數', '每個分項各自換算成 0–100，再合成指數',
+    card('', h('div', { class: 'meters' }, rows),
+      h('p', { class: 'formula' }, '指數 = ', h('b', {}, `${blend.weighted} × 加權平均（${d.index.weighted ?? '—'}）`), ' + ',
+        h('b', {}, `${blend.peak} × 最高核心分項（${d.index.peak ?? '—'}）`), ' = ', h('b', {}, d.index.value.toFixed(1)), '。', h('a', { href: 'about.html' }, '完整算法'))));
+}
+
+function trend(d, history) {
+  const points = history.filter((p) => Number.isFinite(p.index)).map((p) => ({
+    t: Date.parse(p.t), v: p.index,
+    rows: [{ label: '指數', value: p.index.toFixed(1), color: 'var(--series-1)' },
+      ...Object.keys(d.config.weights).filter((k) => Number.isFinite(p.c?.[k])).map((k) => ({ label: COMPONENT_NAMES[k][0], value: p.c[k].toFixed(1) }))],
+  }));
+  const chart = h('div', { class: 'chart' });
+  const body = points.length
+    ? [chart, tableView([{ label: '時間' }, { label: '指數', num: true }, ...Object.keys(d.config.weights).map((k) => ({ label: COMPONENT_NAMES[k][0], num: true }))],
+        history.slice().reverse().slice(0, 200).map((p) => [fmt.dateTime(p.t), fmt.num(p.index, 1), ...Object.keys(d.config.weights).map((k) => fmt.num(p.c?.[k], 1))]))]
+    : [h('p', { class: 'empty' }, '尚無歷史資料')];
+  const el = section('指數走勢', points.length > 1 ? `共 ${points.length} 次掃描` : '每次掃描會在這裡留下一個點',
+    card('chart-card', h('h3', {}, '海峽壓力指數'), h('p', { class: 'sub' }, '縱軸固定從 0 起算；右側標示各級距範圍'), body));
+  if (points.length) queueMicrotask(() => lineChart(chart, {
+    points, label: '海峽壓力指數走勢',
+    bands: d.config.tiers.map((t) => ({ from: t.min, label: t.label })),
+    timeFmt: (t, full) => (full ? fmt.dateTime(new Date(t).toISOString()) : fmt.md(new Date(t).toISOString())),
+  }));
+  return el;
+}
+
+function pla(d) {
+  const days = d.pla.days;
+  if (!days.length) return section('共軍動態', null, card('', h('p', { class: 'empty' }, '暫無資料')));
+  const latest = d.pla.latest, avg = d.pla.avg7;
+  const tile = (label, key, unit) => card('tile',
+    h('p', { class: 'label' }, label),
+    h('p', { class: 'value' }, fmt.num(latest[key]), h('small', {}, unit)),
+    h('p', { class: 'delta' }, `近 7 日平均 ${fmt.num(avg[key], 1)}`));
+  const air = [{ key: 'crossing', label: '逾越海峽中線', color: 'var(--series-2)' }, { key: 'other', label: '其餘架次', color: 'var(--series-1)' }];
+  const sea = [{ key: 'vessels', label: '共艦', color: 'var(--series-3)' }, { key: 'official', label: '公務船', color: 'var(--series-4)' }];
+  const airChart = h('div', { class: 'chart' }), seaChart = h('div', { class: 'chart' });
+  const title = (x) => `${x.date} 通報`;
+  queueMicrotask(() => {
+    stackedColumns(airChart, { label: '每日共機架次', unit: ' 架次', series: air, rows: days.map((x) => ({ label: fmt.ymd(x.date), title: title(x), values: { crossing: x.crossing, other: x.aircraft - x.crossing } })) });
+    stackedColumns(seaChart, { label: '每日共艦與公務船數', unit: ' 艘', series: sea, rows: days.map((x) => ({ label: fmt.ymd(x.date), title: title(x), values: { vessels: x.vessels, official: x.official } })) });
+  });
+  const reportLink = link(latest.url, '國防部原始通報');
+  return section('共軍動態', ['資料日期 ', fmt.ymd(latest.date), '（前一日 06:00 至當日 06:00）· ', reportLink, staleTag(d.components.military.stale)],
+    h('div', { class: 'grid-4' }, tile('共機', 'aircraft', '架次'), tile('逾越海峽中線', 'crossing', '架次'), tile('共艦', 'vessels', '艘'), tile('公務船', 'official', '艘')),
+    h('div', { class: 'grid-2', style: 'margin-top:16px' },
+      card('chart-card', h('h3', {}, '共機架次'), h('p', { class: 'sub' }, `近 ${days.length} 份通報`), legend(air), airChart,
+        tableView([{ label: '通報日期' }, { label: '共機', num: true }, { label: '逾越中線', num: true }], days.slice().reverse().map((x) => [x.date, x.aircraft, x.crossing]))),
+      card('chart-card', h('h3', {}, '共艦與公務船'), h('p', { class: 'sub' }, `近 ${days.length} 份通報`), legend(sea), seaChart,
+        tableView([{ label: '通報日期' }, { label: '共艦', num: true }, { label: '公務船', num: true }], days.slice().reverse().map((x) => [x.date, x.vessels, x.official])))));
+}
+
+function markets(d) {
+  const list = d.markets ?? [];
+  const body = list.length ? h('div', { class: 'markets' }, list.map((m) => h('div', { class: 'market' },
+    h('div', {}, h('div', { class: 'market-title' }, `${m.kind}（${fmt.date(m.endDate)} 前）`), h('div', { class: 'market-q' }, link(m.url, m.question))),
+    h('div', { class: 'meter-bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': (m.yes * 100).toFixed(1), 'aria-label': '「是」的市場價格' }, h('i', { style: `width:${Math.max(1, m.yes * 100)}%` })),
+    h('div', { class: 'market-prob' }, `${(m.yes * 100).toFixed(1)}%`),
+    h('div', { class: 'market-meta' },
+      h('span', {}, `近 7 日 ${fmt.signed(m.change1w == null ? NaN : m.change1w * 100, 1, ' 點')}`),
+      h('span', {}, `成交量 ${fmt.usd(m.volume)}`),
+      h('span', {}, `剩 ${m.daysLeft} 天`),
+      h('span', {}, m.scored ? `換算 12 個月機率 ${(m.p12 * 100).toFixed(1)}%` : `距到期不足 ${d.config.marketMinDays} 天，不計分`)))))
+    : h('p', { class: 'empty' }, '目前沒有開放中的相關市場');
+  return section('預測市場', ['Polymarket 上與台海衝突相關的市場，數字是「是」的成交價', staleTag(d.components.markets.stale)], card('', body));
+}
+
+function advisories(d) {
+  const list = d.advisories ?? [];
+  const pips = (a) => h('span', { class: 'pips', 'aria-hidden': 'true' }, Array.from({ length: a.maxLevel }, (_, i) => h('i', { class: i < a.level ? 'on' : null })));
+  const body = list.length ? h('div', { class: 'table-scroll', style: 'max-height:none' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['國家', '發布機關', '對台灣的警示', '機關更新日'].map((t) => h('th', { scope: 'col' }, t)))),
+    h('tbody', {}, list.map((a) => h('tr', {},
+      h('td', {}, a.country), h('td', {}, link(a.url, a.agency)),
+      h('td', {}, pips(a), a.label, h('span', { class: 'sr-only' }, `（${a.level} / ${a.maxLevel}）`), staleTag(a.stale)),
+      h('td', {}, fmt.date(a.updated)))))))
+    : h('p', { class: 'empty' }, '暫無資料');
+  return section('旅遊警示', '各國政府對前往台灣的官方建議；圓點越多代表警示越高', card('', body));
+}
+
+function finance(d) {
+  const tile = (label, f, digits, note) => {
+    if (!f) return card('tile', h('p', { class: 'label' }, label), h('p', { class: 'value' }, '—'));
+    const spark = h('div', { class: 'spark' });
+    queueMicrotask(() => sparkline(spark, f.series.map((p) => p.c)));
+    return card('tile',
+      h('p', { class: 'label' }, label, staleTag(f.stale)),
+      h('p', { class: 'value' }, fmt.num(f.last, digits)),
+      h('p', { class: 'delta' }, `單日 ${fmt.signed(f.change1d, 2, '%')} · 5 日 ${fmt.signed(f.change5d, 2, '%')} · ${note(f)}`),
+      spark,
+      h('p', { class: 'delta' }, `近 ${f.series.length} 個交易日，截至 ${f.asOf}`));
+  };
+  return section('金融市場', '股匯市受很多因素影響，這個分項只占一成權重',
+    h('div', { class: 'grid-2' },
+      tile('台股加權指數', d.finance?.taiex, 0, (f) => `距 60 日高點 −${f.drawdown60}%`),
+      tile('美元兌新台幣', d.finance?.usdtwd, 3, () => '數字上升代表新台幣走貶')));
+}
+
+function news(d) {
+  const top = (d.news?.headlines ?? []).slice().sort((a, b) => ({ high: 2, mid: 1 }[b.level] ?? 0) - ({ high: 2, mid: 1 }[a.level] ?? 0) || b.publishedAt.localeCompare(a.publishedAt)).slice(0, 8);
+  const el = section('新聞標題', d.components.news.summary, card('', top.length ? h('ul', { class: 'headlines' }, top.map(headlineItem)) : h('p', { class: 'empty' }, '近 24 小時沒有相關標題')));
+  $('.section-head', el).append(h('a', { class: 'more', href: 'news.html' }, '全部標題 →'));
+  return el;
+}
+
+function sourcesList(d) {
+  return section('資料來源狀態', `本次掃描 ${d.sources.filter((x) => x.ok).length} / ${d.sources.length} 個來源成功`,
+    card('', h('ul', { class: 'sources' }, d.sources.map((x) => h('li', {},
+      h('span', { class: `state${x.ok ? '' : ' bad'}` }, x.ok ? '✓ 正常' : '✕ 失敗'), link(x.url, x.name))))));
+}
+
+// ---- boot -------------------------------------------------------------------
+
+let shown = null;
+async function refresh() {
+  const [d, history] = await Promise.all([loadJson('data/latest.json'), loadJson('data/history.json').catch(() => [])]);
+  if (d.generatedAt === shown) return;
+  shown = d.generatedAt;
+  hero(d);
+  const notice = d.degraded ? [h('p', { class: 'notice' }, '這次掃描有半數以上的來源連不上，部分數字沿用舊資料；系統會在一小時內重試。')] : [];
+  $('#main').replaceChildren(...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), finance(d), news(d), sourcesList(d));
+  mountFooter(d);
+}
+
+refresh().catch((e) => showError($('#main'), e));
+setInterval(() => refresh().catch(() => {}), 5 * 60000);

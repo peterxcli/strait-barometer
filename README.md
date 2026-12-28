@@ -1,0 +1,54 @@
+# 海峽晴雨表 · Strait Barometer
+
+以公開資料彙整台海情勢的靜態儀表板。把共軍動態、預測市場、各國旅遊警示、新聞標題與金融市場換算成一個 0–100 的「海峽壓力指數」，由 GitHub Actions 定時收集，GitHub Pages 發布。
+
+**指數越高，掃描越頻繁。**
+
+| 級距 | 指數 | 掃描間隔 |
+| --- | --- | --- |
+| 平穩 | 0–25 | 每 24 小時 |
+| 留意 | 25–50 | 每 6 小時 |
+| 升溫 | 50–75 | 每 1 小時 |
+| 緊繃 | 75–100 | 每 15 分鐘 |
+
+> 非官方專案。指數是自訂的示意性指標，沒有經過歷史事件的統計驗證，不是機率，也不構成任何預測或建議。
+
+## 運作方式
+
+```
+.github/workflows/scan.yml   每 15 分鐘喚醒 → gate 判斷是否到期 → 收集 → 發布
+collector/gate.mjs           讀上次掃描寫下的 nextScanAt，決定這次要不要跑
+collector/collect.mjs        抓資料、計分、寫出 latest.json / history.json / pla.json
+collector/lib/score.mjs      計分模型與級距（純函式，有測試）
+collector/lib/sources.mjs    各資料來源的擷取與解析
+site/                        靜態頁面，無建置步驟、無相依套件
+```
+
+- GitHub 的 cron 不能動態改，所以排程固定每 15 分鐘觸發一次；`gate` 工作只花幾秒，沒到期就直接結束，到期才會執行後面的掃描與部署。
+- 每次掃描會依當下指數寫下 `nextScanAt`，下一輪的 `gate` 就照它判斷。
+- 產生的資料存在 `data` 分支，`main` 只放程式碼；部署時把 `site/` 與資料合併成 Pages 產物。
+- 某個來源失敗時，該分項沿用上次的分數並標示；半數以上來源失敗時，一小時內重試。
+
+計分公式、權重與限制都寫在網站的「方法」頁，數值來自 `collector/lib/score.mjs`。
+
+## 本機執行
+
+需要 Node 20 以上，沒有任何 npm 相依。
+
+```sh
+node --test                                   # 測試
+node collector/collect.mjs --out site/data    # 抓一次真實資料
+python3 -m http.server -d site 8000           # 開 http://localhost:8000
+```
+
+## 部署到自己的帳號
+
+1. Fork 或推到自己的公開 repo。
+2. Settings → Pages → Source 選 **GitHub Actions**。
+3. 到 Actions 手動執行一次 **Scan and publish**，之後就會自動排程。
+
+要調整級距或間隔，改 `collector/lib/score.mjs` 的 `TIERS`；要增修軍演時間軸，改 `site/exercises.json`。
+
+## 資料來源
+
+中華民國國防部即時軍事動態、Polymarket、美國國務院、英國 FCDO、加拿大全球事務部、日本外務省、德國外交部、Google 新聞 RSS、Yahoo Finance。新聞只顯示標題並連回原始媒體。

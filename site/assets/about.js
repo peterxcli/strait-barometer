@@ -1,0 +1,53 @@
+import { h, $, fmt, link, tierIcon, loadJson, mountMasthead, mountFooter, showError, COMPONENT_NAMES } from './common.js';
+
+mountMasthead('about.html');
+
+const HOW = {
+  military: (c) => `取中華民國國防部每日「中共解放軍臺海周邊海、空域動態」的四個數字。單日分數 = 100 ×（0.45 × 共機架次 ÷ ${c.militaryRef.aircraft} + 0.25 × 逾越中線架次 ÷ ${c.militaryRef.crossing} + 0.30 ×（共艦 + 公務船）÷ ${c.militaryRef.ships}），各項上限為 1。分項 = 0.7 × 最新一日 + 0.3 × 近 7 份通報平均。`,
+  markets: (c) => `取 Polymarket 上標題同時提到台灣與入侵、封鎖或軍事衝突的開放市場。距到期至少 ${c.marketMinDays} 天的市場，把「是」的價格換算成 12 個月等值機率，再依成交量加權平均；${c.marketFullScale * 100}% 以上記為 100 分。`,
+  advisories: () => '把美國、英國、加拿大、日本、德國政府對台灣的旅遊警示各自換算成 0–100（最低等級為 0）。分項 = 0.6 × 最高的一國 + 0.4 × 五國平均，所以只要有一國調升就會明顯反映。',
+  news: () => '取近 24 小時中英文新聞標題，計算含有高強度用語（例如封鎖、實彈、入侵）與軍演相關用語的比例。分項 = 100 ×（1.5 × 高強度比例 + 0.6 × 軍演比例 − 0.5 × 緩和用語比例），限制在 0–100。',
+  finance: () => '台股加權指數距 60 日高點的跌幅（15% 記滿）、近 5 日跌幅（8% 記滿）與新台幣近 5 日貶值幅度（3% 記滿），以 0.40 / 0.35 / 0.25 加權。',
+};
+
+function render(d) {
+  const c = d.config;
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  $('#main').replaceChildren(h('article', { class: 'prose' },
+    h('h2', {}, '這是什麼'),
+    h('p', {}, '海峽晴雨表把幾種公開、可重複取得的訊號整理在同一頁，並合成一個 0 到 100 的「海峽壓力指數」。它像氣壓計：讀數告訴你現在的氣氛，不會告訴你明天會不會下雨。'),
+    h('p', {}, '指數是自訂的示意性指標，沒有經過歷史事件的統計驗證，不是機率，也不是任何形式的預測或建議。'),
+
+    h('h2', {}, '指數怎麼算'),
+    h('p', {}, '五個分項各自換算成 0–100 分：'),
+    h('div', { class: 'card' }, h('table', {},
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '分項'), h('th', { scope: 'col', class: 'num' }, '權重'), h('th', { scope: 'col' }, '算法'))),
+      h('tbody', {}, Object.keys(c.weights).map((k) => h('tr', {},
+        h('td', { style: 'white-space:nowrap;font-weight:600' }, COMPONENT_NAMES[k][0]), h('td', { class: 'num' }, pct(c.weights[k])), h('td', {}, HOW[k](c))))))),
+    h('p', {}, '合成方式：', h('code', {}, `指數 = ${c.blend.weighted} × 加權平均 + ${c.blend.peak} × 最高核心分項`),
+      `。核心分項指${c.core.map((k) => COMPONENT_NAMES[k][0]).join('、')}；加入這一項是為了讓單一訊號的急升（例如大規模軍演當天）不會被其他平靜的分項稀釋。新聞與金融雜訊較多，不列入這一項。`),
+    h('p', {}, '某個來源連不上時，該分項沿用上一次的分數並標示「沿用舊資料」；如果從未取得過，該分項不計入，其餘權重按比例放大。'),
+
+    h('h2', {}, '掃描節奏'),
+    h('p', {}, '網站是純靜態頁面，資料由 GitHub Actions 定時收集。排程每 15 分鐘喚醒一次，但只有在距離上次掃描已超過目前級距的間隔時才會真的執行，所以指數越高、掃描越頻繁：'),
+    h('div', { class: 'card' }, h('table', {},
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '級距'), h('th', { scope: 'col' }, '指數範圍'), h('th', { scope: 'col' }, '掃描間隔'))),
+      h('tbody', {}, c.tiers.map((t) => h('tr', {},
+        h('td', {}, tierIcon(t.id), ' ', t.label, h('span', { style: 'color:var(--ink-2)' }, `　${t.en}`)), h('td', {}, `${t.min} – ${t.max}`), h('td', {}, fmt.interval(t.intervalMinutes))))))),
+    h('p', {}, `目前指數 ${d.index.value.toFixed(1)}，${fmt.interval(d.intervalMinutes)}掃描一次。GitHub 的排程在尖峰時段可能延遲數分鐘到數十分鐘；若半數以上來源同時失敗，會在一小時內重試。`),
+
+    h('h2', {}, '資料來源'),
+    h('ul', {}, d.sources.map((x) => h('li', {}, link(x.url, x.name)))),
+    h('p', {}, '所有資料都直接取自上述公開來源，每個數字旁都附原始連結。新聞只顯示標題並連回原始媒體。'),
+
+    h('h2', {}, '已知限制'),
+    h('ul', {},
+      h('li', {}, '國防部通報一天一次，涵蓋前一日 06:00 到當日 06:00，所以軍事動態分項最多落後一天。'),
+      h('li', {}, '預測市場的價格反映的是交易者的下注，成交量小的市場容易失真，接近到期的市場不列入計分。'),
+      h('li', {}, '新聞分項只看標題用語，分不出「討論可能性」和「事件正在發生」。'),
+      h('li', {}, '股匯市會因為與台海無關的原因大幅波動。'),
+      h('li', {}, '平穩級距下一天只掃描一次，突發事件要等下一次掃描才會反映並提高頻率。'))));
+  mountFooter(d);
+}
+
+loadJson('data/latest.json').then(render).catch((e) => showError($('#main'), e));

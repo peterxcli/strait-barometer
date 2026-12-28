@@ -1,0 +1,108 @@
+name: Scan and publish
+
+# The schedule wakes every 15 minutes, but the gate job lets a run through only when the
+# interval picked by the previous scan has elapsed: the higher the index, the shorter that
+# interval (24 h / 6 h / 1 h / 15 min). Pushes and manual runs always scan.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Is a scan due?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.gate.outputs.due }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then
+            echo "scan: triggered by $EVENT"
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # No data branch yet means no previous scan; the gate treats empty input as "scan now".
+          (gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/latest.json?ref=data" 2>/dev/null || true) \
+            | node collector/gate.mjs
+
+  scan:
+    name: Collect and build
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        run: node --test
+
+      - name: Restore previous data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" data >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch data "$remote" data
+          else
+            git init --quiet --initial-branch data data
+            git -C data remote add origin "$remote"
+          fi
+
+      - name: Collect
+        run: node collector/collect.mjs --out data
+
+      - name: Save data
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit --quiet -m "scan $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push --quiet origin data
+          fi
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/data
+          cp -R site/. _site/
+          cp data/latest.json data/history.json _site/data/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
