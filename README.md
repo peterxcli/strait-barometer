@@ -1,5 +1,7 @@
 # 海峽晴雨表 · Strait Barometer
 
+**https://strait.peterxcli.dev**
+
 以公開資料彙整台海情勢的靜態儀表板。把共軍動態、預測市場、各國旅遊警示、新聞標題與金融市場換算成一個 0–100 的「海峽壓力指數」，由 GitHub Actions 定時收集，GitHub Pages 發布。
 
 **指數越高，掃描越頻繁。**
