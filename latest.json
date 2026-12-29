@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T02:38:20.085Z",
- "nextScanAt": "2026-12-30T02:38:20.085Z",
+ "generatedAt": "2026-12-29T02:39:07.279Z",
+ "nextScanAt": "2026-12-30T02:39:07.279Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "index": {
   "value": 17.5,
-  "weighted": 17.3,
+  "weighted": 17.2,
   "peak": 18,
   "peakComponent": "markets",
   "tier": "calm",
@@ -150,10 +150,10 @@
    "summary": "近 24 小時 66 則標題，9 則含高強度用語、0 則提及軍演"
   },
   "finance": {
-   "score": 50.7,
+   "score": 50.5,
    "weight": 0.1,
    "stale": false,
-   "summary": "加權指數 5 日 -2.45%、距 60 日高點 −22.62%；美元兌新台幣 5 日 -0.05%"
+   "summary": "加權指數 5 日 -2.41%、距 60 日高點 −22.59%；美元兌新台幣 5 日 -0.15%"
   }
  },
  "pla": {
@@ -513,7 +513,7 @@
    "volume": 4864124.841323,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 368,
-   "p12": 0.08431573695777139,
+   "p12": 0.08431585664607233,
    "scored": true
   },
   {
@@ -543,7 +543,7 @@
    "volume": 743968.588951,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 184,
-   "p12": 0.1126738166630401,
+   "p12": 0.1126741314598535,
    "scored": true
   },
   {
@@ -573,7 +573,7 @@
    "volume": 113174.872342,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 368,
-   "p12": 0.14883669404393973,
+   "p12": 0.1488368975874116,
    "scored": true
   },
   {
@@ -588,7 +588,7 @@
    "volume": 45467.52868,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 184,
-   "p12": 0.1615165718220457,
+   "p12": 0.1615170101782153,
    "scored": true
   }
  ],
@@ -656,11 +656,11 @@
  ],
  "finance": {
   "taiex": {
-   "last": 38552.102,
+   "last": 38567.75,
    "asOf": "2026-12-29",
-   "change1d": 1.8,
-   "change5d": -2.45,
-   "drawdown60": 22.62,
+   "change1d": 1.84,
+   "change5d": -2.41,
+   "drawdown60": 22.59,
    "series": [
     {
      "d": "2026-10-01",
@@ -900,17 +900,17 @@
     },
     {
      "d": "2026-12-29",
-     "c": 38552.102
+     "c": 38567.75
     }
    ],
    "stale": false
   },
   "usdtwd": {
-   "last": 33.087,
+   "last": 33.053,
    "asOf": "2026-12-29",
-   "change1d": 0.31,
-   "change5d": -0.05,
-   "drawdown60": 0.31,
+   "change1d": 0.21,
+   "change5d": -0.15,
+   "drawdown60": 0.41,
    "series": [
     {
      "d": "2026-10-05",
@@ -1150,7 +1150,7 @@
     },
     {
      "d": "2026-12-29",
-     "c": 33.087
+     "c": 33.053
     }
    ],
    "stale": false
@@ -1766,84 +1766,84 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 1161
+   "ms": 530
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 527
+   "ms": 158
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 333
+   "ms": 214
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 427
+   "ms": 322
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 1184
+   "ms": 1003
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 657
+   "ms": 634
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1104
+   "ms": 1289
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 409
+   "ms": 652
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 398
+   "ms": 496
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 202
+   "ms": 145
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 197
+   "ms": 145
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 684
+   "ms": 661
   }
  ]
 }
