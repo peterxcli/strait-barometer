@@ -251,6 +251,11 @@ tr:last-child td { border-bottom: 0; }
 .timeline h3 small { font-weight: 400; color: var(--ink-2); font-size: 13px; margin-left: 8px; }
 .timeline p { max-width: 70ch; }
 .timeline .facts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.timeline .refs { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+/* an unnamed surge is a hollow diamond, so it differs from a named exercise by shape as well as colour */
+.timeline li.is-surge::before { border-radius: 2px; transform: rotate(45deg) scale(.8); background: var(--plane); border-color: var(--series-2); }
+.timeline-note { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; max-width: 76ch; }
+.timeline-note p + p { margin-top: 8px; }
 
 /* prose (about) */
 .prose { max-width: 74ch; }

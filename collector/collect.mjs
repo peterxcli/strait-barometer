@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Collects every source, scores it, and writes latest.json / history.json / pla.json.
+// Collects every source, scores it, and writes latest.json / history.json / pla.json / exercises.json.
 // Usage: node collector/collect.mjs --out <dir>
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,6 +9,7 @@ import {
   marketsScore, advisoriesScore, newsScore, financeScore, pctChange, drawdown,
 } from './lib/score.mjs';
 import { URLS, ADVISORY_SOURCES, fetchPla, fetchMarkets, fetchSeries, fetchNews } from './lib/sources.mjs';
+import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
 
 const HISTORY_MAX = 2000;
 const PLA_KEEP_DAYS = 120;
@@ -31,6 +32,7 @@ const now = new Date();
 const prev = await readJson('latest.json', null);
 const history = await readJson('history.json', []);
 const plaCache = (await readJson('pla.json', { days: {} })).days ?? {};
+const prevTimeline = (await readJson('exercises.json', { items: [] })).items ?? [];
 
 const sources = [];
 async function run(id, name, url, fn) {
@@ -45,17 +47,18 @@ async function run(id, name, url, fn) {
   }
 }
 
-const [pla, markets, taiex, usdtwd, newsZh, newsEn, ...advisoryResults] = await Promise.all([
+const [pla, markets, taiex, usdtwd, newsZh, newsEn, wiki, ...advisoryResults] = await Promise.all([
   run('mnd', '中華民國國防部 即時軍事動態', URLS.mndList, () => fetchPla(plaCache)),
   run('polymarket', 'Polymarket 預測市場', 'https://polymarket.com/search?_q=taiwan', () => fetchMarkets(now)),
   run('taiex', '台股加權指數（Yahoo Finance）', 'https://finance.yahoo.com/quote/%5ETWII', () => fetchSeries('^TWII')),
   run('usdtwd', '美元兌新台幣（Yahoo Finance）', 'https://finance.yahoo.com/quote/TWD%3DX', () => fetchSeries('TWD=X')),
   run('news-zh', 'Google 新聞（中文）', 'https://news.google.com/', () => fetchNews('zh', now)),
   run('news-en', 'Google News (English)', 'https://news.google.com/', () => fetchNews('en', now)),
+  run('wikipedia', '中文維基百科 環台軍演條目', WIKI.page, fetchWikiExercises),
   ...ADVISORY_SOURCES.map((s) => run(`advisory-${s.id}`, s.name, s.url, s.run)),
 ]);
 
-const ORDER = ['mnd', 'polymarket', 'advisory-us', 'advisory-uk', 'advisory-ca', 'advisory-jp', 'advisory-de', 'news-zh', 'news-en', 'taiex', 'usdtwd'];
+const ORDER = ['mnd', 'polymarket', 'advisory-us', 'advisory-uk', 'advisory-ca', 'advisory-jp', 'advisory-de', 'news-zh', 'news-en', 'taiex', 'usdtwd', 'wikipedia'];
 sources.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 // Each component keeps its previous value (flagged stale) when its source is down.
@@ -123,6 +126,10 @@ setComponent('finance', taiex || usdtwd ? financeScore(closes(taiex), closes(usd
   ].filter(Boolean).join('；') || '暫無資料',
 });
 
+// -- exercise timeline (does not feed the index)
+const timeline = buildTimeline({ prevItems: prevTimeline, wikiItems: wiki, days: plaDaysAll });
+const backfilled = pla ? await backfillStats(timeline, { newest: plaDaysAll.at(-1)?.date, oldestCached: plaDaysAll[0]?.date }) : 0;
+
 // -- composite index and scan cadence
 const scores = Object.fromEntries(Object.entries(components).map(([k, c]) => [k, c.score]));
 const index = composite(scores) ?? { value: prev?.index?.value ?? 0, weighted: null, peak: null, peakComponent: null, tier: tierFor(prev?.index?.value ?? 0).id };
@@ -159,8 +166,16 @@ history.push({ t: latest.generatedAt, index: index.value, c: scores });
 await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, 'latest.json'), JSON.stringify(latest, null, 1));
 await writeFile(path.join(outDir, 'history.json'), JSON.stringify(history.slice(-HISTORY_MAX)));
+await writeFile(path.join(outDir, 'exercises.json'), JSON.stringify({
+  schema: 1,
+  updatedAt: latest.generatedAt,
+  wiki: { ok: Boolean(wiki), url: WIKI.page, query: WIKI.search },
+  surgeMinScore: SURGE_MIN_SCORE,
+  items: timeline,
+}, null, 1));
 await writeFile(path.join(outDir, 'pla.json'), JSON.stringify({ updatedAt: latest.generatedAt, days: Object.fromEntries(plaDaysAll.map((d) => [d.date, d])) }));
 
 console.log(`index ${index.value} (${tier.label}) | next scan in ${intervalMinutes} min | sources ok ${sources.length - failed}/${sources.length}`);
 for (const [k, c] of Object.entries(components)) console.log(`  ${k.padEnd(10)} ${String(c.score).padStart(5)}${c.stale ? ' (stale)' : ''}  ${c.summary}`);
+console.log(`  timeline   ${timeline.filter((x) => x.kind === 'named').length} named, ${timeline.filter((x) => x.kind === 'surge').length} surges${backfilled ? `, looked up MND figures for ${backfilled}` : ''}`);
 for (const s of sources.filter((x) => !x.ok)) console.log(`  FAILED ${s.id}: ${s.error}`);

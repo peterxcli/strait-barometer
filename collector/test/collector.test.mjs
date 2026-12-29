@@ -5,6 +5,9 @@ import { stripHtml, decodeEntities } from '../lib/util.mjs';
 import {
   TIERS, tierFor, composite, militaryDayScore, militaryScore, annualized, marketsScore, advisoriesScore, newsScore, headlineLevel, financeScore,
 } from '../lib/score.mjs';
+import {
+  datesFromText, codename, summarize, parseWikiPages, parseWikidata, toExercise, windowStats, detectSurges, buildTimeline, backfillStats,
+} from '../lib/exercises.mjs';
 import { parseMndList, parseMndReport, parsePolymarket, parseUs, parseUk, parseCa, parseJp, parseDe, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
 
 const MIN = 60000;
@@ -91,6 +94,12 @@ test('MND list and report parsing', () => {
   const noAir = '迄0600時止，偵獲共艦6艘，持續在臺海周邊活動。三、上述期間未偵獲共機，故無提供航跡圖。';
   assert.deepEqual(parseMndReport(noAir), { aircraft: 0, crossing: 0, vessels: 6, official: 0, balloons: 0 });
   assert.equal(parseMndReport('本部新聞稿'), null);
+  // The median-line count is worded several ways; all of them must be read.
+  const crossing = (t) => parseMndReport(t).crossing;
+  assert.equal(crossing('偵獲共機130架次（逾越中線進入北部、中部、西南及東部空域90架次）、共艦14艘及公務船8艘'), 90);
+  assert.equal(crossing('偵獲共機6架次（逾越中線進入西南空域2架）、共艦8艘及公務船1艘'), 2);
+  assert.equal(crossing('偵獲共機70架次(其中逾越海峽中線及其延伸線進入西南及東南空域35架次)、共艦11艘次'), 35);
+  assert.equal(crossing('偵獲共機8架次（進入北部、西南及東部空域8架次）、共艦7艘及公務船2艘'), 0);
 });
 
 test('text helpers', () => {
@@ -141,4 +150,104 @@ test('Yahoo chart and news RSS parsing', () => {
   const out = parseNewsRss(xml, 'zh', now);
   assert.equal(out.length, 1);
   assert.deepEqual([out[0].title, out[0].source, out[0].level], ['共軍實彈演習', '某報', 'high']);
+});
+
+// ---- exercise timeline ------------------------------------------------------
+
+test('timeline: dates come from the article lead, limited to the title month', () => {
+  assert.deepEqual(datesFromText('2025年12月環台軍事演練', '代號為「正義使命-2025」，於2025年12月29日至31日進行'), { start: '2025-12-29', end: '2025-12-31', precision: 'day' });
+  assert.deepEqual(datesFromText('2025年4月環台軍事演練', '於北京時間2025年4月1日至4月2日組織'), { start: '2025-04-01', end: '2025-04-02', precision: 'day' });
+  assert.deepEqual(datesFromText('2024年10月環台軍事演練', '於北京時間2024年10月14日組織'), { start: '2024-10-14', end: '2024-10-14', precision: 'day' });
+  // An earlier single date (the transit) must not win over the exercise's own range, and April is the wrong month.
+  const aug = '2023年4月，為回應過境。8月17日副總統過境美國，解放軍又於8月24日至25日採取演練。';
+  assert.deepEqual(datesFromText('2023年8月環台軍事演練', aug), { start: '2023-08-24', end: '2023-08-25', precision: 'day' });
+  assert.deepEqual(datesFromText('2023年4月環台軍事演練', '第一階段（4月5—7日）'), { start: '2023-04-05', end: '2023-04-07', precision: 'day' });
+  assert.deepEqual(datesFromText('2027年3月環台軍事演練', '是一次演習。'), { start: '2027-03', end: null, precision: 'month' });
+  assert.equal(datesFromText('某次危機', '沒有日期').start, null);
+});
+
+test('timeline: codename and summary', () => {
+  assert.equal(codename('演習代號為「聯合利劍-2024B」。'), '聯合利劍-2024B');
+  assert.equal(codename('演訓代號是「多兵種聯合戰備警巡和實戰化演練 」。'), '多兵種聯合戰備警巡和實戰化演練');
+  assert.equal(codename('是一次演習行動。'), null);
+  const first = `${'甲'.repeat(60)}。`;
+  assert.equal(summarize(`${first}${'乙'.repeat(10)}。`), first); // one full sentence is enough
+  const short = `很短。\n${'乙'.repeat(20)}。${'丙'.repeat(60)}。`;
+  assert.equal(summarize(short), `很短。 ${'乙'.repeat(20)}。${'丙'.repeat(60)}。`); // keeps going until it has at least 50 characters
+  const long = summarize('長'.repeat(400));
+  assert.equal(long.length, 150);
+  assert.equal(long.endsWith('…'), true);
+});
+
+test('timeline: Wikipedia pages plus Wikidata dates become entries', () => {
+  const pages = parseWikiPages([
+    { pageid: 1, title: '2024年5月環台軍事演練', fullurl: 'https://zh.wikipedia.org/wiki/x', pageprops: { wikibase_item: 'Q1' }, extract: '於北京時間2024年5月23日至24日進行，演習代號為「聯合利劍-2024A」。' },
+    { pageid: 2, title: '2022年環台軍事演練', fullurl: 'https://zh.wikipedia.org/wiki/y', pageprops: { wikibase_item: 'Q2' }, extract: '因8月2日訪台而展開。' },
+    { pageid: 3, title: '不存在', missing: true },
+  ]);
+  assert.equal(pages.length, 2);
+  const time = (t, precision = 11) => [{ mainsnak: { datavalue: { value: { time: t, precision } } } }];
+  const wd = parseWikidata({ entities: {
+    Q1: { claims: { P585: time('+2024-05-00T00:00:00Z', 10) } },
+    Q2: { claims: { P580: time('+2022-08-04T00:00:00Z') } },
+  } });
+  assert.deepEqual(wd, { Q1: { start: null, end: null }, Q2: { start: '2022-08-04', end: null } });
+  const a = toExercise(pages[0], wd.Q1);
+  assert.deepEqual([a.id, a.start, a.end, a.codename, a.kind], ['Q1', '2024-05-23', '2024-05-24', '聯合利劍-2024A', 'named']);
+  const b = toExercise(pages[1], wd.Q2);
+  assert.deepEqual([b.start, b.end, b.precision], ['2022-08-04', null, 'day']);
+  assert.equal(toExercise({ qid: null, pageid: 9, title: '某次危機', url: 'https://zh.wikipedia.org/wiki/z', extract: '' }, undefined), null);
+});
+
+test('timeline: surges, MND figures and persistence', () => {
+  const day = (date, aircraft, crossing = 0, vessels = 6) => ({ id: 1, date, aircraft, crossing, vessels, official: 0, balloons: 0, url: `https://www.mnd.gov.tw/news/plaact/${date}` });
+  const quiet = ['2027-03-01', '2027-03-02', '2027-03-03'].map((d) => day(d, 5));
+  const hot = [day('2027-03-10', 90, 60, 20), day('2027-03-11', 12), day('2027-03-12', 120, 80, 25)];
+  const days = [...quiet, ...hot, day('2027-03-20', 8)];
+
+  const surges = detectSurges(days);
+  assert.equal(surges.length, 1);
+  assert.deepEqual([surges[0].id, surges[0].start, surges[0].end], ['surge-2027-03-10', '2027-03-09', '2027-03-11']);
+  assert.deepEqual([surges[0].mnd.peakAircraft, surges[0].mnd.peakCrossing, surges[0].mnd.peakShips, surges[0].mnd.peakDate], [120, 80, 25, '2027-03-12']);
+  assert.equal(windowStats(days, '2027-04-01', '2027-04-02'), null);
+
+  // Before Wikipedia has an article, the surge stands on its own.
+  const before = buildTimeline({ prevItems: [], wikiItems: [], days });
+  assert.deepEqual(before.map((x) => x.kind), ['surge']);
+
+  // Once the article exists the surge is folded into it and the entry carries the MND figures.
+  const named = { id: 'Q9', kind: 'named', title: '2027年3月環台軍事演練', codename: null, start: '2027-03-09', end: '2027-03-11', precision: 'day', summary: 's', url: 'https://zh.wikipedia.org/wiki/q9' };
+  const after = buildTimeline({ prevItems: before, wikiItems: [named], days });
+  assert.deepEqual(after.map((x) => x.id), ['Q9']);
+  assert.equal(after[0].mnd.peakAircraft, 120);
+
+  // Wikipedia down and the days long gone from the cache: the published entry and its figures survive.
+  const later = buildTimeline({ prevItems: after, wikiItems: null, days: [day('2027-09-01', 4)] });
+  assert.deepEqual(later.map((x) => [x.id, x.mnd.peakAircraft]), [['Q9', 120]]);
+
+  // An unnamed surge also survives after its days leave the cache.
+  const kept = buildTimeline({ prevItems: before, wikiItems: [], days: [day('2027-09-01', 4)] });
+  assert.deepEqual(kept.map((x) => x.id), ['surge-2027-03-10']);
+});
+
+test('timeline: older exercises get one MND lookup each', async () => {
+  const items = [
+    { id: 'Q1', kind: 'named', start: '2025-12-29', end: '2025-12-31', precision: 'day' },
+    { id: 'Q2', kind: 'named', start: '1995-07-21', end: '1996-03-23', precision: 'day' },
+    { id: 'Q3', kind: 'named', start: '2026-12-20', end: '2026-12-21', precision: 'day' },
+    { id: 'Q4', kind: 'named', start: '2023-08', end: null, precision: 'month' },
+  ];
+  const calls = [];
+  const lookup = async (from, to) => {
+    calls.push([from, to]);
+    return [{ date: '2025-12-30', aircraft: 130, crossing: 90, vessels: 14, official: 8, url: 'https://www.mnd.gov.tw/news/plaact/85592' }];
+  };
+  const opts = { newest: '2026-12-28', oldestCached: '2026-12-02', lookup };
+  assert.equal(await backfillStats(items, opts), 2);
+  assert.deepEqual(calls, [['2025-12-30', '2026-01-01']]); // 1995 predates the MND list; Q3 is covered by the cache
+  assert.deepEqual([items[0].mnd.peakAircraft, items[0].mnd.peakShips, items[0].mndChecked], [130, 22, true]);
+  assert.equal(items[1].mndChecked, true);
+  assert.equal(items[2].mndChecked, undefined);
+  assert.equal(await backfillStats(items, opts), 0);
+  assert.equal(calls.length, 1);
 });

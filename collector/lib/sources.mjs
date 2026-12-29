@@ -39,7 +39,8 @@ export function parseMndReport(text) {
   if (aircraft == null && /未偵獲共機/.test(text)) aircraft = 0;
   const vessels = num(/共艦\s*(\d+)\s*艘/);
   if (aircraft == null && vessels == null) return null;
-  const crossing = num(/逾越[^。）)]*?計\s*(\d+)\s*架次/) ?? num(/其中\s*(\d+)\s*架次[^。]*?(?:逾越|進入)/) ?? 0;
+  // Wording varies: "逾越中線…空域計14架次", "…空域90架次", "…空域2架", "其中35架次逾越…".
+  const crossing = num(/逾越[^。）)\d]*(\d+)\s*架/) ?? num(/其中\s*(\d+)\s*架次?[^。）)]*?逾越/) ?? 0;
   return {
     aircraft: aircraft ?? 0,
     crossing: Math.min(crossing, aircraft ?? 0),
