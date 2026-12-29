@@ -20,7 +20,7 @@
 ```
 .github/workflows/scan.yml   每 15 分鐘喚醒 → gate 判斷是否到期 → 收集 → 發布
 collector/gate.mjs           讀上次掃描寫下的 nextScanAt，決定這次要不要跑
-collector/collect.mjs        抓資料、計分、寫出 latest.json / history.json / pla.json / exercises.json
+collector/collect.mjs        抓資料、計分、寫出 latest.json / history.json / pla.json / exercises.json / uptime.json
 collector/lib/score.mjs      計分模型與級距（純函式，有測試）
 collector/markets.config.mjs  Polymarket 市場自動納入的字詞規則
 collector/lib/sources.mjs    各資料來源的擷取與解析

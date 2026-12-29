@@ -8,6 +8,7 @@ import {
 import {
   datesFromText, codename, summarize, parseWikiPages, parseWikidata, toExercise, windowStats, detectSurges, buildTimeline, backfillStats,
 } from '../lib/exercises.mjs';
+import { recordUptime, taipeiDay } from '../lib/uptime.mjs';
 import { parseMndList, parseMndReport, parsePolymarket, matchMarket, MARKET_RULE, parseUs, parseUk, parseCa, parseJp, parseDe, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
 
 const MIN = 60000;
@@ -291,4 +292,25 @@ test('timeline: older exercises get one MND lookup each', async () => {
   assert.equal(items[2].mndChecked, undefined);
   assert.equal(await backfillStats(items, opts), 0);
   assert.equal(calls.length, 1);
+});
+
+// ---- source uptime ------------------------------------------------------------
+
+test('uptime: scans are counted per source and Taipei day', () => {
+  // 18:30 UTC is already the next day in Taipei.
+  assert.equal(taipeiDay(new Date('2026-12-28T18:30:00Z')), '2026-12-29');
+  const scan = (a, b) => [{ id: 'mnd', ok: a }, { id: 'polymarket', ok: b }];
+  let u = recordUptime(null, scan(true, true), new Date('2026-12-28T18:30:00Z'));
+  u = recordUptime(u, scan(true, false), new Date('2026-12-29T03:00:00Z'));
+  u = recordUptime(u, scan(false, false), new Date('2026-12-29T17:00:00Z')); // 01:00 on the 30th in Taipei
+  assert.deepEqual(u.days, {
+    '2026-12-29': { mnd: [2, 2], polymarket: [1, 2] },
+    '2026-12-30': { mnd: [0, 1], polymarket: [0, 1] },
+  });
+  // A source added later starts counting from its first scan; old days fall off the end.
+  const before = structuredClone(u);
+  const next = recordUptime(u, [...scan(true, true), { id: 'wikipedia', ok: true }], new Date('2026-12-31T03:00:00Z'), 2);
+  assert.deepEqual(u, before);
+  assert.deepEqual(Object.keys(next.days), ['2026-12-30', '2026-12-31']);
+  assert.deepEqual(next.days['2026-12-31'], { mnd: [1, 1], polymarket: [1, 1], wikipedia: [1, 1] });
 });

@@ -1,5 +1,5 @@
 import { h, s, $, fmt, link, tierIcon, loadJson, mountMasthead, mountFooter, showError, headlineItem, COMPONENT_NAMES } from './common.js';
-import { lineChart, stackedColumns, sparkline, tableView, legend } from './charts.js';
+import { lineChart, stackedColumns, sparkline, tableView, legend, statusStrip } from './charts.js';
 
 mountMasthead('index.html');
 
@@ -166,22 +166,66 @@ function news(d) {
   return el;
 }
 
-function sourcesList(d) {
-  return section('資料來源狀態', `本次掃描 ${d.sources.filter((x) => x.ok).length} / ${d.sources.length} 個來源成功`,
-    card('', h('ul', { class: 'sources' }, d.sources.map((x) => h('li', {},
-      h('span', { class: `state${x.ok ? '' : ' bad'}` }, x.ok ? '✓ 正常' : '✕ 失敗'), link(x.url, x.name))))));
+const UPTIME_DAYS = 60;
+const STATE_LABEL = { ok: '全部成功', partial: '部分失敗', fail: '全部失敗', none: '沒有掃描' };
+
+// A check in a circle for "working", an exclamation in a triangle for "failing": shape as well as colour.
+const statusIcon = (ok) => s('svg', { class: `status-icon ${ok ? 'is-ok' : 'is-bad'}`, viewBox: '0 0 20 20', 'aria-hidden': 'true' },
+  ok
+    ? [s('circle', { cx: 10, cy: 10, r: 9, fill: 'currentColor' }), s('path', { d: 'M5.8 10.4 8.7 13.2 14.3 7.3', fill: 'none', stroke: 'var(--surface)', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })]
+    : [s('path', { d: 'M10 2 18.6 17.2H1.4Z', fill: 'currentColor', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round' }), s('path', { d: 'M10 7.6v4.4M10 14.7v.1', fill: 'none', stroke: 'var(--surface)', 'stroke-width': 2, 'stroke-linecap': 'round' })]);
+
+/** The last n Taipei calendar days as 'YYYY-MM-DD', oldest first. */
+function recentDays(n, now = new Date()) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  const base = Date.parse(`${today}T00:00:00Z`);
+  return Array.from({ length: n }, (_, i) => new Date(base - (n - 1 - i) * 86400000).toISOString().slice(0, 10));
+}
+
+function sourceCard(x, keys, uptime) {
+  let okSum = 0, totalSum = 0;
+  const days = keys.map((key) => {
+    const [ok, total] = uptime?.days?.[key]?.[x.id] ?? [0, 0];
+    okSum += ok;
+    totalSum += total;
+    const state = !total ? 'none' : ok === total ? 'ok' : ok === 0 ? 'fail' : 'partial';
+    const title = `${Number(key.slice(0, 4))}/${fmt.ymd(key)}`;
+    return { title, state, rows: total ? [{ label: STATE_LABEL[state], value: `${ok} / ${total} 次掃描` }] : [{ label: '這天沒有掃描紀錄' }] };
+  });
+  const rate = totalSum ? `成功率 ${fmt.num((okSum / totalSum) * 100, okSum === totalSum ? 0 : 1)}%` : '尚無紀錄';
+  const strip = h('div', { class: 'status-strip' });
+  statusStrip(strip, { days, label: `${x.name}：近 ${keys.length} 天每日掃描結果，${rate}` });
+  return h('div', { class: 'status-item' },
+    h('div', { class: 'status-head' }, link(x.url, x.name, { class: 'status-name' }), h('span', { class: 'status-now' }, statusIcon(x.ok), x.ok ? '正常' : '失敗')),
+    strip,
+    h('div', { class: 'status-scale' }, h('span', {}, `${keys.length} 天前`), h('i'), h('span', {}, rate), h('i'), h('span', {}, '今天')),
+    h('div', { class: 'status-note' }, x.ok
+      ? `本次耗時 ${fmt.num(x.ms / 1000, 1)} 秒${totalSum ? ` · 累計 ${fmt.num(totalSum)} 次掃描` : ''}`
+      : `本次失敗：${x.error ?? '未知錯誤'}`));
+}
+
+function sourcesList(d, uptime) {
+  const keys = recentDays(UPTIME_DAYS);
+  const bad = d.sources.filter((x) => !x.ok).length;
+  const swatch = (state) => h('span', {}, h('i', { class: `tick-${state}` }), STATE_LABEL[state]);
+  return section('資料來源狀態', `本次掃描 ${d.sources.length - bad} / ${d.sources.length} 個來源成功`,
+    h('div', { class: 'card status-card' },
+      h('div', { class: 'status-banner' }, statusIcon(!bad), bad ? `${bad} 個來源這次沒有成功，相關數字沿用上一次的資料` : '所有來源運作正常'),
+      h('div', { class: 'status-grid' }, d.sources.map((x) => sourceCard(x, keys, uptime)), d.sources.length % 2 ? h('div', { class: 'status-item' }) : null)),
+    h('div', { class: 'legend status-legend' }, ['ok', 'partial', 'fail', 'none'].map(swatch),
+      h('span', {}, `每一格是一天（台北時間）內所有掃描的結果${uptime?.days ? `，自 ${Object.keys(uptime.days).sort()[0]} 起記錄` : ''}`)));
 }
 
 // ---- boot -------------------------------------------------------------------
 
 let shown = null;
 async function refresh() {
-  const [d, history] = await Promise.all([loadJson('data/latest.json'), loadJson('data/history.json').catch(() => [])]);
+  const [d, history, uptime] = await Promise.all([loadJson('data/latest.json'), loadJson('data/history.json').catch(() => []), loadJson('data/uptime.json').catch(() => null)]);
   if (d.generatedAt === shown) return;
   shown = d.generatedAt;
   hero(d);
   const notice = d.degraded ? [h('p', { class: 'notice' }, '這次掃描有半數以上的來源連不上，部分數字沿用舊資料；系統會在一小時內重試。')] : [];
-  $('#main').replaceChildren(...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), finance(d), news(d), sourcesList(d));
+  $('#main').replaceChildren(...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), finance(d), news(d), sourcesList(d, uptime));
   mountFooter(d);
 }
 

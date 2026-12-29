@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Collects every source, scores it, and writes latest.json / history.json / pla.json / exercises.json.
+// Collects every source, scores it, and writes latest.json / history.json / pla.json / exercises.json / uptime.json.
 // Usage: node collector/collect.mjs --out <dir>
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -10,6 +10,7 @@ import {
 } from './lib/score.mjs';
 import { URLS, ADVISORY_SOURCES, MARKET_RULE, fetchPla, fetchMarkets, fetchSeries, fetchNews } from './lib/sources.mjs';
 import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
+import { recordUptime } from './lib/uptime.mjs';
 
 const HISTORY_MAX = 2000;
 const PLA_KEEP_DAYS = 120;
@@ -33,6 +34,7 @@ const prev = await readJson('latest.json', null);
 const history = await readJson('history.json', []);
 const plaCache = (await readJson('pla.json', { days: {} })).days ?? {};
 const prevTimeline = (await readJson('exercises.json', { items: [] })).items ?? [];
+const prevUptime = await readJson('uptime.json', null);
 
 const sources = [];
 async function run(id, name, url, fn) {
@@ -176,6 +178,7 @@ await writeFile(path.join(outDir, 'exercises.json'), JSON.stringify({
   surgeMinScore: SURGE_MIN_SCORE,
   items: timeline,
 }, null, 1));
+await writeFile(path.join(outDir, 'uptime.json'), JSON.stringify(recordUptime(prevUptime, sources, now)));
 await writeFile(path.join(outDir, 'pla.json'), JSON.stringify({ updatedAt: latest.generatedAt, days: Object.fromEntries(plaDaysAll.map((d) => [d.date, d])) }));
 
 console.log(`index ${index.value} (${tier.label}) | next scan in ${intervalMinutes} min | sources ok ${sources.length - failed}/${sources.length}`);

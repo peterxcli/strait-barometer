@@ -10,9 +10,10 @@ function tooltip() {
 }
 function showTip(title, rows, x, y) {
   const t = tooltip();
+  // replaceChildren does not flatten arrays (it would print them as text), so the rows are spread.
   t.replaceChildren(
     h('div', { class: 'tt-title' }, title),
-    rows.map((r) => h('div', { class: 'tt-row' }, r.color ? h('i', { class: 'tt-key', style: `background:${r.color}` }) : null, h('span', {}, r.label), h('b', {}, r.value))),
+    ...rows.map((r) => h('div', { class: 'tt-row' }, r.color ? h('i', { class: 'tt-key', style: `background:${r.color}` }) : null, h('span', {}, r.label), h('b', {}, r.value ?? ''))),
   );
   t.hidden = false;
   const w = t.offsetWidth, ht = t.offsetHeight;
@@ -197,6 +198,31 @@ export function tableView(columns, rows, caption = '資料表') {
     h('div', { class: 'table-scroll' }, h('table', {},
       h('thead', {}, h('tr', {}, columns.map((c) => h('th', { class: c.num ? 'num' : null, scope: 'col' }, c.label)))),
       h('tbody', {}, rows.map((r) => h('tr', {}, r.map((cell, i) => h('td', { class: columns[i].num ? 'num' : null }, cell))))))));
+}
+
+/**
+ * Status-page strip: one tick per day, oldest on the left.
+ * days: [{ title, state: 'ok' | 'partial' | 'fail' | 'none', rows: [{label, value}] }]
+ */
+export function statusStrip(container, { days, label }) {
+  responsive(container, (W) => {
+    const H = 30, gap = 2, n = days.length;
+    const bw = Math.max(1, (W - gap * (n - 1)) / n);
+    const svg = s('svg', { class: 'strip', viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', tabindex: 0, 'aria-label': `${label}。使用左右方向鍵逐日查看。` });
+    const ticks = days.map((d, i) => svg.appendChild(s('rect', { class: `tick tick-${d.state}`, x: (i * (bw + gap)).toFixed(2), y: 0, width: bw.toFixed(2), height: H, rx: Math.min(2, bw / 2) })));
+    selectable(svg, n,
+      (ev) => {
+        const r = svg.getBoundingClientRect();
+        return Math.floor(((ev.clientX - r.left) / r.width) * n);
+      },
+      (i, ev) => {
+        ticks.forEach((t, j) => t.setAttribute('opacity', j === i ? 1 : 0.4));
+        const r = svg.getBoundingClientRect();
+        showTip(days[i].title, days[i].rows, ev ? ev.clientX : r.left + ((i + 0.5) / n) * r.width, ev ? ev.clientY : r.top + r.height / 2);
+      },
+      () => ticks.forEach((t) => t.setAttribute('opacity', 1)));
+    container.replaceChildren(svg);
+  });
 }
 
 export const legend = (series) => h('div', { class: 'legend' }, series.map((k) => h('span', {}, h('i', { style: `background:${k.color}` }), k.label)));

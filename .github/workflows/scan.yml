@@ -86,7 +86,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp -R site/. _site/
-          cp data/latest.json data/history.json data/exercises.json _site/data/
+          cp data/latest.json data/history.json data/exercises.json data/uptime.json _site/data/
 
       - uses: actions/upload-pages-artifact@v5
         with:
