@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "updatedAt": "2026-12-29T00:40:51.173Z",
+ "wiki": {
+  "ok": true,
+  "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
+  "query": "incategory:中华人民共和国军事演习 incategory:臺灣海峽危機"
+ },
+ "surgeMinScore": 50,
+ "items": [
+  {
+   "id": "Q137610564",
+   "kind": "named",
+   "title": "2025年12月環台軍事演練",
+   "codename": "正義使命-2025",
+   "start": "2025-12-29",
+   "end": "2025-12-31",
+   "precision": "day",
+   "summary": "2025年12月環台軍事演練，代號為「正義使命-2025」，是中國人民解放軍東部戰區於2025年12月29日至31日，組織戰區陸、海、空及火箭軍於臺灣周邊進行的軍事演習。",
+   "url": "https://zh.wikipedia.org/wiki/2025%E5%B9%B412%E6%9C%88%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": {
+    "from": "2025-12-30",
+    "to": "2026-01-01",
+    "reports": 3,
+    "peakAircraft": 130,
+    "peakCrossing": 90,
+    "peakShips": 25,
+    "peakDate": "2025-12-30",
+    "url": "https://www.mnd.gov.tw/news/plaact/85592"
+   },
+   "mndChecked": true
+  },
+  {
+   "id": "Q134880029",
+   "kind": "named",
+   "title": "2025年4月環台軍事演練",
+   "codename": "海峽雷霆-2025A",
+   "start": "2025-04-01",
+   "end": "2025-04-02",
+   "precision": "day",
+   "summary": "2025年4月環台軍事演練是中國人民解放軍東部戰區於北京時間2025年4月1日至4月2日組織戰區陸、海、空及火箭軍，以東部戰區為主，在馬祖、台灣本島西側周邊進行的軍事聯合演習，其中4月2日位於台灣海峽中部、南部的演習代號為「海峽雷霆-2025A」，但此次行動結束後，有關-2025B的演習直到當年結…",
+   "url": "https://zh.wikipedia.org/wiki/2025%E5%B9%B44%E6%9C%88%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": {
+    "from": "2025-04-02",
+    "to": "2025-04-03",
+    "reports": 2,
+    "peakAircraft": 76,
+    "peakCrossing": 37,
+    "peakShips": 31,
+    "peakDate": "2025-04-02",
+    "url": "https://www.mnd.gov.tw/news/plaact/84232"
+   },
+   "mndChecked": true
+  },
+  {
+   "id": "Q137610726",
+   "kind": "named",
+   "title": "2024年10月環台軍事演練",
+   "codename": "聯合利劍-2024B",
+   "start": "2024-10-14",
+   "end": "2024-10-14",
+   "precision": "day",
+   "summary": "2024年10月環台軍事演練是中國人民解放軍東部戰區於北京時間2024年10月14日組織戰區陸、海、空及火箭軍，在馬祖、臺灣本島周邊進行的軍事演習，演習代號為「聯合利劍-2024B」。",
+   "url": "https://zh.wikipedia.org/wiki/2024%E5%B9%B410%E6%9C%88%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": null,
+   "mndChecked": true
+  },
+  {
+   "id": "Q126082296",
+   "kind": "named",
+   "title": "2024年5月環台軍事演練",
+   "codename": "聯合利劍-2024A",
+   "start": "2024-05-23",
+   "end": "2024-05-24",
+   "precision": "day",
+   "summary": "2024年5月環台軍事演練，是中國人民解放軍東部戰區於北京時間2024年5月23日至24日組織戰區陸、海、空及火箭軍，在金門、馬祖、臺灣本島周邊進行的軍事演習，演習代號為「聯合利劍-2024A」。",
+   "url": "https://zh.wikipedia.org/wiki/2024%E5%B9%B45%E6%9C%88%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": null,
+   "mndChecked": true
+  },
+  {
+   "id": "Q133465860",
+   "kind": "named",
+   "title": "2023年8月環台軍事演練",
+   "codename": null,
+   "start": "2023-08-24",
+   "end": "2023-08-25",
+   "precision": "day",
+   "summary": "2023年8月環台軍事演練是中華人民共和國因中華民國副總統賴清德訪美而採取的演習行動。 2023年4月，為回應中華民國總統蔡英文過境美國，中華人民共和國展開2023年4月環台軍事演練。",
+   "url": "https://zh.wikipedia.org/wiki/2023%E5%B9%B48%E6%9C%88%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": {
+    "from": "2023-08-25",
+    "to": "2023-08-26",
+    "reports": 2,
+    "peakAircraft": 32,
+    "peakCrossing": 20,
+    "peakShips": 9,
+    "peakDate": "2023-08-26",
+    "url": "https://www.mnd.gov.tw/news/plaact/81881"
+   },
+   "mndChecked": true
+  },
+  {
+   "id": "Q117467699",
+   "kind": "named",
+   "title": "2023年4月環台軍事演練",
+   "codename": null,
+   "start": "2023-04-08",
+   "end": "2023-04-10",
+   "precision": "day",
+   "summary": "2023年4月環台軍事演練是中國人民解放軍的演習行動。 2023年4月5日中華民國總統蔡英文與美國眾議院議長凱文·麥卡錫在美國會晤計劃公佈後的中華人民共和國一系列軍事反應行動。",
+   "url": "https://zh.wikipedia.org/wiki/2023%E5%B9%B44%E6%9C%88%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": {
+    "from": "2023-04-09",
+    "to": "2023-04-11",
+    "reports": 3,
+    "peakAircraft": 91,
+    "peakCrossing": 54,
+    "peakShips": 12,
+    "peakDate": "2023-04-11",
+    "url": "https://www.mnd.gov.tw/news/plaact/81306"
+   },
+   "mndChecked": true
+  },
+  {
+   "id": "Q113435201",
+   "kind": "named",
+   "title": "2022年環台軍事演練",
+   "codename": "多兵種聯合戰備警巡和實戰化演練",
+   "start": "2022-08-04",
+   "end": null,
+   "precision": "day",
+   "summary": "2022年環台軍事演練是指因8月2日美國眾議院議長裴洛西訪台、艾德·馬基率國會代表團、以及其他國家同時期訪台行動，中國人民解放軍以軍事演訓名義在臺灣周圍展開的一系列軍事活動，演訓代號是「多兵種聯合戰備警巡和實戰化演練 」。",
+   "url": "https://zh.wikipedia.org/wiki/2022%E5%B9%B4%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4",
+   "mnd": null,
+   "mndChecked": true
+  },
+  {
+   "id": "Q705373",
+   "kind": "named",
+   "title": "台灣海峽飛彈危機",
+   "codename": null,
+   "start": "1995-07-21",
+   "end": "1996-03-23",
+   "precision": "day",
+   "summary": "臺灣海峽飛彈危機（英語：Third Taiwan Strait Crisis，又稱第三次臺灣海峽危機、1996年台海危機），是指1995年至1996年間中華人民共和國、中華民國與美國之間因臺灣外交活動以及中華民國首次總統直選等問題而發生的一系列外交、軍事與安全危機。",
+   "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E6%B5%B7%E5%B3%BD%E9%A3%9B%E5%BD%88%E5%8D%B1%E6%A9%9F",
+   "mnd": null,
+   "mndChecked": true
+  }
+ ]
+}
