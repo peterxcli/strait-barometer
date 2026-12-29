@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T02:39:07.279Z",
- "nextScanAt": "2026-12-30T02:39:07.279Z",
+ "generatedAt": "2026-12-29T02:43:50.729Z",
+ "nextScanAt": "2026-12-30T02:43:50.729Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "index": {
@@ -153,7 +153,7 @@
    "score": 50.5,
    "weight": 0.1,
    "stale": false,
-   "summary": "加權指數 5 日 -2.41%、距 60 日高點 −22.59%；美元兌新台幣 5 日 -0.15%"
+   "summary": "加權指數 5 日 -2.4%、距 60 日高點 −22.58%；美元兌新台幣 5 日 -0.14%"
   }
  },
  "pla": {
@@ -513,7 +513,7 @@
    "volume": 4864124.841323,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 368,
-   "p12": 0.08431585664607233,
+   "p12": 0.08431657550834526,
    "scored": true
   },
   {
@@ -543,7 +543,7 @@
    "volume": 743968.588951,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 184,
-   "p12": 0.1126741314598535,
+   "p12": 0.11267602218539396,
    "scored": true
   },
   {
@@ -573,7 +573,7 @@
    "volume": 113174.872342,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 368,
-   "p12": 0.1488368975874116,
+   "p12": 0.14883812009342057,
    "scored": true
   },
   {
@@ -588,7 +588,7 @@
    "volume": 45467.52868,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 184,
-   "p12": 0.1615170101782153,
+   "p12": 0.16151964302163224,
    "scored": true
   }
  ],
@@ -637,7 +637,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-29T02:11:18.000Z",
+   "updated": "2026-12-29T02:26:17.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "stale": false
   },
@@ -656,11 +656,11 @@
  ],
  "finance": {
   "taiex": {
-   "last": 38567.75,
+   "last": 38571.621,
    "asOf": "2026-12-29",
-   "change1d": 1.84,
-   "change5d": -2.41,
-   "drawdown60": 22.59,
+   "change1d": 1.85,
+   "change5d": -2.4,
+   "drawdown60": 22.58,
    "series": [
     {
      "d": "2026-10-01",
@@ -900,17 +900,17 @@
     },
     {
      "d": "2026-12-29",
-     "c": 38567.75
+     "c": 38571.621
     }
    ],
    "stale": false
   },
   "usdtwd": {
-   "last": 33.053,
+   "last": 33.056,
    "asOf": "2026-12-29",
-   "change1d": 0.21,
-   "change5d": -0.15,
-   "drawdown60": 0.41,
+   "change1d": 0.22,
+   "change5d": -0.14,
+   "drawdown60": 0.4,
    "series": [
     {
      "d": "2026-10-05",
@@ -1150,7 +1150,7 @@
     },
     {
      "d": "2026-12-29",
-     "c": 33.053
+     "c": 33.056
     }
    ],
    "stale": false
@@ -1331,6 +1331,15 @@
     "source": "Yahoo新聞",
     "url": "https://news.google.com/rss/articles/CBMinwRBVV95cUxNekNrenBGdENVMmhiN2hRdUtPelUyRUIwTmpibVZ5endlYjRuNmI4bVlfVHVzb0JOSXpLeWt6SUdmcG9NaHpDbDVUdXA5VzctVTMyQ2kxWnFCbzQtcUhMVTQ1ZVFfQ3hzMjBIaEtFaXVpd1kwSVZyVGE3SE1ybUUydW5GQjdveWswanZ2QVNJYXVQckxJRGRMUGVYLXZHajB5VEZQYzhQR2RsZHF0R1lyVThudU4zMEVvUmRUS0JIdVZ4QXVRU0h3WU91WUZQMFJsYmliWU1vdHI0UEJfR2dkYnBaZGZWc2RQZjJjV20ySFp6TkdaMGpIQy1xUVFhRUt5dWFHbWxaTEpNemFIU0xCVHptTi1ROFA0S1U3N0VuOGZNUjZMUzluX293S2xaVmg2QXQ3dXp6Nk0wNUxDdHlUY3l1dkZzUFdwMzFncTZLZFhjZ3ZMQlBHazJNS3dScEpVU3RudVFnYTM3d0VnTG9HWFZmMmVMak9qdFJTS0tBLUNPT2NPZlFSWDByeEpoWFd4bVdYYlg5Nnh4OFNCa2UyMUo3TjlxSE1fVG53a25SdXl5bVZHY3V2ZFNOOThvNHhvT3NnanNHY3pvdUhYSEh0eXhlWjNQdGtwSTB2eEtWczdyb09ZZm9VTGIwTXpvTHgySF9RRGp2WmVfZkJycjVJd0ZOS0g1NWFJeHl3VzI2WUMwU2YzOFo1YU93dlppUkE?oc=5",
     "publishedAt": "2026-12-28T12:54:47.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "預言2028攻守互換 作家點名民進黨4大困境",
+    "source": "鏡週刊Mirror Media",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1BQktJSldjS1VScUM3c1JJTldzd2RaeFNkemRudkNsblhWMHI3dGlGNVlnWk5WMHNpc3VidUdFQ1BISTloeFV5Wm1qSDJRUWZ3aktVUk1MV1FkS21G?oc=5",
+    "publishedAt": "2026-12-28T12:46:00.000Z",
     "lang": "zh",
     "level": "none",
     "calming": false
@@ -1748,15 +1757,6 @@
     "lang": "zh",
     "level": "none",
     "calming": false
-   },
-   {
-    "title": "解放軍戰場資料「分鐘級更新」！台灣也要用AI盯共軍 兩岸軍事競賽拚預警速度",
-    "source": "梅花新聞網",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yQjZOajhiLTZOa3lTQzRYUDhGQlJhS0k0dlJfUHhLbjZEOFE3ZXRwNG00QmROeVBXRS03dEVPUWczZWdhQUF1TUxMSFN0VEhOT2hJT2dTR0Q?oc=5",
-    "publishedAt": "2026-12-28T02:40:00.000Z",
-    "lang": "zh",
-    "level": "low",
-    "calming": false
    }
   ]
  },
@@ -1766,84 +1766,84 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 530
+   "ms": 675
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 158
+   "ms": 555
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 214
+   "ms": 139
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 322
+   "ms": 267
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 1003
+   "ms": 978
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 634
+   "ms": 1994
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1289
+   "ms": 1076
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 652
+   "ms": 337
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 496
+   "ms": 341
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 145
+   "ms": 128
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 145
+   "ms": 120
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 661
+   "ms": 543
   }
  ]
 }
