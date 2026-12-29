@@ -1,11 +1,14 @@
 // One fetcher + one pure parser per public source. Parsers are exported for tests.
 import { fetchText, fetchJson, stripHtml, decodeEntities, pool, sleep } from './util.mjs';
 import { annualized, headlineLevel, isCalming, MARKET_MIN_DAYS } from './score.mjs';
+import MARKET_RULE from '../markets.config.mjs';
+
+export { MARKET_RULE };
 
 export const URLS = {
   mndList: 'https://www.mnd.gov.tw/news/plaactlist',
   mndReport: (id) => `https://www.mnd.gov.tw/news/plaact/${id}`,
-  polymarket: 'https://gamma-api.polymarket.com/public-search?q=taiwan&limit_per_type=30',
+  polymarket: (q, page = 1) => `https://gamma-api.polymarket.com/public-search?${new URLSearchParams({ q, limit_per_type: '50', events_status: 'active', page: String(page) })}`,
   us: 'https://travel.state.gov/_res/rss/TAsTWs.xml',
   uk: 'https://www.gov.uk/api/content/foreign-travel-advice/taiwan',
   ca: 'https://data.international.gc.ca/travel-voyage/index-alpha-eng.json',
@@ -82,24 +85,45 @@ export async function fetchPla(cache = {}, { pages = 3, maxNew = 35 } = {}) {
 
 // ---- Polymarket -----------------------------------------------------------
 
-const CONFLICT = /(invade|invasion|blockade|military clash|\bwar\b|attack|quarantine|seize)/i;
+const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Case-insensitive, anchored at a word start; short words must match whole (see markets.config.mjs). */
+const wordRe = (w) => new RegExp(`\\b${escapeRe(w.trim()).replace(/\s+/g, '\\s+')}${w.trim().length < 5 ? '\\b' : ''}`, 'i');
+const firstMatch = (text, words) => words.find((w) => wordRe(w).test(text)) ?? null;
 
-function marketKind(text) {
+/**
+ * Decides whether a market title belongs on the barometer.
+ * -> { role: 'score' | 'watch', word } or null when the title does not qualify.
+ */
+export function matchMarket(title, rule = MARKET_RULE) {
+  if (!rule.mustInclude.every((group) => firstMatch(title, group))) return null;
+  const score = firstMatch(title, rule.scoreWords);
+  if (score) return { role: 'score', word: score };
+  const watch = firstMatch(title, rule.watchWords);
+  return watch ? { role: 'watch', word: watch } : null;
+}
+
+function marketKind(text, role) {
+  if (role === 'watch') return '相關市場';
   if (/blockade|quarantine/i.test(text)) return '封鎖台灣';
   if (/invade|invasion/i.test(text)) return '入侵台灣';
   if (/clash/i.test(text)) return '兩岸軍事衝突';
   return '台海衝突';
 }
 
-export function parsePolymarket(json, now = new Date()) {
+export function parsePolymarket(json, now = new Date(), rule = MARKET_RULE) {
   const out = [];
+  const seen = new Set();
   for (const ev of json?.events ?? []) {
     if (ev.closed || ev.active === false) continue;
     for (const m of ev.markets ?? []) {
       if (m.closed || m.active === false || m.archived) continue;
+      const key = m.conditionId ?? m.id ?? m.slug ?? `${ev.slug}|${m.question}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       const question = String(m.question || ev.title || '').replace(/\?+$/, '?');
-      const hay = `${question} ${ev.title ?? ''} ${ev.slug ?? ''}`;
-      if (!/taiwan/i.test(hay) || !CONFLICT.test(hay)) continue;
+      const title = `${question} ${ev.title ?? ''}`;
+      const match = matchMarket(title, rule);
+      if (!match) continue;
       let outcomes, prices;
       try {
         outcomes = JSON.parse(m.outcomes ?? '[]');
@@ -115,7 +139,9 @@ export function parsePolymarket(json, now = new Date()) {
       if (daysLeft <= 0) continue;
       out.push({
         question: question.slice(0, 160),
-        kind: marketKind(hay),
+        kind: marketKind(title, match.role),
+        role: match.role,
+        word: match.word,
         url: `https://polymarket.com/event/${encodeURIComponent(ev.slug ?? '')}`,
         yes,
         change1d: Number.isFinite(m.oneDayPriceChange) ? m.oneDayPriceChange : null,
@@ -124,16 +150,38 @@ export function parsePolymarket(json, now = new Date()) {
         endDate: new Date(end).toISOString(),
         daysLeft: Math.round(daysLeft),
         p12: annualized(yes, daysLeft),
-        scored: daysLeft >= MARKET_MIN_DAYS,
+        scored: match.role === 'score' && daysLeft >= MARKET_MIN_DAYS,
       });
     }
   }
-  // Nothing far enough out to annualise: fall back to scoring the raw prices.
-  if (out.length && !out.some((m) => m.scored)) for (const m of out) Object.assign(m, { scored: true, p12: m.yes });
-  return out.sort((a, b) => b.volume - a.volume).slice(0, 8);
+  // No conflict market far enough out to annualise: fall back to scoring their raw prices.
+  const conflict = out.filter((m) => m.role === 'score');
+  if (conflict.length && !conflict.some((m) => m.scored)) for (const m of conflict) Object.assign(m, { scored: true, p12: m.yes });
+  return out
+    .sort((a, b) => (a.role === b.role ? b.volume - a.volume : a.role === 'score' ? -1 : 1))
+    .slice(0, rule.maxListed ?? 12);
 }
 
-export const fetchMarkets = async (now) => parsePolymarket(await fetchJson(URLS.polymarket), now);
+/** Runs every configured search (all result pages) and merges the events before matching. */
+export async function fetchMarkets(now, rule = MARKET_RULE) {
+  const events = [];
+  let ok = 0;
+  let lastErr;
+  for (const q of rule.searches) {
+    try {
+      for (let page = 1; page <= 4; page++) {
+        const json = await fetchJson(URLS.polymarket(q, page));
+        events.push(...(json?.events ?? []));
+        if (!json?.pagination?.hasMore) break;
+      }
+      ok++;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  if (!ok) throw lastErr ?? new Error('no Polymarket search configured');
+  return parsePolymarket({ events }, now, rule);
+}
 
 // ---- travel advisories ----------------------------------------------------
 

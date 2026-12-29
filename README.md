@@ -22,6 +22,7 @@
 collector/gate.mjs           讀上次掃描寫下的 nextScanAt，決定這次要不要跑
 collector/collect.mjs        抓資料、計分、寫出 latest.json / history.json / pla.json / exercises.json
 collector/lib/score.mjs      計分模型與級距（純函式，有測試）
+collector/markets.config.mjs  Polymarket 市場自動納入的字詞規則
 collector/lib/sources.mjs    各資料來源的擷取與解析
 collector/lib/exercises.mjs  軍演時間軸：維基百科條目、日期與國防部通報數字
 site/                        靜態頁面，無建置步驟、無相依套件
@@ -51,6 +52,8 @@ python3 -m http.server -d site 8000           # 開 http://localhost:8000
 3. 到 Actions 手動執行一次 **Scan and publish**，之後就會自動排程。
 
 要調整級距或間隔，改 `collector/lib/score.mjs` 的 `TIERS`。
+
+Polymarket 市場依標題自動納入：標題同時含 Taiwan、China（或 Chinese／PRC／PLA／Beijing）與指定字詞就會出現。字詞分成「計分」與「僅列出」兩組，改 `collector/markets.config.mjs` 即可。
 
 軍演時間軸每次掃描自動產生（`collector/lib/exercises.mjs`）：演習清單來自中文維基百科的分類交集，日期來自 Wikidata 或條目首段，活動數字來自國防部每日通報；通報活動量達門檻但還沒有條目的日子，會先以「共軍活動高峰」列出。
 

@@ -122,9 +122,10 @@ function markets(d) {
       h('span', {}, `近 7 日 ${fmt.signed(m.change1w == null ? NaN : m.change1w * 100, 1, ' 點')}`),
       h('span', {}, `成交量 ${fmt.usd(m.volume)}`),
       h('span', {}, `剩 ${m.daysLeft} 天`),
-      h('span', {}, m.scored ? `換算 12 個月機率 ${(m.p12 * 100).toFixed(1)}%` : `距到期不足 ${d.config.marketMinDays} 天，不計分`)))))
+      h('span', {}, m.scored ? `換算 12 個月機率 ${(m.p12 * 100).toFixed(1)}%` : m.role === 'watch' ? '僅列出，不計分' : `距到期不足 ${d.config.marketMinDays} 天，不計分`),
+      m.word ? h('span', {}, `符合字詞 ${m.word}`) : null))))
     : h('p', { class: 'empty' }, '目前沒有開放中的相關市場');
-  return section('預測市場', ['Polymarket 上與台海衝突相關的市場，數字是「是」的成交價', staleTag(d.components.markets.stale)], card('', body));
+  return section('預測市場', ['標題同時提到台灣、中國與指定字詞的 Polymarket 市場會自動納入，數字是「是」的成交價', staleTag(d.components.markets.stale)], card('', body));
 }
 
 function advisories(d) {

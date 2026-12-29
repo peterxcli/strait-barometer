@@ -8,7 +8,7 @@ import {
   WEIGHTS, BLEND, CORE, TIERS, MILITARY_REF, MARKET_MIN_DAYS, MARKET_FULL_SCALE, tierFor, composite, militaryScore, militaryDayScore,
   marketsScore, advisoriesScore, newsScore, financeScore, pctChange, drawdown,
 } from './lib/score.mjs';
-import { URLS, ADVISORY_SOURCES, fetchPla, fetchMarkets, fetchSeries, fetchNews } from './lib/sources.mjs';
+import { URLS, ADVISORY_SOURCES, MARKET_RULE, fetchPla, fetchMarkets, fetchSeries, fetchNews } from './lib/sources.mjs';
 import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
 
 const HISTORY_MAX = 2000;
@@ -84,8 +84,11 @@ if (plaLatest && plaAgeDays > 3) components.military.stale = true;
 // -- markets
 const marketList = markets ?? prev?.markets ?? [];
 const topMarket = marketList.filter((m) => m.scored).sort((a, b) => b.p12 - a.p12)[0];
+const conflictMarkets = marketList.filter((m) => m.role !== 'watch').length;
 setComponent('markets', markets ? marketsScore(markets) : null, {
-  summary: topMarket ? `${marketList.length} 個衝突相關市場，最高年化機率 ${(topMarket.p12 * 100).toFixed(1)}%（${topMarket.kind}）` : '目前沒有開放中的相關市場',
+  summary: topMarket
+    ? `${conflictMarkets} 個衝突市場${marketList.length > conflictMarkets ? `、${marketList.length - conflictMarkets} 個僅列出的相關市場` : ''}，最高年化機率 ${(topMarket.p12 * 100).toFixed(1)}%（${topMarket.kind}）`
+    : marketList.length ? `${marketList.length} 個相關市場，皆不計分` : '目前沒有開放中的相關市場',
 });
 
 // -- advisories
@@ -151,7 +154,7 @@ const latest = {
   intervalMinutes,
   degraded,
   index,
-  config: { weights: WEIGHTS, blend: BLEND, core: CORE, tiers: TIERS, militaryRef: MILITARY_REF, marketMinDays: MARKET_MIN_DAYS, marketFullScale: MARKET_FULL_SCALE },
+  config: { weights: WEIGHTS, blend: BLEND, core: CORE, tiers: TIERS, militaryRef: MILITARY_REF, marketMinDays: MARKET_MIN_DAYS, marketFullScale: MARKET_FULL_SCALE, marketRule: MARKET_RULE },
   components,
   pla: { latest: plaLatest, avg7: { aircraft: avg('aircraft'), crossing: avg('crossing'), vessels: avg('vessels'), official: avg('official') }, days: plaDays },
   markets: marketList,

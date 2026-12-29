@@ -8,7 +8,7 @@ import {
 import {
   datesFromText, codename, summarize, parseWikiPages, parseWikidata, toExercise, windowStats, detectSurges, buildTimeline, backfillStats,
 } from '../lib/exercises.mjs';
-import { parseMndList, parseMndReport, parsePolymarket, parseUs, parseUk, parseCa, parseJp, parseDe, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
+import { parseMndList, parseMndReport, parsePolymarket, matchMarket, MARKET_RULE, parseUs, parseUk, parseCa, parseJp, parseDe, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
 
 const MIN = 60000;
 
@@ -124,6 +124,47 @@ test('Polymarket: keeps open conflict markets only', () => {
   const soon = parsePolymarket({ events: [{ slug: 'china-x-taiwan-military-clash', title: 'clash', markets: [market({ endDate: '2027-01-01T04:59:00Z' })] }] }, now);
   assert.equal(soon[0].scored, true);
   assert.equal(soon[0].p12, 0.06);
+});
+
+test('Polymarket: titles are matched by the configured words', () => {
+  const role = (t) => matchMarket(t)?.role ?? null;
+  assert.equal(role('Will China invade Taiwan by June 30, 2027?'), 'score');
+  assert.equal(role('China blockades Taiwan by...?'), 'score');
+  assert.equal(role('China x Taiwan military clash before 2027?'), 'score');
+  assert.equal(role('Will the PLA attack Taiwanese islands in 2027?'), 'score');
+  assert.equal(role('Will China hold military drills around Taiwan in March?'), 'watch');
+  assert.equal(role('Will China sanction Taiwan chipmakers?'), 'watch');
+  // Needs Taiwan AND China AND a listed word.
+  assert.equal(role('Will Russia invade Taiwan?'), null);
+  assert.equal(role('Will China invade Vietnam?'), null);
+  assert.equal(role('Will Donald Trump visit Taiwan and China in 2027?'), null);
+  // Short words match whole words only; longer ones match from the start of a word.
+  assert.equal(role('China issues warning to Taiwan?'), null);
+  assert.equal(role('China and Taiwan at war by 2028?'), 'score');
+  assert.deepEqual(matchMarket('Will China invade Taiwan?'), { role: 'score', word: 'invade' });
+  // The rule is plain data, so other word lists work the same way.
+  const custom = { ...MARKET_RULE, scoreWords: ['tariff'], watchWords: [] };
+  assert.equal(matchMarket('China tariffs on Taiwan goods?', custom).role, 'score');
+  assert.equal(matchMarket('Will China invade Taiwan?', custom), null);
+});
+
+test('Polymarket: watch-only markets are listed but never scored, duplicates collapse', () => {
+  const now = new Date('2026-12-29T00:00:00Z');
+  const market = (question, over) => ({ conditionId: question, question, outcomes: '["Yes","No"]', outcomePrices: '["0.9","0.1"]', volume: '5000', endDate: '2027-06-30T12:00:00Z', closed: false, active: true, ...over });
+  const invade = market('Will China invade Taiwan by June 30, 2027?', { outcomePrices: '["0.06","0.94"]', volume: '1000' });
+  const drills = market('Will China hold military drills around Taiwan by June 30, 2027?');
+  const events = [
+    { slug: 'a', title: 'Will China invade Taiwan?', markets: [invade] },
+    { slug: 'b', title: 'China drills', markets: [drills] },
+    { slug: 'a', title: 'Will China invade Taiwan?', markets: [invade] }, // same market from a second search
+  ];
+  const out = parsePolymarket({ events }, now);
+  assert.deepEqual(out.map((m) => [m.role, m.scored, m.word]), [['score', true, 'invade'], ['watch', false, 'military']]);
+  // The index only sees the scored market, so a 90% drill market cannot inflate it.
+  assert.equal(marketsScore(out), marketsScore([out[0]]));
+  assert.ok(marketsScore(out) < 30);
+  // With only watch markets there is nothing to score.
+  assert.equal(marketsScore(parsePolymarket({ events: [events[1]] }, now)), null);
 });
 
 test('advisory parsers', () => {
