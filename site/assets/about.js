@@ -7,7 +7,7 @@ const HOW = {
   markets: (c) => {
     const r = c.marketRule;
     const rule = r
-      ? `每次掃描會搜尋 Polymarket 的開放市場，標題同時含有${r.mustInclude.map((g) => `「${g.join('／')}」其中之一`).join('、')}，並含有下列任一字詞的市場會自動納入。計分字詞：${r.scoreWords.join('、')}。僅列出、不計分的字詞：${r.watchWords.join('、')}（演習、制裁這類事件經常發生，價格高不代表開戰風險高）。字詞從單字開頭比對，少於 5 個字母的需整字相符。`
+      ? `每次掃描會搜尋 Polymarket 的開放市場，標題同時含有${r.mustInclude.map((g) => (g.length > 1 ? `「${g.join('／')}」其中之一` : `「${g[0]}」`)).join('與')}，並含有下列任一字詞的市場會自動納入。計分字詞：${r.scoreWords.join('、')}。僅列出、不計分的字詞：${r.watchWords.join('、')}（演習、制裁這類事件經常發生，價格高不代表開戰風險高）。字詞從單字開頭比對，少於 5 個字母的需整字相符。`
       : '取 Polymarket 上標題同時提到台灣、中國與衝突相關字詞的開放市場。';
     return `${rule}計分的市場中，距到期至少 ${c.marketMinDays} 天者，把「是」的價格換算成 12 個月等值機率，再依成交量加權平均；${c.marketFullScale * 100}% 以上記為 100 分。`;
   },
