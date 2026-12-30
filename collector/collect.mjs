@@ -47,7 +47,9 @@ async function run(id, name, url, fn) {
     sources.push({ id, name, url, ok: true, ms: Date.now() - started });
     return data;
   } catch (e) {
-    sources.push({ id, name, url, ok: false, ms: Date.now() - started, error: String(e?.message ?? e).slice(0, 160) });
+    // "fetch failed" alone says nothing; the cause (ECONNRESET, ENOTFOUND, a TLS error) is what tells a block from an outage.
+    const why = [String(e?.message ?? e), e?.cause?.code ?? e?.cause?.message].filter(Boolean).join(': ');
+    sources.push({ id, name, url, ok: false, ms: Date.now() - started, error: why.slice(0, 160) });
     return null;
   }
 }
