@@ -1,16 +1,22 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T03:04:59.058Z",
- "nextScanAt": "2026-12-31T03:04:59.058Z",
+ "generatedAt": "2026-12-30T03:11:40.583Z",
+ "nextScanAt": "2026-12-31T03:11:40.583Z",
  "intervalMinutes": 1440,
  "degraded": false,
+ "actions": {
+  "repo": "peterxcli/strait-barometer",
+  "workflow": "scan.yml",
+  "requestTemplate": "scan-request.yml",
+  "requestCooldownMinutes": 15
+ },
  "index": {
-  "value": 15.2,
-  "weighted": 13.4,
+  "value": 15.3,
+  "weighted": 13.5,
   "peak": 19.4,
   "peakComponent": "markets",
   "tier": "calm",
-  "delta24h": -2.3
+  "delta24h": -2.2
  },
  "config": {
   "weights": {
@@ -144,16 +150,16 @@
    "summary": "5 國皆維持最低警示等級"
   },
   "news": {
-   "score": 1.9,
+   "score": 2.7,
    "weight": 0.15,
    "stale": false,
-   "summary": "近 24 小時 67 則標題，3 則含高強度用語、3 則提及軍演"
+   "summary": "近 24 小時 66 則標題，3 則含高強度用語、3 則提及軍演"
   },
   "finance": {
-   "score": 40.6,
+   "score": 40.7,
    "weight": 0.1,
    "stale": false,
-   "summary": "加權指數 5 日 +0.15%、距 60 日高點 −22.28%；美元兌新台幣 5 日 +0.07%"
+   "summary": "加權指數 5 日 0%、距 60 日高點 −22.39%；美元兌新台幣 5 日 +0.08%"
   }
  },
  "pla": {
@@ -524,7 +530,7 @@
    "volume": 5003867.045398,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 367,
-   "p12": 0.09448817415257127,
+   "p12": 0.09448931201717803,
    "scored": true
   },
   {
@@ -554,7 +560,7 @@
    "volume": 753242.374633,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 183,
-   "p12": 0.09722807421255109,
+   "p12": 0.09723041876855576,
    "scored": true
   },
   {
@@ -584,7 +590,7 @@
    "volume": 123074.59707,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 367,
-   "p12": 0.15419353432307192,
+   "p12": 0.15419532756315335,
    "scored": true
   },
   {
@@ -599,7 +605,7 @@
    "volume": 52085.77768,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 183,
-   "p12": 0.19845294068286912,
+   "p12": 0.19845744268261,
    "scored": true
   }
  ],
@@ -667,11 +673,11 @@
  ],
  "finance": {
   "taiex": {
-   "last": 38724.039,
+   "last": 38667.25,
    "asOf": "2026-12-30",
-   "change1d": -0.13,
-   "change5d": 0.15,
-   "drawdown60": 22.28,
+   "change1d": -0.28,
+   "change5d": 0,
+   "drawdown60": 22.39,
    "series": [
     {
      "d": "2026-10-02",
@@ -911,17 +917,17 @@
     },
     {
      "d": "2026-12-30",
-     "c": 38724.039
+     "c": 38667.25
     }
    ],
    "stale": false
   },
   "usdtwd": {
-   "last": 33.039,
+   "last": 33.043,
    "asOf": "2026-12-30",
-   "change1d": -0.07,
-   "change5d": 0.07,
-   "drawdown60": 0.45,
+   "change1d": -0.05,
+   "change5d": 0.08,
+   "drawdown60": 0.44,
    "series": [
     {
      "d": "2026-10-06",
@@ -1161,7 +1167,7 @@
     },
     {
      "d": "2026-12-30",
-     "c": 33.039
+     "c": 33.043
     }
    ],
    "stale": false
@@ -1169,10 +1175,10 @@
  },
  "news": {
   "counts": {
-   "total": 67,
+   "total": 66,
    "high": 3,
    "mid": 3,
-   "calming": 10
+   "calming": 9
   },
   "headlines": [
    {
@@ -1545,15 +1551,6 @@
     "calming": false
    },
    {
-    "title": "Taiwan's Kiyotoku Lai refutes Trump's remark that \"Taiwan is Taiwan\"",
-    "source": "The Taiwan Times",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOelBpZFVpakpVR0NueEJPYUU1YlJSbTlUanFXM1BSUVE4aEQ0ZHRzNTVqZW5yb0lnU3hBd2tnZ1ZuZ054VDN6Y2hzU05HTmExaU9hQzV3S1plbXJDNk5GcXRPNnF0bmRvX1d6c0ZGSjFsTXNTQnF1NXNwbUxjMHd6REtCRVNqWlAxT0xxQkI5aWdScy1FS0ZhaDA2bFNZY1JjWm1tRkI0cm8?oc=5",
-    "publishedAt": "2026-12-29T08:01:16.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
     "title": "[Perspective] When Trump says ‘Taiwan is part of China’",
     "source": "联合早报",
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYWdlSW1WblpsZncyNnhmYkoydWt0SjJVYmNFTDlFVVRZSlNCaFdIQ21lSExfa1RDTERYT1g4RGd6bjNkTUxfUlhoMjRFOHVsS3dYRWF5Mk0zU0VpWFBUaldoSG1YSUx3VG9XeHVqX2pyRDU2MVMyR2tDZHJaQ3NEM0w1R0h2OGxGQnNfT2J3?oc=5",
@@ -1635,6 +1632,15 @@
     "calming": false
    },
    {
+    "title": "高哲翰：川普「台灣就是中國」 交易邏輯下台海新變局",
+    "source": "台灣華報",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9qcnBuR0FlR3pHUnNWbG45YXI0ell4bXhfbGRJaVJJcXotTHU5ekh6WVh5MVNaTHBPbjc1NWFzdHBycXk0NHRHTzdraVlYaTFTUUVkcUd6QUc0cU5yUGt2SnBZOGExUWl3Z2JsMmRqOHVmSVFRS3JhYUVxU1Rfdw?oc=5",
+    "publishedAt": "2026-12-29T06:39:58.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
     "title": "討論牆 | 賴總統：台灣就是台灣 台海和平穩定攸關全球安全[影]",
     "source": "LINE TODAY",
     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9talNXVDVkbVVnTVlMNDNrQXM5NkRiWjlhbXRXRm1BWFIxcUtpbDd5TUFValhta0pUWTB1MmpDYTRjQW9jYzBSQ1BmT3RHeVNOQjA4X2FpVTNKb0dVQ0haSng3UU0?oc=5",
@@ -1651,6 +1657,15 @@
     "lang": "en",
     "level": "none",
     "calming": false
+   },
+   {
+    "title": "總統賴清德：台灣就是台灣 台海和平穩定攸關全球安全",
+    "source": "東森新聞",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5KZWNpa0c3cVhrV2FBVnNLWDkxZFRJY0s2UVZJaW1qREJ3MVpnb3J2MjhMVTJ1RjhzSDBzRzNkTTQ2VEdVb2tCZ2hqUEV2SndSWVJOWDQxbw?oc=5",
+    "publishedAt": "2026-12-29T06:03:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": true
    },
    {
     "title": "川普談「台灣是中國一部分」，《紐時》警告：他似乎考慮推翻美台海政策",
@@ -1759,24 +1774,6 @@
     "lang": "zh",
     "level": "mid",
     "calming": false
-   },
-   {
-    "title": "賴總統：台灣就是台灣　台海和平穩定攸關全球安全",
-    "source": "經濟日報",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNT0RiTExUeGs1SHdUSXZBQlphZWg0Y2NrbXY0UWRyenZFeVZwaGh2d015Zm9YQ3NaMzNGbUNIazVvamJ2Vk5QTFB0eWY3cEJ4a1VlX3NISlRzdkVNZHhvSUZ0d3llNFNGR09ESDFSNzV2QjZPeTJINFRIRUttZ2o5VF9LaUdkU0VoSjgzS2R2VEbSAV9BVV95cUxQbFAwTlZlWTB6SHRrcVVDX3BCeTI0R0swejZFUTdoRmxOMzI4OWMwWjB4Wlh5U1J0RjF2SE54Y1VUbng4UzlUX0FHSWo3Y1VpTlB5ZTJJZk42UTk0SkxoZw?oc=5",
-    "publishedAt": "2026-12-29T03:12:58.000Z",
-    "lang": "zh",
-    "level": "none",
-    "calming": true
-   },
-   {
-    "title": "賴總統：台灣就是台灣 台海和平穩定攸關全球安全[影]",
-    "source": "中央社 CNA",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE80LW0tV29KTzN1YWZwY0luRHhRTWRVMWZRYVR5ckhkODVLSW5mYmhUem1tNUVGanhHUkZqQWh0T3RaVUQ4ZmhZWnM0S25lZDJ3al9YcGxZOHkwS3hpcE9n?oc=5",
-    "publishedAt": "2026-12-29T03:06:00.000Z",
-    "lang": "zh",
-    "level": "none",
-    "calming": true
    }
   ]
  },
@@ -1786,84 +1783,84 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 3504
+   "ms": 889
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 543
+   "ms": 526
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 141
+   "ms": 429
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 363
+   "ms": 295
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 1071
+   "ms": 538
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 627
+   "ms": 821
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1164
+   "ms": 866
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 2380
+   "ms": 468
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 310
+   "ms": 436
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 111
+   "ms": 226
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 111
+   "ms": 226
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 586
+   "ms": 551
   }
  ]
 }
