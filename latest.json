@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T17:38:13.298Z",
- "nextScanAt": "2026-12-31T17:38:13.298Z",
+ "generatedAt": "2026-12-30T17:56:13.926Z",
+ "nextScanAt": "2026-12-31T17:56:13.926Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
@@ -11,9 +11,9 @@
   "requestCooldownMinutes": 15
  },
  "index": {
-  "value": 17.9,
-  "weighted": 17.2,
-  "peak": 19.7,
+  "value": 19.6,
+  "weighted": 18,
+  "peak": 23.3,
   "peakComponent": "markets",
   "floored": false,
   "tier": "calm",
@@ -164,7 +164,7 @@
    "summary": "共機 5 架次（逾越中線 4）、共艦 5 艘、公務船 1 艘"
   },
   "markets": {
-   "score": 19.7,
+   "score": 23.3,
    "weight": 0.2,
    "stale": false,
    "summary": "7 個衝突市場，最高年化機率 18.1%（封鎖台灣）"
@@ -187,10 +187,10 @@
    "summary": "3 家媒體報導撤離演練或計畫"
   },
   "news": {
-   "score": 34.8,
+   "score": 35.6,
    "weight": 0.1,
    "stale": false,
-   "summary": "近 24 小時 95 則標題，23 則含高強度用語、1 則提及軍演"
+   "summary": "近 24 小時 93 則標題，23 則含高強度用語、1 則提及軍演"
   },
   "finance": {
    "score": 49.1,
@@ -549,7 +549,7 @@
    "yes": 0.0025,
    "change1d": null,
    "change1w": null,
-   "volume": 51110912.161612,
+   "volume": 51110972.161612,
    "endDate": "2027-01-01T04:59:00.000Z",
    "daysLeft": 1,
    "p12": 0.009962562460937296,
@@ -561,13 +561,13 @@
    "role": "score",
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-december-31-2027",
-   "yes": 0.095,
-   "change1d": 0.01,
-   "change1w": 0.02,
-   "volume": 5059161.052236,
+   "yes": 0.115,
+   "change1d": 0.03,
+   "change1w": 0.04,
+   "volume": 5197842.976373,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 366,
-   "p12": 0.09463688364857337,
+   "p12": 0.11456906961878499,
    "scored": true
   },
   {
@@ -591,13 +591,13 @@
    "role": "score",
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
-   "yes": 0.056,
-   "change1d": -0.003,
-   "change1w": 0.013,
-   "volume": 771116.90118,
+   "yes": 0.061,
+   "change1d": 0.002,
+   "change1w": 0.018,
+   "volume": 771812.49118,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.10890279283127458,
+   "p12": 0.11832853239174723,
    "scored": true
   },
   {
@@ -627,7 +627,7 @@
    "volume": 123121.90707,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 366,
-   "p12": 0.154427882850799,
+   "p12": 0.15443272375348638,
    "scored": true
   },
   {
@@ -639,10 +639,10 @@
    "yes": 0.095,
    "change1d": 0.005,
    "change1w": 0.05,
-   "volume": 52447.04768,
+   "volume": 52754.57768,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.18103675538264208,
+   "p12": 0.18104796957085478,
    "scored": true
   }
  ],
@@ -709,7 +709,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-30T17:16:26.000Z",
+   "updated": "2026-12-30T17:31:26.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "departure": {
     "level": 0,
@@ -1402,7 +1402,7 @@
  },
  "news": {
   "counts": {
-   "total": 95,
+   "total": 93,
    "high": 23,
    "mid": 1,
    "calming": 4
@@ -2136,98 +2136,98 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 1298
+   "ms": 1357
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 1133
+   "ms": 472
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 395
+   "ms": 384
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 972
+   "ms": 486
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 2166
+   "ms": 1146
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 931
+   "ms": 1342
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1981
+   "ms": 1447
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
    "ok": true,
-   "ms": 320
+   "ms": 282
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 510
+   "ms": 375
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 534
+   "ms": 416
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 476
+   "ms": 478
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 295
+   "ms": 161
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 294
+   "ms": 170
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 765
+   "ms": 541
   }
  ]
 }
