@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T16:50:10.471Z",
- "nextScanAt": "2026-12-31T16:50:10.471Z",
+ "generatedAt": "2026-12-30T17:18:22.641Z",
+ "nextScanAt": "2026-12-31T17:18:22.641Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
@@ -11,9 +11,9 @@
   "requestCooldownMinutes": 15
  },
  "index": {
-  "value": 19.6,
-  "weighted": 19.4,
-  "peak": 19.9,
+  "value": 19.5,
+  "weighted": 19.5,
+  "peak": 19.7,
   "peakComponent": "markets",
   "tier": "calm",
   "delta24h": null
@@ -138,7 +138,7 @@
    "summary": "共機 5 架次（逾越中線 4）、共艦 5 艘、公務船 1 艘"
   },
   "markets": {
-   "score": 19.9,
+   "score": 19.7,
    "weight": 0.25,
    "stale": false,
    "summary": "7 個衝突市場，最高年化機率 18.1%（封鎖台灣）"
@@ -147,19 +147,19 @@
    "score": 0,
    "weight": 0.15,
    "stale": false,
-   "summary": "5 國皆維持最低警示等級"
+   "summary": "5 國皆維持最低警示等級，沒有離境指示"
   },
   "news": {
-   "score": 35.7,
+   "score": 36.5,
    "weight": 0.15,
    "stale": false,
-   "summary": "近 24 小時 90 則標題，22 則含高強度用語、1 則提及軍演"
+   "summary": "近 24 小時 92 則標題，23 則含高強度用語、1 則提及軍演"
   },
   "finance": {
-   "score": 49.5,
+   "score": 49.2,
    "weight": 0.1,
    "stale": false,
-   "summary": "加權指數 5 日 -1.89%、距 60 日高點 −22.17%；美元兌新台幣 5 日 +0.15%"
+   "summary": "加權指數 5 日 -1.89%、距 60 日高點 −22.17%；美元兌新台幣 5 日 +0.11%"
   }
  },
  "pla": {
@@ -512,9 +512,9 @@
    "yes": 0.0025,
    "change1d": null,
    "change1w": null,
-   "volume": 51090024.984945,
+   "volume": 51110412.161612,
    "endDate": "2027-01-01T04:59:00.000Z",
-   "daysLeft": 2,
+   "daysLeft": 1,
    "p12": 0.009962562460937296,
    "scored": false
   },
@@ -529,8 +529,8 @@
    "change1w": 0.02,
    "volume": 5058711.052236,
    "endDate": "2028-01-01T04:59:00.000Z",
-   "daysLeft": 367,
-   "p12": 0.09462868922240386,
+   "daysLeft": 366,
+   "p12": 0.09463349903813045,
    "scored": true
   },
   {
@@ -544,7 +544,7 @@
    "change1w": -0.002,
    "volume": 3707739.588671,
    "endDate": "2027-01-01T04:59:00.000Z",
-   "daysLeft": 2,
+   "daysLeft": 1,
    "p12": 0.01787886408993733,
    "scored": false
   },
@@ -554,13 +554,13 @@
    "role": "score",
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
-   "yes": 0.0605,
-   "change1d": 0.005,
-   "change1w": 0.0175,
-   "volume": 768104.03441,
+   "yes": 0.0565,
+   "change1d": -0.0025,
+   "change1w": 0.0135,
+   "volume": 771116.90118,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.11736120693867003,
+   "p12": 0.10983903418851271,
    "scored": true
   },
   {
@@ -574,7 +574,7 @@
    "change1w": 0.0015,
    "volume": 659645.653125,
    "endDate": "2027-01-01T04:59:00.000Z",
-   "daysLeft": 2,
+   "daysLeft": 1,
    "p12": 0.019850499375000052,
    "scored": false
   },
@@ -585,12 +585,12 @@
    "word": "blockade",
    "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
    "yes": 0.155,
-   "change1d": -0.01,
+   "change1d": -0.04,
    "change1w": 0.055,
    "volume": 123121.90707,
    "endDate": "2028-01-01T04:59:00.000Z",
-   "daysLeft": 367,
-   "p12": 0.15441497009568272,
+   "daysLeft": 366,
+   "p12": 0.15442254940033784,
    "scored": true
   },
   {
@@ -605,7 +605,7 @@
    "volume": 52447.04768,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.18100684569278502,
+   "p12": 0.18102440097399686,
    "scored": true
   }
  ],
@@ -620,6 +620,12 @@
    "label": "第 1 級：一般注意",
    "updated": "2025-11-25T00:00:00.000Z",
    "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html",
+   "departure": {
+    "level": 0,
+    "label": "無離境指示",
+    "evidence": null,
+    "missionClosed": false
+   },
    "stale": false
   },
   {
@@ -632,6 +638,12 @@
    "label": "無旅遊警告",
    "updated": "2026-11-18T15:21:27.000Z",
    "url": "https://www.gov.uk/foreign-travel-advice/taiwan",
+   "departure": {
+    "level": 0,
+    "label": "無離境指示",
+    "evidence": null,
+    "missionClosed": false
+   },
    "stale": false
   },
   {
@@ -644,6 +656,12 @@
    "label": "採取一般安全防範",
    "updated": "2026-11-06T13:04:55.000Z",
    "url": "https://travel.gc.ca/destinations/taiwan",
+   "departure": {
+    "level": 0,
+    "label": "無離境指示",
+    "evidence": null,
+    "missionClosed": false
+   },
    "stale": false
   },
   {
@@ -654,8 +672,14 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-30T16:31:21.000Z",
+   "updated": "2026-12-30T16:46:21.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
+   "departure": {
+    "level": 0,
+    "label": "無離境指示",
+    "evidence": null,
+    "missionClosed": false
+   },
    "stale": false
   },
   {
@@ -668,9 +692,143 @@
    "label": "無旅遊警告",
    "updated": "2026-12-15T13:13:40.000Z",
    "url": "https://www.auswaertiges-amt.de/de/service/laender/taiwan-node/taiwansicherheit-200896",
+   "departure": {
+    "level": 0,
+    "label": "無離境指示",
+    "evidence": null,
+    "missionClosed": false
+   },
    "stale": false
   }
  ],
+ "evacuation": {
+  "missions": [
+   {
+    "id": "us",
+    "country": "美國",
+    "name": "美國在台協會（AIT）",
+    "url": "https://www.ait.org.tw/category/alert/",
+    "stale": true,
+    "count": 0,
+    "flagged": 0,
+    "notices": []
+   },
+   {
+    "id": "jp",
+    "country": "日本",
+    "name": "日本台灣交流協會",
+    "url": "https://www.anzen.mofa.go.jp/od/ryojiMail.html?countryCd=0886",
+    "stale": false,
+    "count": 5,
+    "flagged": 0,
+    "notices": [
+     {
+      "mission": "jp",
+      "title": "年末年始の閉所日及び安全対策に関するお知らせ",
+      "url": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169690",
+      "publishedAt": "2026-12-23T05:46:10.000Z",
+      "tag": "closure"
+     },
+     {
+      "mission": "jp",
+      "title": "Microsoftの通信障害について（２）",
+      "url": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=168981",
+      "publishedAt": "2026-11-13T10:11:53.000Z",
+      "tag": "general"
+     },
+     {
+      "mission": "jp",
+      "title": "Microsoftの通信障害について",
+      "url": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=168918",
+      "publishedAt": "2026-11-13T04:21:07.000Z",
+      "tag": "general"
+     },
+     {
+      "mission": "jp",
+      "title": "台風第２９号の影響による閉所（１０月２３日（金）高雄事務所）のお知らせ",
+      "url": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=168504",
+      "publishedAt": "2026-10-22T13:51:24.000Z",
+      "tag": "weather"
+     },
+     {
+      "mission": "jp",
+      "title": "台風２９号（チャンパー）接近に伴う注意喚起・台風接近に伴う閉所（１０月２３日（金）台北事務所）のお知らせ",
+      "url": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=168500",
+      "publishedAt": "2026-10-22T12:06:08.000Z",
+      "tag": "weather"
+     }
+    ]
+   }
+  ],
+  "noticeDays": 90,
+  "noticeTags": {
+   "evacuation": "撤離",
+   "security": "安全",
+   "closure": "休館",
+   "weather": "天災",
+   "general": "一般"
+  },
+  "headlines": [
+   {
+    "title": "沖繩明年1月演練撤離！傳模擬台灣有事 國台辦怒：別煽風點火",
+    "source": "TVBS新聞",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81VUYyeUhndm11XzRqaVd2NGN4algwTUhrNmViaDlmNjNHYVh6cHBTTENSWk1ZRkhlMDhDdGt1bUJMTFYzS0dzMlNtM1Q2a28?oc=5",
+    "publishedAt": "2026-12-30T05:18:00.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "日沖繩撤離演練以“台灣有事”為前提 國台辦：停止煽風點火",
+    "source": "中國評論新聞",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE92aVFCRDBXRFFzbnV3X1BZV1haWnBWLTlnUEdoTTlVV3hkYlhzWDkyQUFjVkpGOUFRM2tlOThRWDFqUU5tWUhLWTE2OFl0TU5JVmRObW9raFZFSHNlZGRINzln?oc=5",
+    "publishedAt": "2026-12-30T04:37:52.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "日「台灣有事」撤離挨批太樂觀！竟假設飯店100％空房",
+    "source": "中時新聞網",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE52NjI5cThlYVQzU2RmbDBLWmhrSVFNQ1Z6Rjg4eXJGZ2dfSElHNHFTNHlJN3lJSVliTkFkdE9HQzloTXh4S0VPSk1PaldpU0VmM3lnTDZ0MTduTzlaVTdJeGxlbWZSbnk1VG1fQmZ3?oc=5",
+    "publishedAt": "2026-12-28T02:42:56.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "備戰台灣有事 沖繩實地演練大撤離",
+    "source": "自由時報",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1peksxc0o4bmUtRFY1MHZkaS1YeGdlUExma2RYaVhuWXJnY19WeTBncmppdXVpMXAtaWowNE1iQjNyWVNJZThkNVFKaHlFZVlCb25waXEwOXRfMm9f0gFiQVVfeXFMTm1RRHhHbXQ0SE13Ry1FUmh0aVVJM3lZVWR4djQyZXB5dVFmLVUtQWszUEhJQ1haZGFiVTVabHNSZkl6UnNYS1J5WnJ1aFdoMGxySmphM0htcnQyTGhGQTF6RFE?oc=5",
+    "publishedAt": "2026-12-24T21:30:00.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "防「台灣有事」 沖繩下月演練居民撤離",
+    "source": "UDN",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBhMFVveWhudFFuVWxnakFhR041cEw2dGlURkpkTGwwU1JtaWk4WlJXRER6YS1uanFpY0xoUF9lMTdFVjFNS2FxNjNwYUpRUUE40gFWQVVfeXFMTXBsRVk0M0pKbGN1dXYwelFyT2xERXZUYlhXWElKUVlwN1lDdXd0Vy00VTRxR2Z4VWY5aHg5cEFoeV80VEJGUXhJMXpzUEc2TkVEbGpIQUE?oc=5",
+    "publishedAt": "2026-12-24T18:56:17.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "以「台灣有事」為前提！日本沖繩將演練大規模撤離",
+    "source": "TEEPR 亮新聞",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYk9aQTZzaWZWN0xPT2JmQUc2X0tLbFhGY0oxZFpzbFd1ZG1PUEttaG9MU2dJeTI0d3dDemRQa0drYnNEeWk5V19aSE5oZVN3ZGdTOW1VRHhnUjRLU1VuUUhfdy1PYTlGSXljVFFNWlc4cjdnUlJoN2hqMjVGeHZlTC16X1k?oc=5",
+    "publishedAt": "2026-12-24T12:15:00.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "日下月演練撤離沖繩離島居民 應對「台灣有事」",
+    "source": "on.cc東網",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPRzBybjhweXpPcEEtbG9zRXE2bVQ3dTc5RmVKSk01TkQwUUs5d0l0cmNQckJCOUlyYzFJT1REXzhLSmo5OGx4NXNrYXZVY3RxbUFIT2I5eXg0RVRfWmJmRHhLTFItdVhIZmFaNzhFdzgwSGNwMG4xOFJIaGZzdER6X1lPSDNyT01iMEJBcXZCdw?oc=5",
+    "publishedAt": "2026-12-24T08:31:15.000Z",
+    "lang": "zh"
+   },
+   {
+    "title": "因應「台灣有事」？沖繩明年1月首辦大規模撤離演練範圍含與那國島| 政治焦點",
+    "source": "太報 TaiSounds",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9YM1JJWFA5cndxX2QwNkVld3FTcWcyaXhKWUxWVFkyRUtETkJWX3o3X0xLX0RCU09aY3NncWV5N2JQM2d3aDg0NzcwREVMdlR1aGhGNTAtbWxPVVE3?oc=5",
+    "publishedAt": "2026-12-24T05:47:00.000Z",
+    "lang": "zh"
+   }
+  ],
+  "headlinesStale": false,
+  "headlineDays": 14
+ },
  "finance": {
   "taiex": {
    "last": 38774.441,
@@ -923,11 +1081,11 @@
    "stale": false
   },
   "usdtwd": {
-   "last": 33.064,
+   "last": 33.053,
    "asOf": "2026-12-30",
-   "change1d": 0.01,
-   "change5d": 0.15,
-   "drawdown60": 0.38,
+   "change1d": -0.02,
+   "change5d": 0.11,
+   "drawdown60": 0.41,
    "series": [
     {
      "d": "2026-10-06",
@@ -1167,7 +1325,7 @@
     },
     {
      "d": "2026-12-30",
-     "c": 33.064
+     "c": 33.053
     }
    ],
    "stale": false
@@ -1175,8 +1333,8 @@
  },
  "news": {
   "counts": {
-   "total": 90,
-   "high": 22,
+   "total": 92,
+   "high": 23,
    "mid": 1,
    "calming": 3
   },
@@ -1204,6 +1362,15 @@
     "source": "Inshorts",
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRlQyQ01DcU5WMHNCZ2FuWk9qUlY2dEplZVcwblRGQTVHR2dEcFA0cWdiemdFVm9XNTM2My1qRTZXdmRRdmNQU21Ua0Iwak5CS1FXaDlaTDJqZEsxREpHbmZUaWxYdjViLW1JR2RwdnFxbGZfNERzU1BDczdHT25BWUFpYjBIQUtBc1pUNzBRYl_SAZYBQVVfeXFMT2hvb21VQm5ieUZDZjRnZHptM1p4OF9aeWNVODkwWlk4UFdDTzUwODg0M1BseUlaa3dRMWFXV0ZlY2RJbmIzenkyaXQwTFFtaWdEVVNqY2FqTUJWVC11MFotZWNyNkRNNVppX2JraGNKMnA2Q3pLcTlqbGRxNVNDMVlkckdjamNqZmdra1MwTkh6SXk0bGdB?oc=5",
     "publishedAt": "2026-12-30T15:35:03.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Pentagon Warns China Could Be Ready to Fight and Win a Taiwan War by 2027",
+    "source": "Hoodline",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeUZ5TWRWRE1DTlV3b1owSGItd2JCRU1mek84dUQyZjRLWmJHNS1FVFE5YllIS0dLT1JPYkk3QjZOV2ZNY19IVFQxYm1VMjZWS0ZseUFGS0VlX2M4UV9lWUJraERfc0s0X09Ha09qOVk5TGVlOUVaVWVxa1JBWG5udk8zSnhnelJYWEE3WHFWVTUyS3dCSW5oTjdfbFZ6bThDbXVrZTh3?oc=5",
+    "publishedAt": "2026-12-30T14:47:28.000Z",
     "lang": "en",
     "level": "none",
     "calming": false
@@ -1247,7 +1414,7 @@
    {
     "title": "美揭共軍3大戰略目標 力求以可接受代價攻台",
     "source": "大紀元",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAwTWVLcFphaFhYNzdJNzlobFRmM2tfNkJkU0JlQW0zSlRwalBUVHZQd0ZIMUtGNWZuR3B4MmYtTW9ZWHl4TTg4SHdjNV9uNXg2SlF1YW1lRW5NQndtYzBOaWln?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAwTWVLcFphaFhYNzdJNzlobFRmM2tfNkJkU0JlQW0zSlRwalBUVHZQd0ZIMUtGNWZuR3B4MmYtTW9ZWHl4TTg4SHdjNV9uNXg2SlF1YW1lRW5NQndtYzBOaWln0gFnQVVfeXFMTU1td09pc1JndVhpWEliRVFtNmh1S05TR3praGRxcHFFRC12U2paalA0a2lGZEwzcnZZdzZCcWhhMFBPMnhvSFh2WmN6VVlUczFYSjM3R3ZIRVhyRGFidkxhVkxKUUtoYw?oc=5",
     "publishedAt": "2026-12-30T13:56:00.000Z",
     "lang": "zh",
     "level": "high",
@@ -1488,6 +1655,24 @@
     "calming": false
    },
    {
+    "title": "12/28國際晚報｜台海封鎖台灣天然氣僅撐11天恐波及半導體、川普稱美軍F-35空襲古巴投32枚炸彈、新千歲機場暴雪3900人過夜| 國際中心| 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5QTDlBWnVPZ2Jiejc3b3J6Z2hEN3lDcmNWMlBhSDEwSmRkVUpLY21nbnpjZkg5MkRVeHFoWlozdS1zWGJTLVFMVlhmZUlCdw?oc=5",
+    "publishedAt": "2026-12-30T07:32:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "「2027中共攻台」警訊只剩2天！名醫喊賴清德快做一事：對台灣最穩健",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxOemtKZkdCRUlsNjlFWjlOOWhMSTMxa2NEZ3QzZjllcTFwOTIyQmRlMjczVkRsSS1ueGRFUzA3S0V2djVHQ0pFbW5lMlhaM29lSWtyZTlaeGs2c2MtQk5MdkI1RDJjNVJXeWw1d0llMWg5UVZSUEVWM2c3dzJ0cjFMTFVKbXA0SEtFUGhPRTdEWF9vakJ3YVJTYWZkWVpmV2ZKQnZMWmM0MjJheTZWZmZvQ2hUNXhIaUR0WVBEYXpNZmdqeUtIOW93SzJjZEJfLVZHaXpRS0F0WXJyQWE0d1BLWW9mN0hYa2pRd3BwbzkyTjNNaGhnOTl5dDJhNWVCN2RkNWc3ZUJEY3FmbUx1VW0tejNnQ09RbGRxNXRMZkpUT1BhMm4xR3hqa1E5UUVMUnlPN2V5ZHR0Q1ctUWN0SWVEZHdjTHB0S3hFbWhIeUFOM0Q3UlJSSVBzd25UV194TDVDLUY2VkRqRmZVUEVRdjdUSnM1ZTZMMTFWZUlPNWtrdw?oc=5",
+    "publishedAt": "2026-12-30T07:30:05.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
     "title": "China making strides in options for invading Taiwan, Pentagon report says",
     "source": "The Japan Times",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWGhiY2kxMFpBMjhFLTIwSEFIeXZKaUF3U3J5b2dUa0V3MUJSLUdCOUlJVWZCVHdXNDRNLTQwWVhnTk0xRU1VNEZHbWl6N3djTlNxNVdTUlRyWHFZLUVITWlNT0otZmRuLXRQdFl0Mm4xNWtOd3BlcE1SWExoeGtXM3JPR0RwbXFvcThydUp2cXdISlk1bVJrUGsyLUhHVU1ReVE?oc=5",
@@ -1497,12 +1682,12 @@
     "calming": false
    },
    {
-    "title": "「2027中共攻台」警訊只剩2天！名醫喊賴清德快做一事：對台灣最穩健",
-    "source": "Yahoo新聞",
-    "url": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxOemtKZkdCRUlsNjlFWjlOOWhMSTMxa2NEZ3QzZjllcTFwOTIyQmRlMjczVkRsSS1ueGRFUzA3S0V2djVHQ0pFbW5lMlhaM29lSWtyZTlaeGs2c2MtQk5MdkI1RDJjNVJXeWw1d0llMWg5UVZSUEVWM2c3dzJ0cjFMTFVKbXA0SEtFUGhPRTdEWF9vakJ3YVJTYWZkWVpmV2ZKQnZMWmM0MjJheTZWZmZvQ2hUNXhIaUR0WVBEYXpNZmdqeUtIOW93SzJjZEJfLVZHaXpRS0F0WXJyQWE0d1BLWW9mN0hYa2pRd3BwbzkyTjNNaGhnOTl5dDJhNWVCN2RkNWc3ZUJEY3FmbUx1VW0tejNnQ09RbGRxNXRMZkpUT1BhMm4xR3hqa1E5UUVMUnlPN2V5ZHR0Q1ctUWN0SWVEZHdjTHB0S3hFbWhIeUFOM0Q3UlJSSVBzd25UV194TDVDLUY2VkRqRmZVUEVRdjdUSnM1ZTZMMTFWZUlPNWtrdw?oc=5",
-    "publishedAt": "2026-12-30T07:20:22.000Z",
-    "lang": "zh",
-    "level": "high",
+    "title": "China calls Taiwan independence a ‘dead end’, warns against seeking support from foreign powers",
+    "source": "ThePrint",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZVdHaGU1cWhkNE5RSm4wUUFjSnRXRHRCNE9UY191UWpjQUF0QU12dU9RckRpTXlYdFRoaHFPV2k5UnBiMGxTTTJwdTVsQWp1LUNQMVJwNGFDZlRyNmZxNzg5cGNWalJUYWNDREx0czV0TnV1UGd4UWRHNnpaQnkxTzdXU09CVlN6VUpzdDM2dzNXN2hQWHoyVTJuS08xcmRLSUJRQnJNMHlhbW5EVTVEamppcmtqQnIwSXJhSEdqVzN3TEJ4NGfSAcsBQVVfeXFMTXBPRXh4a0cyNHktMW5hS0dmNjFMNEVJTk5sbHByMlk3QmNBNDNiQ1EyaVdBVjdtUVVBSHBoR1ZHVEFEUi1mNjN6Zl83aGJwU25wWjEzVUlPbEFyNHdfRE1KQjZfQW12WmNjWkw3bU1VcU9xZkJWTDc3RzRjaDM0U3pvSzBqSnlRYmNjbVlmTFA2eEktQjZuMnRsQTRaaDdtVmtKbFFBbU5EUFZoeXh4YTBHWnVpVkxXYnBDRXI4TWI1MllXRDNvN1Z4dW8?oc=5",
+    "publishedAt": "2026-12-30T07:20:39.000Z",
+    "lang": "en",
+    "level": "none",
     "calming": false
    },
    {
@@ -1704,15 +1889,6 @@
     "calming": false
    },
    {
-    "title": "China calls Taiwan independence a 'dead end', warns against seeking foreign support amid tensions",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOcVVOMlk2dXB4dlcwWWVYVk5PTFE5SHhTSWdPaUt3dFRMNmlOdzdpTFp2aGlSNU5IS1NWZUpBWUdVUFpkY1NmNWcyUVk5NTR6UnM3eEtmVEQ0Wk8wYmVJQ2cxN1VBelJqb3VnVmJTWDQ1am9CbGRuaVQ1VkNNNHNpaC1zbW9jTnVWVkd3bTROZHRCX0V1YmNhTkJtNi1nQXFMME55LW9aSnhJc2RZNGJrdmZ2dDdmNEY3aGxqNEZnc1VJZHpnc19SMU9PWGIxUVFCVmhFUE5PVU5qMVE5RHhhSEkwQkkweFZ2NDVBX2I4Z2pfT1FBS0hQb251dGtTLUtQM2JrN3dIc0hsd9IBjwJBVV95cUxNZnpNLTFpU3ZuV3FPY084Nk5pZmRlS0JMay1aV3EtSVV1Q0xfcnBEY25CbS1HU25tcUJKd2RpRDNOQ05EZEdUZ2lkTnRadjRFOFJfbkI0b08ybkFtWnMzMVQ1YkhzRmltenNRUm16a3BlQmttZmRqZlozaHAxUnFOZGNHTWZMYUcwSG5DWU10RTNHV1VWSmtNcVpLQVFqS21EWngyWUVXdVVRRnlEUWJIVU85NEs5aWRicHBQSzlBLTBEVW5pc1ZkX1ZTalFjRmhHRmIwUmZ0Mks1bWxucWlzSHJaX2toUFFBTmJnbF9CMkJGMzVGWVZZdGwtQW13cl9nOWRLNnU5ZG56blhDT2hj?oc=5",
-    "publishedAt": "2026-12-30T04:40:16.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
     "title": "台北鋪紅色路面被指“替解放軍指路” 國台辦批“青鳥”散播荒謬謠言",
     "source": "中國評論新聞",
     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9iY2hUYXhERjNPUmc4SDZ6WldKb1MyQnpQT1VWYkM4Yy1MN3NkSThjSkR4Y1pPVi1WS3V5Q1pJbUlBWlB5aWt4TDR4MllTS1paN1VjRHZZOUtKRVZzc0FENG93?oc=5",
@@ -1731,9 +1907,9 @@
     "calming": false
    },
    {
-    "title": "China blames Taiwan for betraying its own interests over US chip bill",
+    "title": "China blames Taiwan for betraying its own interests over US chip Bill",
     "source": "The Straits Times",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQk93N2QyS3FlMzE2cDlLSmJtYkhheVpNWE9BLUZJNWJLMHU2VGRVbFNuekFQLTBjQ09vTkYxMHdXRTE5NkNEWjB3NEtPSUJzbVZlUDBBek0wR09LekdFWkZ3TXZqcTEwal9NT0E3QXdFb1lxMTFVOXdHVDdnY2VZZ01xOEs0cVBwNHduVG9PQmc0QXJLT1Rma0Y3RFd1VDBFRVAwN09aMFZvR3pGQWwtRUxFU2VtMy1xdlVmNFdFaU8yTlhsUXRlcENueTRLeWM?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOHJpLUZhZnkwZHIzXzlzR0MteEdza1U4SXBudFZKRHJwLUtncWVDUnhhRnR3Z3dueDFseU5OTVYwR2dzZ3hlUGFnMV9VZlBCQ1RYdGFma29HTThJS3d1ODhOZk1GdGw5VWJNOFJINU8zdGp6Xy02YXRvRDFHWVFhd0xCQkFXcUtJMk9FZFBYeHIzd1hhX0JybEJKMXNabDQ3TGpFSE1GYlYyLS1HSGNNS0dXZw?oc=5",
     "publishedAt": "2026-12-30T04:33:00.000Z",
     "lang": "en",
     "level": "none",
@@ -1882,24 +2058,6 @@
     "lang": "zh",
     "level": "none",
     "calming": false
-   },
-   {
-    "title": "PLA activities in the waters and airspace around Taiwan",
-    "source": "中華民國國防部- 全球資訊網",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pRjJtcWV6alEzUWpVVktLZWV1Z1drSVlRczZMQ01EZUhRdlV6RTQxVGZSay1NMXZYSU14UUdWd3Z5M19oX2oydHhMbHpwdlc1cWZxaWNn?oc=5",
-    "publishedAt": "2026-12-30T01:46:45.000Z",
-    "lang": "en",
-    "level": "low",
-    "calming": false
-   },
-   {
-    "title": "中共解放軍臺海周邊海、空域動態",
-    "source": "Yahoo新聞",
-    "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQZVdmaVNuODJjbHAtVGRGX19OSUxEV3NiVHo2ZUxvczVacVBZdlNWc2h6azRtaVlscE5hT2ZjczdfNUtGT2JYMDhSYUx3UXpRVXM4UkhFMC1QaXVjUGZFU2lTc185TVg1cGoxLXU2VGlPS0RQWmdORURuM3BtLXJpZE5vRmJ5ZVZUalRtaUtaUUtXR0tTT2RoeEZPdDE3eDh3bmQ5RzZDaUNuYkFmdlZuV1prVkxUTHRIRFZHX1VMdFRIeDlxVV9GLVIyemhKZEtyTllvdzZreWt6R0tBcjF5Q09ZaWMzS0xLOUx2SXNDSmIyT1FNbTQyT2hmUFc?oc=5",
-    "publishedAt": "2026-12-30T01:43:06.000Z",
-    "lang": "zh",
-    "level": "low",
-    "calming": false
    }
   ]
  },
@@ -1909,84 +2067,99 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 1541
+   "ms": 1359
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 644
+   "ms": 492
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 457
+   "ms": 246
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 463
+   "ms": 358
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 699
+   "ms": 1027
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 1339
+   "ms": 880
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1149
+   "ms": 1276
+  },
+  {
+   "id": "mission-us",
+   "name": "美國在台協會（AIT）公告",
+   "url": "https://www.ait.org.tw/category/alert/",
+   "ok": false,
+   "ms": 2268,
+   "error": "fetch failed"
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 443
+   "ms": 467
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 458
+   "ms": 476
+  },
+  {
+   "id": "news-evac",
+   "name": "Google 新聞（撤僑相關標題）",
+   "url": "https://news.google.com/",
+   "ok": true,
+   "ms": 439
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 208
+   "ms": 184
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 176
+   "ms": 170
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 628
+   "ms": 591
   }
  ]
 }
