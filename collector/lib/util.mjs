@@ -1,4 +1,5 @@
 // Small HTTP and text helpers. No dependencies: Node 20+ built-ins only.
+import https from 'node:https';
 
 const UA = 'Mozilla/5.0 (compatible; StraitBarometer/1.0)';
 
@@ -21,6 +22,38 @@ export async function fetchText(url, { timeout = 20000, retries = 1, headers = {
     }
   }
   throw lastErr;
+}
+
+/**
+ * Like fetchText, for servers whose response headers are larger than fetch accepts
+ * (16 KB; one long Content-Security-Policy header is enough to exceed it).
+ */
+export function fetchTextBigHeaders(url, { timeout = 20000, redirects = 3 } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: { 'user-agent': UA, 'accept-language': 'zh-TW,zh;q=0.9,en;q=0.8' }, maxHeaderSize: 64 * 1024, timeout }, (res) => {
+      const { statusCode, headers } = res;
+      if (statusCode >= 300 && statusCode < 400 && headers.location && redirects > 0) {
+        res.resume();
+        const next = new URL(headers.location, url);
+        if (next.protocol !== 'https:') return reject(new Error('redirected away from https'));
+        return resolve(fetchTextBigHeaders(next.href, { timeout, redirects: redirects - 1 }));
+      }
+      if (statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${statusCode}`));
+      }
+      res.setEncoding('utf8');
+      let body = '';
+      res.on('data', (chunk) => {
+        body += chunk;
+        if (body.length > 5e6) req.destroy(new Error('response too large'));
+      });
+      res.on('end', () => resolve(body));
+      res.on('error', reject);
+    });
+    req.on('timeout', () => req.destroy(new Error('timed out')));
+    req.on('error', reject);
+  });
 }
 
 export async function fetchJson(url, opts) {

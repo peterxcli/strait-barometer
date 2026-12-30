@@ -2,7 +2,7 @@
 // what their offices in Taipei publish, and headlines about evacuating people from Taiwan.
 // Taiwan hosts few formal embassies; most countries are represented by offices such as AIT
 // or the Japan-Taiwan Exchange Association, which do an embassy's consular work.
-import { fetchText, decodeEntities } from './util.mjs';
+import { fetchTextBigHeaders, decodeEntities, sleep } from './util.mjs';
 
 export const EVAC_URLS = {
   ait: 'https://www.ait.org.tw/category/alert/feed/',
@@ -151,7 +151,11 @@ export const MISSIONS = [
   { id: 'jp', country: '日本', name: '日本台灣交流協會', url: 'https://www.anzen.mofa.go.jp/od/ryojiMail.html?countryCd=0886' },
 ];
 
-export const fetchAitNotices = async (now) => parseAitFeed(await fetchText(EVAC_URLS.ait), now);
+// AIT's server sends about 17 KB of response headers, more than fetch accepts.
+export async function fetchAitNotices(now) {
+  const get = () => fetchTextBigHeaders(EVAC_URLS.ait);
+  return parseAitFeed(await get().catch(async () => (await sleep(1500), get())), now);
+}
 
 /** Newest first, with the notices that matter (evacuation, then security) never pushed off the end. */
 export function pickNotices(notices, max = 6) {
