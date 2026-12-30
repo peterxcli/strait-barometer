@@ -1,0 +1,19 @@
+name: 要求立即掃描 · Request a scan
+description: 送出後會自動重新掃描所有來源並更新網站，完成後這張 issue 會自動回覆並關閉。
+title: '[scan] 要求立即掃描'
+body:
+  - type: markdown
+    attributes:
+      value: |
+        不需要填寫任何內容，直接按下方的 **Create** 即可。請保留標題開頭的 `[scan]`，自動化流程是靠它辨認的。
+
+        - 掃描約需 2 分鐘，完成後機器人會在這裡回覆結果並關閉 issue。
+        - 如果 15 分鐘內才剛掃描過，這次不會重複掃描。
+
+        Nothing to fill in: press **Create**. Keep the `[scan]` prefix in the title. A scan takes about 2 minutes; if one ran in the last 15 minutes, the request is skipped.
+  - type: input
+    id: note
+    attributes:
+      label: 備註（可留空） · Note (optional)
+    validations:
+      required: false

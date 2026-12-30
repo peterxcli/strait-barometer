@@ -11,6 +11,7 @@ import {
 import { URLS, ADVISORY_SOURCES, MARKET_RULE, fetchPla, fetchMarkets, fetchSeries, fetchNews } from './lib/sources.mjs';
 import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
 import { recordUptime } from './lib/uptime.mjs';
+import { REQUEST_COOLDOWN_MIN } from './gate.mjs';
 
 const HISTORY_MAX = 2000;
 const PLA_KEEP_DAYS = 120;
@@ -149,12 +150,23 @@ const failed = sources.filter((s) => !s.ok).length;
 const degraded = failed * 2 >= sources.length;
 const intervalMinutes = degraded ? Math.min(tier.intervalMinutes, 60) : tier.intervalMinutes;
 
+// Where the site can look up the workflow that produced this file, and ask it for another scan.
+// Only known when running inside GitHub Actions.
+const repo = /^[\w.-]+\/[\w.-]+$/.test(process.env.GITHUB_REPOSITORY ?? '') ? process.env.GITHUB_REPOSITORY : null;
+const actions = repo && {
+  repo,
+  workflow: /\/([\w.-]+\.ya?ml)@/.exec(process.env.GITHUB_WORKFLOW_REF ?? '')?.[1] ?? 'scan.yml',
+  requestTemplate: 'scan-request.yml',
+  requestCooldownMinutes: REQUEST_COOLDOWN_MIN,
+};
+
 const latest = {
   schema: 1,
   generatedAt: now.toISOString(),
   nextScanAt: new Date(now.getTime() + intervalMinutes * 60000).toISOString(),
   intervalMinutes,
   degraded,
+  actions,
   index,
   config: { weights: WEIGHTS, blend: BLEND, core: CORE, tiers: TIERS, militaryRef: MILITARY_REF, marketMinDays: MARKET_MIN_DAYS, marketFullScale: MARKET_FULL_SCALE, marketRule: MARKET_RULE },
   components,

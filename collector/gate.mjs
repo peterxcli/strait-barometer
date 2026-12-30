@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Decides whether a scheduled run should scan now. The workflow wakes every 15 minutes;
-// this lets it go back to sleep unless the interval chosen by the last scan has elapsed.
-// Usage: <latest.json on stdin> | node collector/gate.mjs
+// Decides whether a run should scan now. The workflow wakes every 15 minutes; this lets it
+// go back to sleep unless the interval chosen by the last scan has elapsed. With --request
+// (a visitor asked for a scan by opening an issue) only a short cooldown applies.
+// Usage: <latest.json on stdin> | node collector/gate.mjs [--request]
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +18,18 @@ export function isDue(latest, now = Date.now()) {
     : { due: false, reason: `next scan in ~${Math.ceil(waitMin)} min (interval ${interval} min)` };
 }
 
+/** Visitors may ask for a scan at any time, but never more often than the fastest tier scans. */
+export const REQUEST_COOLDOWN_MIN = 15;
+
+export function requestAllowed(latest, now = Date.now(), cooldownMin = REQUEST_COOLDOWN_MIN) {
+  const last = Date.parse(latest?.generatedAt ?? '');
+  if (!Number.isFinite(last)) return { due: true, reason: 'no previous scan found' };
+  const waitMin = Math.ceil(cooldownMin - (now - last) / 60000);
+  return waitMin <= 0
+    ? { due: true, reason: `requested, last scan over ${cooldownMin} min ago` }
+    : { due: false, waitMinutes: waitMin, reason: `requested, but the last scan was under ${cooldownMin} min ago (try again in ~${waitMin} min)` };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let input = '';
   for await (const chunk of process.stdin) input += chunk;
@@ -26,7 +39,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } catch {
     // Missing or unreadable state means we have never scanned: scan now.
   }
-  const { due, reason } = isDue(latest);
+  const { due, reason, waitMinutes } = process.argv.includes('--request') ? requestAllowed(latest) : isDue(latest);
   console.log(`${due ? 'scan' : 'skip'}: ${reason}`);
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `due=${due}\n`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `due=${due}\nwait=${waitMinutes ?? 0}\n`);
 }

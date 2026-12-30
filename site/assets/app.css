@@ -143,6 +143,15 @@ button { font: inherit; color: inherit; }
 .ladder .every { font-variant-numeric: tabular-nums; }
 .cadence-times { margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px; color: var(--hero-ink-2); }
 .cadence-times dd { margin: 0; color: var(--hero-ink); font-variant-numeric: tabular-nums; }
+.cadence-actions { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hero-line); }
+.cadence-actions:empty { display: none; }
+.cadence-actions .cadence-times { margin-top: 0; }
+.cadence-actions dd { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cadence-actions dd a { color: inherit; }
+.cadence-actions .status-icon { width: 16px; height: 16px; }
+.request-btn { display: inline-block; margin-top: 14px; padding: 8px 14px; border: 1px solid var(--hero-ink-2); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: var(--hero-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.request-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.request-note { margin-top: 8px; font-size: 12px; color: var(--hero-ink-2); }
 
 /* ---- content ---- */
 main.wrap { padding-block: 28px 56px; }

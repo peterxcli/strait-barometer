@@ -3,27 +3,38 @@ name: Scan and publish
 # The schedule wakes every 15 minutes, but the gate job lets a run through only when the
 # interval picked by the previous scan has elapsed: the higher the index, the shorter that
 # interval (24 h / 6 h / 1 h / 15 min). Pushes and manual runs always scan.
+#
+# Anyone can also ask for a scan by opening an issue whose title starts with "[scan]" (the
+# "Request a scan" issue form does this). Such a request scans unless the last scan is only
+# minutes old, and the issue is answered and closed by the run. Nothing from the issue is
+# ever passed to a shell: the title is only compared in expressions.
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
+  issues:
+    types: [opened]
 
 permissions:
   contents: read
 
+# One scan at a time. Ordinary issues get a group of their own so they never displace a waiting scan.
 concurrency:
-  group: scan
+  group: ${{ github.event_name == 'issues' && !startsWith(github.event.issue.title, '[scan]') && format('ignored-{0}', github.run_id) || 'scan' }}
   cancel-in-progress: false
 
 jobs:
   gate:
     name: Is a scan due?
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[scan]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       due: ${{ steps.gate.outputs.due }}
+      wait: ${{ steps.gate.outputs.wait }}
+      request: ${{ github.event_name == 'issues' }}
     steps:
       - uses: actions/checkout@v7
       - id: gate
@@ -31,14 +42,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" != "schedule" ]; then
-            echo "scan: triggered by $EVENT"
-            echo "due=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          case "$EVENT" in
+            schedule) mode="" ;;
+            issues) mode="--request" ;;
+            *)
+              echo "scan: triggered by $EVENT"
+              echo "due=true" >> "$GITHUB_OUTPUT"
+              exit 0 ;;
+          esac
           # No data branch yet means no previous scan; the gate treats empty input as "scan now".
           (gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/latest.json?ref=data" 2>/dev/null || true) \
-            | node collector/gate.mjs
+            | node collector/gate.mjs $mode
 
   scan:
     name: Collect and build
@@ -48,6 +62,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+    outputs:
+      summary: ${{ steps.collect.outputs.summary }}
     steps:
       - uses: actions/checkout@v7
 
@@ -67,7 +83,10 @@ jobs:
           fi
 
       - name: Collect
-        run: node collector/collect.mjs --out data
+        id: collect
+        run: |
+          node collector/collect.mjs --out data
+          node -e "const d = require('./data/latest.json'); const t = d.config.tiers.find((x) => x.id === d.index.tier); console.log('summary=' + d.index.value.toFixed(1) + '（' + t.label + '）')" >> "$GITHUB_OUTPUT"
 
       - name: Save data
         working-directory: data
@@ -106,3 +125,39 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  reply:
+    name: Answer scan requests
+    needs: [gate, scan, deploy]
+    # Runs for a visitor's request, and after any successful scan to close requests that were
+    # displaced while waiting in the queue.
+    if: always() && (needs.gate.outputs.request == 'true' || needs.deploy.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          DUE: ${{ needs.gate.outputs.due }}
+          WAIT: ${{ needs.gate.outputs.wait }}
+          DEPLOY: ${{ needs.deploy.result }}
+          SUMMARY: ${{ needs.scan.outputs.summary }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$DEPLOY" = "success" ]; then
+            reason="completed"
+            body="掃描完成，網站已更新：目前指數 ${SUMMARY}。 / Scan finished and the site is updated."
+          elif [ "$DUE" = "false" ]; then
+            reason="not planned"
+            body="上次掃描才剛完成，這次沒有重新掃描，請約 ${WAIT} 分鐘後再試。 / The last scan is only minutes old, so nothing was scanned. Try again in about ${WAIT} min."
+          else
+            reason="not planned"
+            body="這次掃描沒有成功，詳情請看執行紀錄：${RUN_URL} / This scan did not succeed; see the run log."
+          fi
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title \
+            --jq '.[] | select(.title | startswith("[scan]")) | .number' || true)
+          for n in $(printf '%s\n' "$ISSUE" $open | grep -E '^[0-9]+$' | sort -un); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason "$reason" --comment "$body" || true
+          done

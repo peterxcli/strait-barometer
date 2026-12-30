@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isDue } from '../gate.mjs';
+import { isDue, requestAllowed, REQUEST_COOLDOWN_MIN } from '../gate.mjs';
 import { stripHtml, decodeEntities } from '../lib/util.mjs';
 import {
   TIERS, tierFor, composite, militaryDayScore, militaryScore, annualized, marketsScore, advisoriesScore, newsScore, headlineLevel, financeScore,
@@ -16,6 +16,17 @@ const MIN = 60000;
 test('gate: scans when there is no previous state', () => {
   assert.equal(isDue(null).due, true);
   assert.equal(isDue({ nextScanAt: 'garbage' }).due, true);
+});
+
+test('gate: a visitor request scans unless the last scan is inside the cooldown', () => {
+  const now = Date.parse('2026-01-01T00:00:00Z');
+  const ago = (min) => new Date(now - min * 60000).toISOString();
+  assert.equal(requestAllowed(null, now).due, true);
+  assert.equal(requestAllowed({ generatedAt: ago(REQUEST_COOLDOWN_MIN + 1), nextScanAt: ago(-1000) }, now).due, true);
+  assert.equal(requestAllowed({ generatedAt: ago(REQUEST_COOLDOWN_MIN) }, now).due, true);
+  const recent = requestAllowed({ generatedAt: ago(4.5) }, now);
+  assert.equal(recent.due, false);
+  assert.equal(recent.waitMinutes, 11);
 });
 
 test('gate: waits out the interval, with slack for late cron', () => {

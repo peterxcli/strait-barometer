@@ -37,12 +37,103 @@ function hero(d) {
       tierIcon(t.id), h('span', {}, t.label), h('span', { class: 'range' }, `${t.min}–${t.max}`), h('span', { class: 'every' }, fmt.interval(t.intervalMinutes))))),
     h('dl', { class: 'cadence-times' },
       h('dt', {}, '上次掃描'), h('dd', {}, `${fmt.dateTime(d.generatedAt)}（${fmt.ago(d.generatedAt)}）`),
-      h('dt', {}, '下次預定'), h('dd', {}, fmt.dateTime(d.nextScanAt))));
+      h('dt', {}, '下次預定'), h('dd', {}, fmt.dateTime(d.nextScanAt))),
+    h('div', { class: 'cadence-actions', id: 'actions' }));
 
   const rings = s('svg', { class: 'isobars', viewBox: '0 0 720 560', 'aria-hidden': 'true' },
     Array.from({ length: 9 }, (_, i) => s('ellipse', { cx: 430, cy: 250, rx: 60 + i * 46, ry: 36 + i * 31, transform: 'rotate(-18 430 250)' })));
 
   $('#hero').replaceChildren(rings, h('div', { class: 'wrap hero-grid' }, reading, cadence));
+}
+
+// ---- scan workflow: is it enabled, and ask it for a scan ----------------------
+
+const RUN_EVENT = { schedule: '排程', push: '程式更新', workflow_dispatch: '手動', issues: '訪客要求' };
+const WORKFLOW_STATE = { active: '已啟用', disabled_manually: '已被手動停用', disabled_inactivity: '儲存庫 60 天沒有活動，已被 GitHub 自動停用' };
+const ACTIONS_TTL = 60000;
+
+const actionsConfig = (d) => {
+  const a = d.actions;
+  return a && /^[\w.-]+\/[\w.-]+$/.test(a.repo) && /^[\w.-]+$/.test(a.workflow) && /^[\w.-]+$/.test(a.requestTemplate) ? a : null;
+};
+
+/** Workflow state and recent runs from GitHub's public API: no token, so 60 requests an hour per visitor. */
+async function loadActions(a) {
+  const key = `actions:${a.repo}/${a.workflow}`;
+  try {
+    const hit = JSON.parse(sessionStorage.getItem(key));
+    if (hit && Date.now() - hit.t < ACTIONS_TTL) return hit.v;
+  } catch { /* storage unavailable: just ask again */ }
+  const base = `https://api.github.com/repos/${a.repo}/actions/workflows/${a.workflow}`;
+  const get = async (url) => {
+    const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(`GitHub API: HTTP ${res.status}`);
+    return res.json();
+  };
+  const [workflow, runs] = await Promise.all([get(base), get(`${base}/runs?per_page=20`)]);
+  const v = {
+    state: workflow.state,
+    // Runs for ordinary issues are skipped entirely and say nothing about scanning.
+    runs: (runs.workflow_runs ?? []).filter((r) => r.conclusion !== 'skipped')
+      .map((r) => ({ event: r.event, status: r.status, conclusion: r.conclusion, at: r.created_at, url: r.html_url })),
+  };
+  try {
+    sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v }));
+  } catch { /* fine without the cache */ }
+  return v;
+}
+
+function renderActions(box, d, a, info, failed) {
+  const repoUrl = `https://github.com/${a.repo}`;
+  const workflowUrl = `${repoUrl}/actions/workflows/${a.workflow}`;
+  const rows = [h('dt', {}, '自動排程')];
+  if (info) {
+    const on = info.state === 'active';
+    rows.push(h('dd', {}, statusIcon(on), link(workflowUrl, WORKFLOW_STATE[info.state] ?? `已停用（${info.state}）`)));
+    const wake = info.runs.find((r) => r.event === 'schedule' && r.status === 'completed');
+    if (wake) rows.push(h('dt', {}, '上次喚醒'), h('dd', {}, link(wake.url, `${fmt.dateTime(wake.at)}（${fmt.ago(wake.at)}）${wake.conclusion === 'success' ? '' : '，執行失敗'}`)));
+    const running = info.runs.find((r) => r.status !== 'completed');
+    if (running) rows.push(h('dt', {}, '執行中'), h('dd', {}, link(running.url, `由${RUN_EVENT[running.event] ?? running.event}觸發的一輪`)));
+  } else {
+    rows.push(h('dd', {}, failed ? link(workflowUrl, '暫時查不到，到 GitHub 查看') : '查詢中…'));
+  }
+
+  const waitMin = Math.ceil(a.requestCooldownMinutes - (Date.now() - Date.parse(d.generatedAt)) / 60000);
+  const request = info && info.state !== 'active'
+    ? h('p', { class: 'request-note' }, '工作流程停用期間不會掃描，也無法要求掃描，需由維護者到 GitHub 重新啟用。')
+    : waitMin > 0
+      ? h('p', { class: 'request-note' }, `剛掃描過，約 ${waitMin} 分鐘後可以再要求一次。`)
+      : [link(`${repoUrl}/issues/new?template=${a.requestTemplate}`, '要求立即掃描 ↗', { class: 'request-btn', onclick: pollAfterRequest }),
+        h('p', { class: 'request-note' }, '會開啟 GitHub 的 issue 表單（需登入 GitHub），送出後約 2 分鐘完成，本頁會自動換上新資料。')];
+
+  box.replaceChildren(h('dl', { class: 'cadence-times' }, rows), ...[request].flat());
+  clearTimeout(cooldownTimer);
+  if (waitMin > 0) cooldownTimer = setTimeout(() => updateActions(d), waitMin * 60000 + 1000);
+}
+
+let cooldownTimer = null;
+async function updateActions(d) {
+  const box = $('#actions');
+  const a = actionsConfig(d);
+  if (!box || !a) return;
+  if (!box.hasChildNodes()) renderActions(box, d, a, null, false);
+  try {
+    renderActions(box, d, a, await loadActions(a), false);
+  } catch (e) {
+    console.warn(e);
+    renderActions(box, d, a, null, true);
+  }
+}
+
+// After someone asks for a scan, look for the new data every 30 seconds instead of every 5 minutes.
+let fastPoll = null;
+function pollAfterRequest() {
+  clearInterval(fastPoll);
+  const until = Date.now() + 8 * 60000;
+  fastPoll = setInterval(() => {
+    if (Date.now() > until) clearInterval(fastPoll);
+    else refresh({ runs: false }).catch(() => {});
+  }, 30000);
 }
 
 // ---- sections ---------------------------------------------------------------
@@ -219,14 +310,18 @@ function sourcesList(d, uptime) {
 // ---- boot -------------------------------------------------------------------
 
 let shown = null;
-async function refresh() {
+async function refresh({ runs = true } = {}) {
   const [d, history, uptime] = await Promise.all([loadJson('data/latest.json'), loadJson('data/history.json').catch(() => []), loadJson('data/uptime.json').catch(() => null)]);
-  if (d.generatedAt === shown) return;
-  shown = d.generatedAt;
-  hero(d);
-  const notice = d.degraded ? [h('p', { class: 'notice' }, '這次掃描有半數以上的來源連不上，部分數字沿用舊資料；系統會在一小時內重試。')] : [];
-  $('#main').replaceChildren(...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), finance(d), news(d), sourcesList(d, uptime));
-  mountFooter(d);
+  const changed = d.generatedAt !== shown;
+  if (changed) {
+    shown = d.generatedAt;
+    clearInterval(fastPoll);
+    hero(d);
+    const notice = d.degraded ? [h('p', { class: 'notice' }, '這次掃描有半數以上的來源連不上，部分數字沿用舊資料；系統會在一小時內重試。')] : [];
+    $('#main').replaceChildren(...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), finance(d), news(d), sourcesList(d, uptime));
+    mountFooter(d);
+  }
+  if (changed || runs) updateActions(d);
 }
 
 refresh().catch((e) => showError($('#main'), e));
