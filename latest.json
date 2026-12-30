@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T17:18:22.641Z",
- "nextScanAt": "2026-12-31T17:18:22.641Z",
+ "generatedAt": "2026-12-30T17:20:31.850Z",
+ "nextScanAt": "2026-12-31T17:20:31.850Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
@@ -11,8 +11,8 @@
   "requestCooldownMinutes": 15
  },
  "index": {
-  "value": 19.5,
-  "weighted": 19.5,
+  "value": 19.4,
+  "weighted": 19.3,
   "peak": 19.7,
   "peakComponent": "markets",
   "tier": "calm",
@@ -150,16 +150,16 @@
    "summary": "5 國皆維持最低警示等級，沒有離境指示"
   },
   "news": {
-   "score": 36.5,
+   "score": 35.2,
    "weight": 0.15,
    "stale": false,
-   "summary": "近 24 小時 92 則標題，23 則含高強度用語、1 則提及軍演"
+   "summary": "近 24 小時 94 則標題，23 則含高強度用語、1 則提及軍演"
   },
   "finance": {
-   "score": 49.2,
+   "score": 49,
    "weight": 0.1,
    "stale": false,
-   "summary": "加權指數 5 日 -1.89%、距 60 日高點 −22.17%；美元兌新台幣 5 日 +0.11%"
+   "summary": "加權指數 5 日 -1.89%、距 60 日高點 −22.17%；美元兌新台幣 5 日 +0.09%"
   }
  },
  "pla": {
@@ -527,10 +527,10 @@
    "yes": 0.095,
    "change1d": 0.005,
    "change1w": 0.02,
-   "volume": 5058711.052236,
+   "volume": 5059011.052236,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 366,
-   "p12": 0.09463349903813045,
+   "p12": 0.09463386632123516,
    "scored": true
   },
   {
@@ -560,7 +560,7 @@
    "volume": 771116.90118,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.10983903418851271,
+   "p12": 0.10983988316708815,
    "scored": true
   },
   {
@@ -590,7 +590,7 @@
    "volume": 123121.90707,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 366,
-   "p12": 0.15442254940033784,
+   "p12": 0.15442312816369042,
    "scored": true
   },
   {
@@ -605,7 +605,7 @@
    "volume": 52447.04768,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.18102440097399686,
+   "p12": 0.18102574158176965,
    "scored": true
   }
  ],
@@ -1081,11 +1081,11 @@
    "stale": false
   },
   "usdtwd": {
-   "last": 33.053,
+   "last": 33.046,
    "asOf": "2026-12-30",
-   "change1d": -0.02,
-   "change5d": 0.11,
-   "drawdown60": 0.41,
+   "change1d": -0.05,
+   "change5d": 0.09,
+   "drawdown60": 0.43,
    "series": [
     {
      "d": "2026-10-06",
@@ -1325,7 +1325,7 @@
     },
     {
      "d": "2026-12-30",
-     "c": 33.053
+     "c": 33.046
     }
    ],
    "stale": false
@@ -1333,10 +1333,10 @@
  },
  "news": {
   "counts": {
-   "total": 92,
+   "total": 94,
    "high": 23,
    "mid": 1,
-   "calming": 3
+   "calming": 4
   },
   "headlines": [
    {
@@ -1709,6 +1709,15 @@
     "calming": false
    },
    {
+    "title": "討論牆 | 台海和平受國際關注 賴清德：台灣更須肩負自我防衛責任",
+    "source": "LINE TODAY",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE82WnFmaU4tSV9RVVRtbkU3d1lZMy1yYktCOXFTVnJOMHlfcjl1MC13cmdGMjFNQU1fdUd5dHJaYW55NjZocEtKV0I1T3NzNDNKUEdvQ1FObjFOUkVWRm42MFVyOEQ?oc=5",
+    "publishedAt": "2026-12-30T06:54:58.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": true
+   },
+   {
     "title": "Pentagon 2026 China Report Flags India Ties & PLA Purges",
     "source": "Mathrubhumi English",
     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQW95UXN0dVBHcmUtT2x6R3BoekhaRDFqWGF2bVJMQkFjeWxGWUxnX2NaNDBCdTVrYm1WLTlFMnJXUmsxLVNTV3ljT25fV3pkTHNKQ0p0RlRiNTBINUxsNTRuU2VfX290bFI2MEk5MTRrMUwxTDRPcW81Q0E5cjBpRHY3X3RubGdOWTZxRmNOV2ZQWElaSWdHUG9EWUxNWVNWNk9HWUVuNGRIeS11eWxyLWFJR2o2OWZVdXAzUVJ6bTIwSHhwSlByRDR6U0VZa2ZOOXJuTjZ0TdIB3AFBVV95cUxONzRKSXJOV1VqMkdBcDdXNW96T1FfcFBNM09ZQ0F4eTF0YUNBd015ejNrdm5MNjlPYktuMjNPXzFBOVNwV19acFlicU84clRPOWpHeDl0X0ZOaVdYMzhHcG1PNkJUajF5MGlUV0lERlZQNG9NbDlGTDA2R1M2bGJraG53TWVSMkpfWVFvRlhQWlRlYi1fWjVVZ19idUlGdUEya0JmWU1Fd3dlY0FSWVc5NlZfd2YySi1xaEtZRkthOFE1TWJrRlo1NWszY3pISDlYdVAybEhiWC1mV2J3?oc=5",
@@ -2049,15 +2058,6 @@
     "lang": "en",
     "level": "high",
     "calming": false
-   },
-   {
-    "title": "美國防部「中國軍力報告」：中國未改變可能對台動武方針| 政治",
-    "source": "中央社 CNA",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QT3ZwMnRwZGhhYVNDNXI2M2hFVmFJajFNNW5tVWdDcGFyOC1Cc25HMVZraG9fVVdNN2U4OFNGZWQwbFRCd2xhSUhob3Bfd2tDR2RQcTUybG1TZW85UVZ3?oc=5",
-    "publishedAt": "2026-12-30T01:48:00.000Z",
-    "lang": "zh",
-    "level": "none",
-    "calming": false
    }
   ]
  },
@@ -2067,99 +2067,99 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 1359
+   "ms": 24418
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 492
+   "ms": 635
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 246
+   "ms": 526
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 358
+   "ms": 1318
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 1027
+   "ms": 1848
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 880
+   "ms": 2040
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1276
+   "ms": 1961
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
    "ok": false,
-   "ms": 2268,
-   "error": "fetch failed"
+   "ms": 1989,
+   "error": "fetch failed: UND_ERR_HEADERS_OVERFLOW"
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 467
+   "ms": 496
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 476
+   "ms": 493
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 439
+   "ms": 613
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 184
+   "ms": 371
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 170
+   "ms": 371
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 591
+   "ms": 1020
   }
  ]
 }
