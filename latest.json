@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T17:20:31.850Z",
- "nextScanAt": "2026-12-31T17:20:31.850Z",
+ "generatedAt": "2026-12-30T17:23:19.370Z",
+ "nextScanAt": "2026-12-31T17:23:19.370Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
@@ -156,10 +156,10 @@
    "summary": "近 24 小時 94 則標題，23 則含高強度用語、1 則提及軍演"
   },
   "finance": {
-   "score": 49,
+   "score": 48.9,
    "weight": 0.1,
    "stale": false,
-   "summary": "加權指數 5 日 -1.89%、距 60 日高點 −22.17%；美元兌新台幣 5 日 +0.09%"
+   "summary": "加權指數 5 日 -1.89%、距 60 日高點 −22.17%；美元兌新台幣 5 日 +0.08%"
   }
  },
  "pla": {
@@ -527,10 +527,10 @@
    "yes": 0.095,
    "change1d": 0.005,
    "change1w": 0.02,
-   "volume": 5059011.052236,
+   "volume": 5059161.052236,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 366,
-   "p12": 0.09463386632123516,
+   "p12": 0.09463434250953173,
    "scored": true
   },
   {
@@ -560,7 +560,7 @@
    "volume": 771116.90118,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.10983988316708815,
+   "p12": 0.10984098389081831,
    "scored": true
   },
   {
@@ -590,7 +590,7 @@
    "volume": 123121.90707,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 366,
-   "p12": 0.15442312816369042,
+   "p12": 0.15442387853919992,
    "scored": true
   },
   {
@@ -605,7 +605,7 @@
    "volume": 52447.04768,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 182,
-   "p12": 0.18102574158176965,
+   "p12": 0.18102747971471345,
    "scored": true
   }
  ],
@@ -672,7 +672,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-30T16:46:21.000Z",
+   "updated": "2026-12-30T17:01:22.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "departure": {
     "level": 0,
@@ -708,10 +708,18 @@
     "country": "美國",
     "name": "美國在台協會（AIT）",
     "url": "https://www.ait.org.tw/category/alert/",
-    "stale": true,
-    "count": 0,
+    "stale": false,
+    "count": 1,
     "flagged": 0,
-    "notices": []
+    "notices": [
+     {
+      "mission": "us",
+      "title": "Weather Alert: AIT Taipei Typhoon Advisory",
+      "url": "https://www.ait.org.tw/weather-alert-ait-taipei-typhoon-advisory/",
+      "publishedAt": "2026-10-22T12:42:49.000Z",
+      "tag": "weather"
+     }
+    ]
    },
    {
     "id": "jp",
@@ -1081,11 +1089,11 @@
    "stale": false
   },
   "usdtwd": {
-   "last": 33.046,
+   "last": 33.042,
    "asOf": "2026-12-30",
-   "change1d": -0.05,
-   "change5d": 0.09,
-   "drawdown60": 0.43,
+   "change1d": -0.06,
+   "change5d": 0.08,
+   "drawdown60": 0.44,
    "series": [
     {
      "d": "2026-10-06",
@@ -1325,7 +1333,7 @@
     },
     {
      "d": "2026-12-30",
-     "c": 33.046
+     "c": 33.042
     }
    ],
    "stale": false
@@ -2067,99 +2075,98 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 24418
+   "ms": 1140
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 635
+   "ms": 530
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 526
+   "ms": 259
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 1318
+   "ms": 382
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 1848
+   "ms": 1846
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 2040
+   "ms": 674
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1961
+   "ms": 1926
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
-   "ok": false,
-   "ms": 1989,
-   "error": "fetch failed: UND_ERR_HEADERS_OVERFLOW"
+   "ok": true,
+   "ms": 247
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 496
+   "ms": 332
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 493
+   "ms": 346
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 613
+   "ms": 339
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 371
+   "ms": 137
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 371
+   "ms": 133
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 1020
+   "ms": 643
   }
  ]
 }
