@@ -223,13 +223,53 @@ function advisories(d) {
   const list = d.advisories ?? [];
   const pips = (a) => h('span', { class: 'pips', 'aria-hidden': 'true' }, Array.from({ length: a.maxLevel }, (_, i) => h('i', { class: i < a.level ? 'on' : null })));
   const body = list.length ? h('div', { class: 'table-scroll', style: 'max-height:none' }, h('table', {},
-    h('thead', {}, h('tr', {}, ['國家', '發布機關', '對台灣的警示', '機關更新日'].map((t) => h('th', { scope: 'col' }, t)))),
+    h('thead', {}, h('tr', {}, ['國家', '發布機關', '對台灣的警示', '離境指示', '機關更新日'].map((t) => h('th', { scope: 'col' }, t)))),
     h('tbody', {}, list.map((a) => h('tr', {},
       h('td', {}, a.country), h('td', {}, link(a.url, a.agency)),
       h('td', {}, pips(a), a.label, h('span', { class: 'sr-only' }, `（${a.level} / ${a.maxLevel}）`), staleTag(a.stale)),
+      h('td', {}, departure(a)),
       h('td', {}, fmt.date(a.updated)))))))
     : h('p', { class: 'empty' }, '暫無資料');
-  return section('旅遊警示', '各國政府對前往台灣的官方建議；圓點越多代表警示越高', card('', body));
+  return section('旅遊警示與離境指示', '各國政府對前往台灣的官方建議；圓點越多代表警示越高，離境指示判讀自警示全文', card('', body));
+}
+
+// What a government tells its citizens already in Taiwan: nothing, consider leaving, or leave.
+function departure(a) {
+  const dep = a.departure;
+  if (dep === undefined) return '—';
+  if (dep === null) return h('span', { class: 'muted', title: '這次沒有取得警示全文，無法判讀' }, '未能判讀');
+  const closed = dep.missionClosed ? h('span', { class: 'tag tag-high' }, '館處暫停運作') : null;
+  if (!dep.level) return ['無', closed];
+  return [h('span', { class: 'depart' }, statusIcon(false), h('strong', {}, dep.label)), closed,
+    dep.evidence ? h('span', { class: 'depart-quote', lang: a.id === 'jp' ? 'ja' : a.id === 'de' ? 'de' : 'en' }, `「…${dep.evidence}…」`) : null];
+}
+
+function evacuation(d) {
+  const e = d.evacuation;
+  if (!e) return null;
+  const leaving = (d.advisories ?? []).filter((a) => a.departure?.level > 0);
+  const flagged = e.missions.reduce((n, m) => n + m.flagged, 0);
+  const names = (level) => leaving.filter((a) => a.departure.level === level).map((a) => a.country).join('、');
+  const sub = leaving.length
+    ? [names(2) && `${names(2)}已要求公民離開台灣`, names(1) && `${names(1)}建議公民考慮離開`].filter(Boolean).join('；')
+    : `目前沒有政府要求公民離開台灣${flagged ? `；駐台館處有 ${flagged} 則撤離或安全公告` : ''}`;
+  const tagClass = { evacuation: 'tag tag-high', security: 'tag tag-mid' };
+  const mission = (m) => card('',
+    h('h3', {}, link(m.url, m.name), staleTag(m.stale)),
+    h('p', { class: 'sub' }, `近 ${e.noticeDays} 天 ${m.count} 則公告，${m.flagged ? `${m.flagged} 則與撤離或安全有關` : '沒有撤離或安全類公告'}`),
+    m.notices.length
+      ? h('ul', { class: 'headlines notices' }, m.notices.map((n) => h('li', {},
+        link(n.url, n.title, { lang: m.id === 'jp' ? 'ja' : 'en' }),
+        h('span', { class: tagClass[n.tag] ?? 'tag' }, e.noticeTags[n.tag] ?? n.tag),
+        h('span', { class: 'meta' }, fmt.date(n.publishedAt)))))
+      : h('p', { class: 'empty' }, '這段期間沒有公告'));
+  const headlines = card('',
+    h('h3', {}, '撤僑相關新聞標題', staleTag(e.headlinesStale)),
+    h('p', { class: 'sub' }, `近 ${e.headlineDays} 天標題同時提到台灣與撤離的報導；自動比對，可能包含演練或計畫的新聞`),
+    e.headlines.length
+      ? h('ul', { class: 'headlines notices' }, e.headlines.map((x) => h('li', {}, link(x.url, x.title), h('span', {}), h('span', { class: 'meta' }, [x.source, fmt.date(x.publishedAt)].filter(Boolean).join(' · ')))))
+      : h('p', { class: 'empty' }, `近 ${e.headlineDays} 天沒有相關標題`));
+  return section('撤僑與駐台館處', sub, h('div', { class: 'grid-2' }, e.missions.map(mission)), h('div', { style: 'margin-top:16px' }, headlines));
 }
 
 function finance(d) {
@@ -318,7 +358,7 @@ async function refresh({ runs = true } = {}) {
     clearInterval(fastPoll);
     hero(d);
     const notice = d.degraded ? [h('p', { class: 'notice' }, '這次掃描有半數以上的來源連不上，部分數字沿用舊資料；系統會在一小時內重試。')] : [];
-    $('#main').replaceChildren(...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), finance(d), news(d), sourcesList(d, uptime));
+    $('#main').replaceChildren(...[...notice, breakdown(d), trend(d, history), pla(d), markets(d), advisories(d), evacuation(d), finance(d), news(d), sourcesList(d, uptime)].filter(Boolean));
     mountFooter(d);
   }
   if (changed || runs) updateActions(d);

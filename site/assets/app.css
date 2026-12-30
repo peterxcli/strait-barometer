@@ -244,6 +244,13 @@ tr:last-child td { border-bottom: 0; }
 .tag { font-size: 12px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; white-space: nowrap; align-self: start; color: var(--ink-2); }
 .tag-high { border-color: var(--critical); color: var(--ink); }
 .tag-mid { border-color: var(--serious); color: var(--ink); }
+.notices { margin-top: 12px; }
+.card h3 a { color: var(--ink); }
+.muted { color: var(--ink-2); }
+.depart { display: inline-flex; align-items: center; gap: 6px; }
+.depart .status-icon { width: 16px; height: 16px; }
+.depart-quote { display: block; margin-top: 2px; color: var(--ink-2); font-size: 12px; max-width: 34ch; }
+td .tag { margin-left: 6px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 .filters button { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; cursor: pointer; font-size: 14px; }
 .filters button:hover { background: var(--wash); }

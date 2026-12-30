@@ -9,7 +9,8 @@ import {
   datesFromText, codename, summarize, parseWikiPages, parseWikidata, toExercise, windowStats, detectSurges, buildTimeline, backfillStats,
 } from '../lib/exercises.mjs';
 import { recordUptime, taipeiDay } from '../lib/uptime.mjs';
-import { parseMndList, parseMndReport, parsePolymarket, matchMarket, MARKET_RULE, parseUs, parseUk, parseCa, parseJp, parseDe, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
+import { parseMndList, parseMndReport, parsePolymarket, matchMarket, MARKET_RULE, parseUs, parseUk, parseCa, parseJp, parseDe, deTaiwanId, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
+import { departureSignal, withDeparture, classifyNotice, parseAitFeed, parseJpMails, pickNotices, isEvacuationHeadline } from '../lib/evacuation.mjs';
 
 const MIN = 60000;
 
@@ -324,4 +325,96 @@ test('uptime: scans are counted per source and Taipei day', () => {
   assert.deepEqual(u, before);
   assert.deepEqual(Object.keys(next.days), ['2026-12-30', '2026-12-31']);
   assert.deepEqual(next.days['2026-12-31'], { mnd: [1, 1], polymarket: [1, 1], wikipedia: [1, 1] });
+});
+
+// ---- evacuation and missions ------------------------------------------------
+
+test('departure wording: told to leave, urged to consider it, or nothing', () => {
+  const en = (t) => departureSignal(t, 'en').level;
+  assert.equal(en('On 3 May the Department ordered the departure of non-emergency employees.'), 2);
+  assert.equal(en('U.S. citizens in Taiwan should leave immediately.'), 2);
+  assert.equal(en('If you&rsquo;re in Taiwan, you should leave.'), 2);
+  assert.equal(en('FCDO advises British nationals to leave Taiwan.'), 2);
+  assert.equal(en('The Department authorized the voluntary departure of family members.'), 1);
+  assert.equal(en('You should consider leaving the country by commercial means.'), 1);
+  // Readiness advice and unrelated uses of the same verbs are not instructions to go.
+  assert.equal(en('Make sure your insurance covers medical evacuation.'), 0);
+  assert.equal(en('Travelers should be prepared to depart immediately with little warning.'), 0);
+  assert.equal(en('Do not leave your passport in the hotel. Keep your departure plans under review.'), 0);
+  assert.equal(en('<p>Exercise normal precautions in <b>Taiwan</b>.</p>'), 0);
+
+  assert.equal(departureSignal('台湾全土に退避勧告を発出しました。直ちに退避してください。', 'ja').level, 2);
+  assert.equal(departureSignal('商用便が運航している間に出国を検討してください。', 'ja').level, 1);
+  assert.equal(departureSignal('十分注意してください。', 'ja').level, 0);
+  assert.equal(departureSignal('Beachten Sie die geltende Reisewarnung und Ausreiseaufforderung!', 'de').level, 2);
+  assert.equal(departureSignal('Deutschen Staatsangehörigen wird empfohlen, das Land zu verlassen.', 'de').level, 1);
+  assert.equal(departureSignal('Bei Ein- und Ausreise werden biometrische Daten erfasst.', 'de').level, 0);
+
+  const closed = departureSignal('The U.S. Embassy suspended operations in 2021. Citizens should leave immediately.', 'en');
+  assert.equal(closed.missionClosed, true);
+  assert.match(closed.evidence, /leave immediately/);
+  assert.equal(departureSignal('Exercise normal precautions.', 'en').missionClosed, false);
+});
+
+test('departure wording outranks the numeric advisory level', () => {
+  const base = { id: 'xx', severity: 100 / 3 };
+  assert.equal(withDeparture(base, departureSignal('Citizens should leave now.', 'en')).severity, 100);
+  assert.equal(withDeparture(base, departureSignal('Consider leaving.', 'en')).severity, 80);
+  assert.equal(withDeparture({ ...base, severity: 90 }, departureSignal('Consider leaving.', 'en')).severity, 90);
+  // No full text means "unknown", not "no instruction".
+  assert.deepEqual(withDeparture(base, null), { ...base, departure: null });
+
+  const us = '<rss><item><title>Taiwan - Level 3: Reconsider Travel</title><pubDate>Tue, 01 Dec 2026</pubDate><description><![CDATA[<p>The Department ordered the departure of non-emergency personnel.</p>]]></description><category domain="Country-Tag">TW</category></item></rss>';
+  assert.equal(parseUs(us).departure.level, 2);
+  assert.equal(parseUs(us).severity, 100);
+  assert.equal(parseUk({ details: { alert_status: [], parts: [{ body: '<p>You should consider leaving Taiwan.</p>' }, { body: '<p>You must leave Taiwan immediately when your visa expires.</p>' }] } }).departure.level, 1);
+  const ca = { data: { TW: { 'advisory-state': 0, 'date-published': { timestamp: 1793970295 } } } };
+  assert.equal(parseCa(ca).departure, null);
+  assert.equal(parseCa(ca, { data: { eng: { 'advisory-text': 'Avoid all travel', advisories: '<p>You should leave the country if you can do so safely.</p>' } } }).severity, 100);
+  const jp = (flags, lead = '') => `<opendata lastModified="2026/12/29 03:21:20">${flags.map((f, i) => `<riskLevel${i + 1}>${f}</riskLevel${i + 1}>`).join('')}<riskLead>${lead}</riskLead></opendata>`;
+  assert.equal(parseJp(jp([0, 0, 0, 1])).departure.level, 2);
+  assert.equal(parseJp(jp([0, 0, 1, 0], '商用便で早期の出国を検討してください。')).departure.level, 1);
+  assert.equal(parseJp(jp([0, 0, 0, 0])).departure.level, 0);
+  const de = { response: { 200896: { countryCode: 'TW', warning: false } } };
+  assert.equal(deTaiwanId(de), '200896');
+  assert.equal(parseDe(de).departure, null);
+  assert.equal(parseDe(de, { response: { 200896: { countryCode: 'TW', content: '<p>Es gilt eine Ausreiseaufforderung.</p>' } } }).severity, 100);
+});
+
+test('mission notices: tagged by title, routine ones stay routine', () => {
+  assert.equal(classifyNotice('Weather Alert: AIT Taipei Typhoon Advisory', 'Follow evacuation orders from local authorities.'), 'weather');
+  assert.equal(classifyNotice('Security Alert: Ordered Departure of Non-Emergency Personnel'), 'evacuation');
+  assert.equal(classifyNotice('Security Alert: Military Activity Around Taiwan'), 'security');
+  assert.equal(classifyNotice('AIT Kaohsiung office will be closed on June 26'), 'closure');
+  assert.equal(classifyNotice('Voting in U.S. Elections from Overseas'), 'general');
+  assert.equal(classifyNotice('台湾からの退避について'), 'evacuation');
+  assert.equal(classifyNotice('年末年始の閉所日及び安全対策に関するお知らせ'), 'closure');
+  assert.equal(classifyNotice('お知らせ', 'ミサイル発射に関する注意喚起'), 'security');
+
+  const now = new Date('2026-12-31T00:00:00Z');
+  const item = (title, date, link = 'https://www.ait.org.tw/a/') => `<item><title>${title}</title><link>${link}</link><pubDate>${date}</pubDate><content:encoded><![CDATA[<p>Body</p>]]></content:encoded></item>`;
+  const feed = `<rss><channel>${item('Security Alert: Demonstration', 'Tue, 29 Dec 2026 02:00:00 +0000')}${item('Weather Alert &amp; Advisory', 'Thu, 22 Oct 2026 12:42:49 +0000')}${item('Old', 'Thu, 01 Jan 2026 00:00:00 +0000')}${item('Elsewhere', 'Tue, 29 Dec 2026 02:00:00 +0000', 'https://example.com/x')}</channel></rss>`;
+  const ait = parseAitFeed(feed, now);
+  assert.deepEqual(ait.map((n) => [n.title, n.tag]), [['Security Alert: Demonstration', 'security'], ['Weather Alert & Advisory', 'weather']]);
+  assert.throws(() => parseAitFeed('<html>blocked</html>', now));
+
+  const mail = (title, when, lead, office = '<koukanCd>632A</koukanCd>') => `<mail><keyCd>1</keyCd><infoType>R10</infoType><leaveDate>${when}</leaveDate><title>${title}</title><lead>${lead}</lead><infoUrl>https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=1</infoUrl>${office}</mail>`;
+  const xml = `<opendata>${mail('通信障害について', '2026/12/20 10:00:00', '現在、通信障害が発生しています。')}${mail('【通信障害について】交流協会', '2026/12/20 10:20:00', '現在、通信障害が発生しています。')}${mail('世界共通の注意喚起', '2026/12/21 10:00:00', '広域情報', '')}${mail('古いお知らせ', '2026/01/05 10:00:00', '古い')}${mail('台湾からの退避について', '2026/12/30 09:00:00', '商用便で出国してください。')}</opendata>`;
+  const jp = parseJpMails(xml, now);
+  assert.deepEqual(jp.map((n) => [n.title, n.tag]), [['通信障害について', 'general'], ['台湾からの退避について', 'evacuation']]);
+  assert.equal(jp[1].publishedAt, '2026-12-30T00:00:00.000Z');
+
+  const many = Array.from({ length: 9 }, (_, i) => ({ title: `n${i}`, tag: 'general', publishedAt: `2026-12-${10 + i}T00:00:00.000Z`, lead: 'x' }));
+  const picked = pickNotices([{ title: 'leave', tag: 'evacuation', publishedAt: '2026-11-01T00:00:00.000Z' }, ...many], 4);
+  assert.deepEqual(picked.map((n) => n.title), ['n8', 'n7', 'n6', 'leave']);
+  assert.equal('lead' in picked[0], false);
+});
+
+test('evacuation headlines: people leaving Taiwan, not money or weather', () => {
+  for (const t of ['菲律賓啟動撤僑計畫 在台移工優先', '日本擬定在台日人撤離方案', '備戰台灣有事 沖繩實地演練居民大撤離', 'Philippines readies plan to evacuate workers from Taiwan', 'U.S. weighs evacuation of citizens in Taiwan']) {
+    assert.equal(isEvacuationHeadline(t), true, t);
+  }
+  for (const t of ['外資加速撤離台股', '颱風來襲 台灣東部居民撤離', '駐立陶宛台灣代表處考慮撤離', '海巡協助擱淺漁船人員撤離 台灣新聞', 'Taiwan typhoon forces evacuation of residents', '台灣晶片出口創新高', 'Bahamas to evacuate nationals from Cuba']) {
+    assert.equal(isEvacuationHeadline(t), false, t);
+  }
 });

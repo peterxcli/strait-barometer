@@ -2,6 +2,7 @@
 import { fetchText, fetchJson, stripHtml, decodeEntities, pool, sleep } from './util.mjs';
 import { annualized, headlineLevel, isCalming, MARKET_MIN_DAYS } from './score.mjs';
 import MARKET_RULE from '../markets.config.mjs';
+import { EVAC_URLS, DEPARTURE_LABELS, departureSignal, withDeparture, parseJpMails } from './evacuation.mjs';
 
 export { MARKET_RULE };
 
@@ -196,11 +197,11 @@ export function parseUs(xml) {
   const item = xml.split('<item>').slice(1).find((it) => /<category domain="Country-Tag">\s*TW\s*<\/category>/.test(it));
   const level = Number(item?.match(/Level\s*([1-4])/)?.[1]);
   if (!level) throw new Error('Taiwan entry not found');
-  return {
+  return withDeparture({
     id: 'us', country: '美國', agency: '國務院', level, maxLevel: 4, severity: ((level - 1) / 3) * 100,
     label: `第 ${level} 級：${US_LABELS[level]}`, updated: isoDate(tag(item, 'pubDate')),
     url: 'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html',
-  };
+  }, departureSignal(tag(item, 'description'), 'en'));
 }
 
 const UK_STATUS = {
@@ -213,22 +214,26 @@ export function parseUk(json) {
   const statuses = json?.details?.alert_status;
   if (!Array.isArray(statuses)) throw new Error('alert_status missing');
   const worst = statuses.map((s) => UK_STATUS[s]).filter(Boolean).sort((a, b) => b[1] - a[1])[0] ?? [0, 0, '無旅遊警告'];
-  return {
+  // The first part is the page's own summary of warnings; later parts mention leaving in other senses (visas, tax).
+  const text = `${json.details.change_description ?? ''} ${json.details.parts?.[0]?.body ?? ''}`;
+  return withDeparture({
     id: 'uk', country: '英國', agency: '外交部 FCDO', level: worst[0], maxLevel: 4, severity: worst[1], label: worst[2],
     updated: isoDate(json.public_updated_at), url: 'https://www.gov.uk/foreign-travel-advice/taiwan',
-  };
+  }, departureSignal(text, 'en'));
 }
 
 const CA_LABELS = ['採取一般安全防範', '高度謹慎', '避免非必要旅行', '避免所有旅行'];
-export function parseCa(json) {
+/** `detail` is Canada's page for Taiwan alone; without it the level is known but the wording is not. */
+export function parseCa(json, detail = null) {
   const tw = json?.data?.TW;
   const state = Number(tw?.['advisory-state']);
   if (!tw || !Number.isInteger(state) || state < 0 || state > 3) throw new Error('Taiwan entry not found');
-  return {
+  const eng = detail?.data?.eng;
+  return withDeparture({
     id: 'ca', country: '加拿大', agency: '全球事務部', level: state + 1, maxLevel: 4, severity: (state / 3) * 100,
     label: CA_LABELS[state], updated: isoDate(tw['date-published']?.timestamp),
     url: 'https://travel.gc.ca/destinations/taiwan',
-  };
+  }, eng ? departureSignal(`${eng['advisory-text'] ?? ''} ${eng.advisories ?? ''}`, 'en') : null);
 }
 
 const JP_LABELS = ['未發布危險情報', '請充分注意', '避免非必要前往', '建議停止前往', '請撤離、停止前往'];
@@ -237,29 +242,49 @@ export function parseJp(xml) {
   if (flags.some((f) => f == null)) throw new Error('risk levels missing');
   const level = flags.reduce((max, f, i) => (f === '1' ? i + 1 : max), 0);
   const modified = xml.match(/lastModified="([^"]+)"/)?.[1]?.replace(/\//g, '-').replace(' ', 'T');
-  return {
+  // Level 4 is itself an evacuation advisory (退避勧告); below that the wording decides.
+  const said = departureSignal(`${tag(xml, 'riskTitle') ?? ''} ${tag(xml, 'riskLead') ?? ''}`, 'ja');
+  const signal = level === 4 ? { ...said, level: 2, label: DEPARTURE_LABELS[2], evidence: said.evidence ?? 'レベル4：退避勧告' } : level < 3 && said.level === 2 ? { ...said, level: 1, label: DEPARTURE_LABELS[1] } : said;
+  return withDeparture({
     id: 'jp', country: '日本', agency: '外務省', level, maxLevel: 4, severity: (level / 4) * 100, label: JP_LABELS[level],
     updated: isoDate(modified ? `${modified}+09:00` : null), url: 'https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html',
-  };
+  }, signal);
 }
 
-export function parseDe(json) {
+/** `detail` is the full advice for Taiwan, fetched by the id that keys Taiwan's entry in the list. */
+export const deTaiwanId = (json) => Object.entries(json?.response ?? {}).find(([, v]) => v && typeof v === 'object' && v.countryCode === 'TW')?.[0] ?? null;
+export function parseDe(json, detail = null) {
   const tw = Object.values(json?.response ?? {}).find((v) => v && typeof v === 'object' && v.countryCode === 'TW');
   if (!tw) throw new Error('Taiwan entry not found');
+  const content = Object.values(detail?.response ?? {}).find((v) => v && typeof v === 'object' && v.countryCode === 'TW')?.content;
   const [level, severity, label] = tw.warning ? [3, 100, '旅遊警告'] : tw.situationWarning ? [3, 80, '情勢警告']
     : tw.partialWarning ? [2, 60, '部分地區旅遊警告'] : tw.situationPartWarning ? [1, 50, '部分地區情勢警告'] : [0, 0, '無旅遊警告'];
-  return {
+  return withDeparture({
     id: 'de', country: '德國', agency: '外交部', level, maxLevel: 3, severity, label, updated: isoDate(tw.lastModified),
     url: 'https://www.auswaertiges-amt.de/de/service/laender/taiwan-node/taiwansicherheit-200896',
-  };
+  }, content ? departureSignal(content, 'de') : null);
 }
 
 export const ADVISORY_SOURCES = [
   { id: 'us', name: '美國國務院旅遊警示', url: URLS.us, run: async () => parseUs(await fetchText(URLS.us)) },
   { id: 'uk', name: '英國 FCDO 旅遊建議', url: URLS.uk, run: async () => parseUk(await fetchJson(URLS.uk)) },
-  { id: 'ca', name: '加拿大旅遊建議', url: URLS.ca, run: async () => parseCa(await fetchJson(URLS.ca)) },
-  { id: 'jp', name: '日本外務省海外安全情報', url: URLS.jp, run: async () => parseJp(await fetchText(URLS.jp, { timeout: 40000 })) },
-  { id: 'de', name: '德國外交部旅遊警告', url: URLS.de, run: async () => parseDe(await fetchJson(URLS.de)) },
+  { id: 'ca', name: '加拿大旅遊建議', url: URLS.ca, run: async () => parseCa(await fetchJson(URLS.ca), await fetchJson(EVAC_URLS.caDetail).catch(() => null)) },
+  {
+    // The same file carries the consular mails of Japan's offices in Taiwan; they ride along as `notices`.
+    id: 'jp', name: '日本外務省海外安全情報', url: URLS.jp,
+    run: async (now) => {
+      const xml = await fetchText(URLS.jp, { timeout: 40000 });
+      return { ...parseJp(xml), notices: parseJpMails(xml, now) };
+    },
+  },
+  {
+    id: 'de', name: '德國外交部旅遊警告', url: URLS.de,
+    run: async () => {
+      const list = await fetchJson(URLS.de);
+      const id = deTaiwanId(list);
+      return parseDe(list, id ? await fetchJson(EVAC_URLS.deDetail(id)).catch(() => null) : null);
+    },
+  },
 ];
 
 // ---- finance --------------------------------------------------------------
@@ -282,7 +307,7 @@ export const fetchSeries = async (symbol) => parseYahooChart(await fetchJson(URL
 
 // ---- news -----------------------------------------------------------------
 
-export function parseNewsRss(xml, lang, now = new Date()) {
+export function parseNewsRss(xml, lang, now = new Date(), maxAgeHours = 36) {
   const out = [];
   for (const it of xml.split('<item>').slice(1)) {
     const source = decodeEntities(tag(it, 'source') ?? '').trim();
@@ -292,7 +317,7 @@ export function parseNewsRss(xml, lang, now = new Date()) {
     const t = Date.parse(tag(it, 'pubDate') ?? '');
     if (!title || !/^https?:\/\//.test(link) || !Number.isFinite(t)) continue;
     const ageH = (now.getTime() - t) / 3600000;
-    if (ageH < -1 || ageH > 36) continue;
+    if (ageH < -1 || ageH > maxAgeHours) continue;
     out.push({ title: title.slice(0, 140), source: source.slice(0, 40), url: link, publishedAt: new Date(t).toISOString(), lang, level: headlineLevel(title), calming: isCalming(title) });
   }
   // Wire copy is syndicated widely: keep one headline per identical title.

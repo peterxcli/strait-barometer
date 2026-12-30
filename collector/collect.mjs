@@ -8,7 +8,9 @@ import {
   WEIGHTS, BLEND, CORE, TIERS, MILITARY_REF, MARKET_MIN_DAYS, MARKET_FULL_SCALE, tierFor, composite, militaryScore, militaryDayScore,
   marketsScore, advisoriesScore, newsScore, financeScore, pctChange, drawdown,
 } from './lib/score.mjs';
-import { URLS, ADVISORY_SOURCES, MARKET_RULE, fetchPla, fetchMarkets, fetchSeries, fetchNews } from './lib/sources.mjs';
+import { URLS, ADVISORY_SOURCES, MARKET_RULE, fetchPla, fetchMarkets, fetchSeries, fetchNews, parseNewsRss } from './lib/sources.mjs';
+import { EVAC_URLS, EVAC_NEWS_DAYS, MISSIONS, NOTICE_KEEP_DAYS, NOTICE_TAGS, fetchAitNotices, pickNotices, isEvacuationHeadline } from './lib/evacuation.mjs';
+import { fetchText } from './lib/util.mjs';
 import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
 import { recordUptime } from './lib/uptime.mjs';
 import { REQUEST_COOLDOWN_MIN } from './gate.mjs';
@@ -50,7 +52,17 @@ async function run(id, name, url, fn) {
   }
 }
 
-const [pla, markets, taiex, usdtwd, newsZh, newsEn, wiki, ...advisoryResults] = await Promise.all([
+// Headlines about evacuating people from Taiwan; either language's feed is enough to count as fetched.
+async function fetchEvacNews() {
+  const feeds = await Promise.allSettled([[EVAC_URLS.newsZh, 'zh'], [EVAC_URLS.newsEn, 'en']].map(async ([url, lang]) =>
+    parseNewsRss(await fetchText(url), lang, now, EVAC_NEWS_DAYS * 24)));
+  if (feeds.every((f) => f.status === 'rejected')) throw feeds[0].reason;
+  return feeds.flatMap((f) => f.value ?? []).filter((h) => isEvacuationHeadline(h.title))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .map(({ title, source, url, publishedAt, lang }) => ({ title, source, url, publishedAt, lang }));
+}
+
+const [pla, markets, taiex, usdtwd, newsZh, newsEn, wiki, aitNotices, evacNews, ...advisoryRuns] = await Promise.all([
   run('mnd', '中華民國國防部 即時軍事動態', URLS.mndList, () => fetchPla(plaCache)),
   run('polymarket', 'Polymarket 預測市場', 'https://polymarket.com/search?_q=taiwan', () => fetchMarkets(now)),
   run('taiex', '台股加權指數（Yahoo Finance）', 'https://finance.yahoo.com/quote/%5ETWII', () => fetchSeries('^TWII')),
@@ -58,10 +70,20 @@ const [pla, markets, taiex, usdtwd, newsZh, newsEn, wiki, ...advisoryResults] = 
   run('news-zh', 'Google 新聞（中文）', 'https://news.google.com/', () => fetchNews('zh', now)),
   run('news-en', 'Google News (English)', 'https://news.google.com/', () => fetchNews('en', now)),
   run('wikipedia', '中文維基百科 環台軍演條目', WIKI.page, fetchWikiExercises),
-  ...ADVISORY_SOURCES.map((s) => run(`advisory-${s.id}`, s.name, s.url, s.run)),
+  run('mission-us', '美國在台協會（AIT）公告', MISSIONS[0].url, () => fetchAitNotices(now)),
+  run('news-evac', 'Google 新聞（撤僑相關標題）', 'https://news.google.com/', fetchEvacNews),
+  ...ADVISORY_SOURCES.map((s) => run(`advisory-${s.id}`, s.name, s.url, () => s.run(now))),
 ]);
+// Japan's advisory file also carries its offices' consular mails; split them off the advisory row.
+const missionNotices = { us: aitNotices, jp: null };
+const advisoryResults = advisoryRuns.map((r) => {
+  if (!r) return r;
+  const { notices, ...row } = r;
+  if (notices) missionNotices[row.id] = notices;
+  return row;
+});
 
-const ORDER = ['mnd', 'polymarket', 'advisory-us', 'advisory-uk', 'advisory-ca', 'advisory-jp', 'advisory-de', 'news-zh', 'news-en', 'taiex', 'usdtwd', 'wikipedia'];
+const ORDER = ['mnd', 'polymarket', 'advisory-us', 'advisory-uk', 'advisory-ca', 'advisory-jp', 'advisory-de', 'mission-us', 'news-zh', 'news-en', 'news-evac', 'taiex', 'usdtwd', 'wikipedia'];
 sources.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 // Each component keeps its previous value (flagged stale) when its source is down.
@@ -101,9 +123,31 @@ const advisories = ADVISORY_SOURCES.map((s, i) => {
   return old ? { ...old, stale: true } : null;
 }).filter(Boolean);
 const raised = advisories.filter((a) => a.severity > 0);
+const leaving = advisories.filter((a) => a.departure?.level > 0);
+const told = leaving.filter((a) => a.departure.level === 2);
+const urged = leaving.filter((a) => a.departure.level === 1);
+const names = (list) => list.map((a) => a.country).join('、');
 setComponent('advisories', advisoryResults.some(Boolean) ? advisoriesScore(advisories) : null, {
-  summary: advisories.length ? (raised.length ? `${raised.map((a) => a.country).join('、')}已提高警示` : `${advisories.length} 國皆維持最低警示等級`) : '暫無資料',
+  summary: !advisories.length ? '暫無資料'
+    : leaving.length ? [told.length && `${names(told)}已要求公民離境`, urged.length && `${names(urged)}建議公民考慮離境`].filter(Boolean).join('；')
+      : raised.length ? `${names(raised)}已提高警示` : `${advisories.length} 國皆維持最低警示等級，沒有離境指示`,
 });
+
+// -- evacuation and missions (the departure wording above feeds the index; notices and headlines are shown only)
+const missions = MISSIONS.map((m) => {
+  const fresh = missionNotices[m.id];
+  const old = prev?.evacuation?.missions?.find((x) => x.id === m.id);
+  const all = fresh ?? old?.notices ?? [];
+  return { ...m, stale: !fresh, count: fresh ? fresh.length : old?.count ?? 0, flagged: all.filter((n) => n.tag === 'evacuation' || n.tag === 'security').length, notices: fresh ? pickNotices(fresh) : all };
+});
+const evacuation = {
+  missions,
+  noticeDays: NOTICE_KEEP_DAYS,
+  noticeTags: NOTICE_TAGS,
+  headlines: (evacNews ?? prev?.evacuation?.headlines ?? []).slice(0, 8),
+  headlinesStale: !evacNews,
+  headlineDays: EVAC_NEWS_DAYS,
+};
 
 // -- news
 const headlines = [...(newsZh ?? []), ...(newsEn ?? [])].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -173,6 +217,7 @@ const latest = {
   pla: { latest: plaLatest, avg7: { aircraft: avg('aircraft'), crossing: avg('crossing'), vessels: avg('vessels'), official: avg('official') }, days: plaDays },
   markets: marketList,
   advisories,
+  evacuation,
   finance,
   news: { counts: newsCounts, headlines: headlines.slice(0, 80) },
   sources,
@@ -196,4 +241,5 @@ await writeFile(path.join(outDir, 'pla.json'), JSON.stringify({ updatedAt: lates
 console.log(`index ${index.value} (${tier.label}) | next scan in ${intervalMinutes} min | sources ok ${sources.length - failed}/${sources.length}`);
 for (const [k, c] of Object.entries(components)) console.log(`  ${k.padEnd(10)} ${String(c.score).padStart(5)}${c.stale ? ' (stale)' : ''}  ${c.summary}`);
 console.log(`  timeline   ${timeline.filter((x) => x.kind === 'named').length} named, ${timeline.filter((x) => x.kind === 'surge').length} surges${backfilled ? `, looked up MND figures for ${backfilled}` : ''}`);
+console.log(`  evacuation ${leaving.length} departure signals, ${missions.map((m) => `${m.id} ${m.count} notices (${m.flagged} flagged)`).join(', ')}, ${evacuation.headlines.length} headlines`);
 for (const s of sources.filter((x) => !x.ok)) console.log(`  FAILED ${s.id}: ${s.error}`);
