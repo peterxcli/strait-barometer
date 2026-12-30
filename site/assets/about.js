@@ -11,6 +11,11 @@ const HOW = {
       : '取 Polymarket 上標題同時提到台灣、中國與衝突相關字詞的開放市場。';
     return `${rule}計分的市場中，距到期至少 ${c.marketMinDays} 天者，把「是」的價格換算成 12 個月等值機率，再依成交量加權平均；${c.marketFullScale * 100}% 以上記為 100 分。`;
   },
+  evacuation: (c) => {
+    const e = c.evac;
+    if (!e) return '離境指示、駐台館處公告與撤僑新聞標題合成的分數。';
+    return `三種訊號各自計分後合併（分數 = 100 ×［1 −（1 − 甲）（1 − 乙）（1 − 丙）］，各項先除以 100）。甲、政府的離境指示：建議考慮離境 ${e.departure[1]}、要求離境 ${e.departure[2]}。乙、駐台館處公告：撤離類 ${e.notice.evacuation}、安全類 ${e.notice.security}，${e.noticeFullDays} 天內全額，之後到第 ${e.noticeMaxDays} 天遞減為 0。丙、近 ${e.headlineDays} 天的新聞標題：報導撤僑行動的媒體 1、2、3 家以上分別為 ${e.actionBySources.slice(1).join('、')}；演練、計畫或否認的報導每家 ${e.planPerSource}，上限 ${e.planCap}。新聞最高只到 ${e.actionBySources.at(-1)}，因為標題可能誤判，撤僑謠言也是常見的假訊息。`;
+  },
   advisories: () => '把美國、英國、加拿大、日本、德國政府對台灣的旅遊警示各自換算成 0–100（最低等級為 0）。警示全文若出現離境指示，「建議考慮離境」至少算 80、「要求離境」算 100。分項 = 0.6 × 最高的一國 + 0.4 × 五國平均，所以只要有一國調升就會明顯反映。',
   news: () => '取近 24 小時中英文新聞標題，計算含有高強度用語（例如封鎖、實彈、入侵）與軍演相關用語的比例。分項 = 100 ×（1.5 × 高強度比例 + 0.6 × 軍演比例 − 0.5 × 緩和用語比例），限制在 0–100。',
   finance: () => '台股加權指數距 60 日高點的跌幅（15% 記滿）、近 5 日跌幅（8% 記滿）與新台幣近 5 日貶值幅度（3% 記滿），以 0.40 / 0.35 / 0.25 加權。',
@@ -25,21 +30,23 @@ function render(d) {
     h('p', {}, '指數是自訂的示意性指標，沒有經過歷史事件的統計驗證，不是機率，也不是任何形式的預測或建議。'),
 
     h('h2', {}, '指數怎麼算'),
-    h('p', {}, '五個分項各自換算成 0–100 分：'),
+    h('p', {}, `${Object.keys(c.weights).length} 個分項各自換算成 0–100 分：`),
     h('div', { class: 'card' }, h('table', {},
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '分項'), h('th', { scope: 'col', class: 'num' }, '權重'), h('th', { scope: 'col' }, '算法'))),
       h('tbody', {}, Object.keys(c.weights).map((k) => h('tr', {},
-        h('td', { style: 'white-space:nowrap;font-weight:600' }, COMPONENT_NAMES[k][0]), h('td', { class: 'num' }, pct(c.weights[k])), h('td', {}, HOW[k](c))))))),
+        h('td', { style: 'white-space:nowrap;font-weight:600' }, COMPONENT_NAMES[k]?.[0] ?? k), h('td', { class: 'num' }, pct(c.weights[k])), h('td', {}, HOW[k]?.(c) ?? '')))))),
     h('p', {}, '合成方式：', h('code', {}, `指數 = ${c.blend.weighted} × 加權平均 + ${c.blend.peak} × 最高核心分項`),
-      `。核心分項指${c.core.map((k) => COMPONENT_NAMES[k][0]).join('、')}；加入這一項是為了讓單一訊號的急升（例如大規模軍演當天）不會被其他平靜的分項稀釋。新聞與金融雜訊較多，不列入這一項。`),
+      `。核心分項指${c.core.map((k) => COMPONENT_NAMES[k]?.[0] ?? k).join('、')}；加入這一項是為了讓單一訊號的急升（例如大規模軍演當天）不會被其他平靜的分項稀釋。新聞與金融雜訊較多，不列入這一項。`),
+    c.evacFloor ? h('p', {}, '撤僑通常比開戰早幾天到一兩個禮拜，所以另外設了下限：', h('code', {}, `指數 ≥ ${c.evacFloor} × 撤僑訊號`), `。撤僑訊號到 100 時，指數至少 ${c.evacFloor * 100}，直接進入最高級距。`) : null,
     h('p', {}, '某個來源連不上時，該分項沿用上一次的分數並標示「沿用舊資料」；如果從未取得過，該分項不計入，其餘權重按比例放大。'),
 
     h('h2', {}, '撤僑與駐台館處'),
     h('p', {}, '台灣只有少數正式大使館，多數國家由代表機構（例如美國在台協會、日本台灣交流協會）辦理領事業務，所以這裡追蹤的是三種公開訊號：'),
     h('ul', {},
-      h('li', {}, h('strong', {}, '離境指示'), '：從五國警示全文判讀政府是否要自己的公民離開台灣，例如美國的 ordered／authorized departure、「leave immediately」，日本的「退避」，德國的「Ausreiseaufforderung」。「隨時準備離開」之類的準備建議與「醫療後送」不算。這一項會計入旅遊警示分項。'),
-      h('li', {}, h('strong', {}, '館處公告'), `：${(d.evacuation?.missions ?? []).map((m) => m.name).join('、') || '美國在台協會、日本台灣交流協會'}近 ${d.evacuation?.noticeDays ?? 90} 天發給本國公民的公告，依標題關鍵字標成撤離、安全、休館、天災或一般。只顯示，不計分。`),
-      h('li', {}, h('strong', {}, '新聞標題'), `：近 ${d.evacuation?.headlineDays ?? 14} 天標題同時提到台灣與撤僑、撤離或撤館的報導，排除外資撤離、天災救援等用法。只顯示，不計分；一般新聞分項本來就把「撤僑」列為高強度用語。`)),
+      h('li', {}, h('strong', {}, '離境指示'), '：從五國警示全文判讀政府是否要自己的公民離開台灣，例如美國的 ordered／authorized departure、「leave immediately」，日本的「退避」，德國的「Ausreiseaufforderung」。「隨時準備離開」之類的準備建議與「醫療後送」不算。'),
+      h('li', {}, h('strong', {}, '館處公告'), `：${(d.evacuation?.missions ?? []).map((m) => m.name).join('、') || '美國在台協會、日本台灣交流協會'}近 ${d.evacuation?.noticeDays ?? 90} 天發給本國公民的公告，依標題關鍵字標成撤離、安全、休館、天災或一般；只有撤離與安全兩類計分，每年的防空演習與一般示威通知算一般。`),
+      h('li', {}, h('strong', {}, '新聞標題'), `：近 ${d.evacuation?.headlineDays ?? 14} 天標題同時提到台灣與撤僑、撤離或撤館的報導，排除外資撤離、天災救援等用法，再分成「撤僑行動」與「演練或計畫」兩類。`)),
+    h('p', {}, '三者合成「撤僑訊號」分項，算法見上方表格。離境指示同時也會拉高旅遊警示分項。'),
     h('p', {}, '英國、加拿大、德國、澳洲、菲律賓等國的駐台機構沒有可供程式讀取的公告來源，目前只能透過它們本國政府的警示與新聞標題間接反映。'),
 
     h('h2', {}, '掃描節奏'),

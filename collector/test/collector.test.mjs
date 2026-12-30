@@ -4,13 +4,14 @@ import { isDue, requestAllowed, REQUEST_COOLDOWN_MIN } from '../gate.mjs';
 import { stripHtml, decodeEntities } from '../lib/util.mjs';
 import {
   TIERS, tierFor, composite, militaryDayScore, militaryScore, annualized, marketsScore, advisoriesScore, newsScore, headlineLevel, financeScore,
+  WEIGHTS, CORE, EVAC, EVAC_FLOOR, evacuationScore,
 } from '../lib/score.mjs';
 import {
   datesFromText, codename, summarize, parseWikiPages, parseWikidata, toExercise, windowStats, detectSurges, buildTimeline, backfillStats,
 } from '../lib/exercises.mjs';
 import { recordUptime, taipeiDay } from '../lib/uptime.mjs';
 import { parseMndList, parseMndReport, parsePolymarket, matchMarket, MARKET_RULE, parseUs, parseUk, parseCa, parseJp, parseDe, deTaiwanId, parseYahooChart, parseNewsRss } from '../lib/sources.mjs';
-import { departureSignal, withDeparture, classifyNotice, parseAitFeed, parseJpMails, pickNotices, isEvacuationHeadline } from '../lib/evacuation.mjs';
+import { departureSignal, withDeparture, classifyNotice, parseAitFeed, parseJpMails, pickNotices, isEvacuationHeadline, evacuationHeadlineKind } from '../lib/evacuation.mjs';
 
 const MIN = 60000;
 
@@ -389,13 +390,20 @@ test('mission notices: tagged by title, routine ones stay routine', () => {
   assert.equal(classifyNotice('Voting in U.S. Elections from Overseas'), 'general');
   assert.equal(classifyNotice('台湾からの退避について'), 'evacuation');
   assert.equal(classifyNotice('年末年始の閉所日及び安全対策に関するお知らせ'), 'closure');
-  assert.equal(classifyNotice('お知らせ', 'ミサイル発射に関する注意喚起'), 'security');
+  // Only a title can earn a scored tag; a lead that merely mentions missiles cannot.
+  assert.equal(classifyNotice('お知らせ', 'ミサイル発射に関する注意喚起'), 'general');
+  assert.equal(classifyNotice('お知らせ', '台風の接近に伴う注意喚起'), 'weather');
+  assert.equal(classifyNotice('ミサイル発射に関する注意喚起'), 'security');
+  // The yearly air-defence drill and protests are routine, whatever the alert is called.
+  assert.equal(classifyNotice('Message for U.S. Citizens: 2026 Urban Resilience (Air Defense) Exercises'), 'general');
+  assert.equal(classifyNotice('Security Alert: Demonstration near AIT'), 'general');
+  assert.equal(classifyNotice('Security Alert: PLA Military Exercises Near Taiwan'), 'security');
 
   const now = new Date('2026-12-31T00:00:00Z');
   const item = (title, date, link = 'https://www.ait.org.tw/a/') => `<item><title>${title}</title><link>${link}</link><pubDate>${date}</pubDate><content:encoded><![CDATA[<p>Body</p>]]></content:encoded></item>`;
-  const feed = `<rss><channel>${item('Security Alert: Demonstration', 'Tue, 29 Dec 2026 02:00:00 +0000')}${item('Weather Alert &amp; Advisory', 'Thu, 22 Oct 2026 12:42:49 +0000')}${item('Old', 'Thu, 01 Jan 2026 00:00:00 +0000')}${item('Elsewhere', 'Tue, 29 Dec 2026 02:00:00 +0000', 'https://example.com/x')}</channel></rss>`;
+  const feed = `<rss><channel>${item('Security Alert: Missile Launch', 'Tue, 29 Dec 2026 02:00:00 +0000')}${item('Weather Alert &amp; Advisory', 'Thu, 22 Oct 2026 12:42:49 +0000')}${item('Old', 'Thu, 01 Jan 2026 00:00:00 +0000')}${item('Elsewhere', 'Tue, 29 Dec 2026 02:00:00 +0000', 'https://example.com/x')}</channel></rss>`;
   const ait = parseAitFeed(feed, now);
-  assert.deepEqual(ait.map((n) => [n.title, n.tag]), [['Security Alert: Demonstration', 'security'], ['Weather Alert & Advisory', 'weather']]);
+  assert.deepEqual(ait.map((n) => [n.title, n.tag]), [['Security Alert: Missile Launch', 'security'], ['Weather Alert & Advisory', 'weather']]);
   assert.throws(() => parseAitFeed('<html>blocked</html>', now));
 
   const mail = (title, when, lead, office = '<koukanCd>632A</koukanCd>') => `<mail><keyCd>1</keyCd><infoType>R10</infoType><leaveDate>${when}</leaveDate><title>${title}</title><lead>${lead}</lead><infoUrl>https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=1</infoUrl>${office}</mail>`;
@@ -417,4 +425,60 @@ test('evacuation headlines: people leaving Taiwan, not money or weather', () => 
   for (const t of ['外資加速撤離台股', '颱風來襲 台灣東部居民撤離', '駐立陶宛台灣代表處考慮撤離', '海巡協助擱淺漁船人員撤離 台灣新聞', 'Taiwan typhoon forces evacuation of residents', '台灣晶片出口創新高', 'Bahamas to evacuate nationals from Cuba']) {
     assert.equal(isEvacuationHeadline(t), false, t);
   }
+});
+
+test('evacuation headlines: an evacuation under way versus drills, plans and denials', () => {
+  for (const t of ['菲律賓啟動撤僑 首批在台移工搭專機返國', '日本宣布撤離在台日人', '美國在台協會人員撤離台灣', 'Japan begins evacuating nationals from Taiwan', 'U.S. orders evacuation of embassy staff in Taiwan', 'Japan sends planes to evacuate nationals from Taiwan']) {
+    assert.equal(evacuationHeadlineKind(t), 'action', t);
+  }
+  for (const t of ['菲律賓啟動撤僑計畫 在台移工優先', '備戰台灣有事 沖繩實地演練居民大撤離', '美國否認自台撤僑 國務院：假訊息', 'U.S. weighs evacuation of citizens in Taiwan', 'Philippines readies plan to evacuate workers from Taiwan', 'Japan denies it began evacuating nationals from Taiwan']) {
+    assert.equal(evacuationHeadlineKind(t), 'plan', t);
+  }
+  assert.equal(evacuationHeadlineKind('外資加速撤離台股'), null);
+});
+
+test('evacuation score: official signals reach the top, the press alone cannot', () => {
+  const now = Date.parse('2026-12-31T00:00:00Z');
+  const ago = (days) => new Date(now - days * 86400000).toISOString();
+  const score = (x) => evacuationScore(x, now).score;
+  assert.equal(score({}), 0);
+  assert.equal(score({ departures: [0, 0, 2] }), 100);
+  assert.equal(score({ departures: [1] }), EVAC.departure[1]);
+  // A notice counts in full for a week, then fades to nothing by day 14.
+  assert.equal(score({ notices: [{ tag: 'evacuation', publishedAt: ago(3) }] }), 100);
+  assert.ok(Math.abs(score({ notices: [{ tag: 'evacuation', publishedAt: ago(10.5) }] }) - 50) < 1e-9);
+  assert.equal(score({ notices: [{ tag: 'evacuation', publishedAt: ago(15) }] }), 0);
+  assert.equal(score({ notices: [{ tag: 'security', publishedAt: ago(1) }, { tag: 'weather', publishedAt: ago(1) }] }), EVAC.notice.security);
+  // Headlines count by outlet, only while fresh, and never past the cap.
+  const press = (kind, outlets, days = 1) => outlets.map((source) => ({ kind, source, publishedAt: ago(days) }));
+  assert.equal(score({ headlines: press('action', ['A']) }), 30);
+  assert.equal(score({ headlines: press('action', ['A', 'A', 'A']) }), 30);
+  assert.equal(score({ headlines: press('action', ['A', 'B', 'C', 'D', 'E', 'F']) }), 70);
+  assert.equal(score({ headlines: press('action', ['A', 'B', 'C'], EVAC.headlineDays + 1) }), 0);
+  assert.equal(score({ headlines: press('plan', ['A', 'B', 'C', 'D', 'E', 'F']) }), EVAC.planCap);
+  // Separate signals reinforce each other.
+  const both = score({ notices: [{ tag: 'security', publishedAt: ago(1) }], headlines: press('action', ['A', 'B']) });
+  assert.ok(Math.abs(both - 75) < 1e-9, `both=${both}`);
+});
+
+test('composite: evacuation carries a high weight and sets a floor under the index', () => {
+  assert.ok(Math.abs(Object.values(WEIGHTS).reduce((a, b) => a + b, 0) - 1) < 1e-9);
+  assert.ok(CORE.includes('evacuation'));
+  assert.ok(WEIGHTS.evacuation >= 0.25 && Object.entries(WEIGHTS).filter(([k]) => k !== 'military').every(([, w]) => w <= WEIGHTS.evacuation));
+  const calm = { military: 12, markets: 20, advisories: 0, news: 30, finance: 45 };
+  const quiet = composite({ ...calm, evacuation: 0 });
+  assert.equal(quiet.floored, false);
+  assert.equal(quiet.tier, 'calm');
+  // Drill headlines alone barely move it.
+  assert.ok(composite({ ...calm, evacuation: 15 }).value - quiet.value < 5);
+  // A full evacuation signal puts the index in the top tier on its own.
+  const full = composite({ ...calm, evacuation: 100 });
+  assert.equal(full.floored, true);
+  assert.equal(full.value, EVAC_FLOOR * 100);
+  assert.equal(full.tier, 'severe');
+  assert.equal(full.peakComponent, 'evacuation');
+  // The floor only ever raises the index.
+  const war = composite({ military: 100, markets: 100, advisories: 100, news: 100, finance: 100, evacuation: 100 });
+  assert.equal(war.value, 100);
+  assert.equal(war.floored, false);
 });

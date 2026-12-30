@@ -23,7 +23,8 @@ function hero(d) {
       h('span', { class: 'tier-chip' }, tierIcon(tier.id), tier.label)),
     h('p', { class: 'reading-note' },
       delta == null ? '尚無 24 小時前的讀數可比較。' : ['較 24 小時前 ', h('strong', {}, fmt.signed(delta, 1, ' 點')), '。'],
-      peakName ? [' 目前讀數最高的核心分項是', h('strong', {}, peakName), `（${d.components[d.index.peakComponent].score.toFixed(1)}）。`] : null),
+      peakName ? [' 目前讀數最高的核心分項是', h('strong', {}, peakName), `（${d.components[d.index.peakComponent].score.toFixed(1)}）。`] : null,
+      d.index.floored ? [' ', h('strong', {}, '撤僑訊號已啟動下限'), `：指數不低於撤僑分數的 ${Math.round(d.config.evacFloor * 100)}%。`] : null),
     h('div', { class: 'scale', role: 'img', 'aria-label': `指數 ${d.index.value.toFixed(1)}，位於「${tier.label}」區間（${tier.min} 至 ${tier.max}）` },
       h('div', { class: 'scale-track' },
         tiers.map((t) => h('span', { class: `seg-${t.id}${t.id === tier.id ? ' on' : ''}` })),
@@ -144,8 +145,8 @@ function breakdown(d) {
     const c = d.components[key];
     const has = Number.isFinite(c?.score);
     return h('div', { class: 'meter-row' },
-      h('div', { class: 'meter-name' }, COMPONENT_NAMES[key][0], h('small', {}, `權重 ${Math.round(weights[key] * 100)}% · ${COMPONENT_NAMES[key][1]}`)),
-      h('div', { class: 'meter-bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': has ? c.score : 0, 'aria-label': `${COMPONENT_NAMES[key][0]}分數` },
+      h('div', { class: 'meter-name' }, (COMPONENT_NAMES[key]?.[0] ?? key), h('small', {}, `權重 ${Math.round(weights[key] * 100)}% · ${(COMPONENT_NAMES[key]?.[1] ?? '')}`)),
+      h('div', { class: 'meter-bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': has ? c.score : 0, 'aria-label': `${(COMPONENT_NAMES[key]?.[0] ?? key)}分數` },
         h('i', { style: `width:${has ? c.score : 0}%` })),
       h('div', { class: 'meter-score' }, has ? c.score.toFixed(1) : '—'),
       h('div', { class: 'meter-note' }, c?.summary ?? '暫無資料', staleTag(c?.stale)));
@@ -160,11 +161,11 @@ function trend(d, history) {
   const points = history.filter((p) => Number.isFinite(p.index)).map((p) => ({
     t: Date.parse(p.t), v: p.index,
     rows: [{ label: '指數', value: p.index.toFixed(1), color: 'var(--series-1)' },
-      ...Object.keys(d.config.weights).filter((k) => Number.isFinite(p.c?.[k])).map((k) => ({ label: COMPONENT_NAMES[k][0], value: p.c[k].toFixed(1) }))],
+      ...Object.keys(d.config.weights).filter((k) => Number.isFinite(p.c?.[k])).map((k) => ({ label: (COMPONENT_NAMES[k]?.[0] ?? k), value: p.c[k].toFixed(1) }))],
   }));
   const chart = h('div', { class: 'chart' });
   const body = points.length
-    ? [chart, tableView([{ label: '時間' }, { label: '指數', num: true }, ...Object.keys(d.config.weights).map((k) => ({ label: COMPONENT_NAMES[k][0], num: true }))],
+    ? [chart, tableView([{ label: '時間' }, { label: '指數', num: true }, ...Object.keys(d.config.weights).map((k) => ({ label: (COMPONENT_NAMES[k]?.[0] ?? k), num: true }))],
         history.slice().reverse().slice(0, 200).map((p) => [fmt.dateTime(p.t), fmt.num(p.index, 1), ...Object.keys(d.config.weights).map((k) => fmt.num(p.c?.[k], 1))]))]
     : [h('p', { class: 'empty' }, '尚無歷史資料')];
   const el = section('指數走勢', points.length > 1 ? `共 ${points.length} 次掃描` : '每次掃描會在這裡留下一個點',
@@ -254,6 +255,8 @@ function evacuation(d) {
     ? [names(2) && `${names(2)}已要求公民離開台灣`, names(1) && `${names(1)}建議公民考慮離開`].filter(Boolean).join('；')
     : `目前沒有政府要求公民離開台灣${flagged ? `；駐台館處有 ${flagged} 則撤離或安全公告` : ''}`;
   const tagClass = { evacuation: 'tag tag-high', security: 'tag tag-mid' };
+  const comp = d.components.evacuation;
+  const kind = { action: ['撤僑行動', 'tag tag-high'], plan: ['演練或計畫', 'tag'] };
   const mission = (m) => card('',
     h('h3', {}, link(m.url, m.name), staleTag(m.stale)),
     h('p', { class: 'sub' }, `近 ${e.noticeDays} 天 ${m.count} 則公告，${m.flagged ? `${m.flagged} 則與撤離或安全有關` : '沒有撤離或安全類公告'}`),
@@ -265,11 +268,14 @@ function evacuation(d) {
       : h('p', { class: 'empty' }, '這段期間沒有公告'));
   const headlines = card('',
     h('h3', {}, '撤僑相關新聞標題', staleTag(e.headlinesStale)),
-    h('p', { class: 'sub' }, `近 ${e.headlineDays} 天標題同時提到台灣與撤離的報導；自動比對，可能包含演練或計畫的新聞`),
+    h('p', { class: 'sub' }, `近 ${e.headlineDays} 天標題同時提到台灣與撤離的報導，自動比對。報導撤僑行動的媒體越多分數越高；演練、計畫或否認的報導只算少量`),
     e.headlines.length
-      ? h('ul', { class: 'headlines notices' }, e.headlines.map((x) => h('li', {}, link(x.url, x.title), h('span', {}), h('span', { class: 'meta' }, [x.source, fmt.date(x.publishedAt)].filter(Boolean).join(' · ')))))
+      ? h('ul', { class: 'headlines notices' }, e.headlines.map((x) => h('li', {}, link(x.url, x.title),
+        kind[x.kind] ? h('span', { class: kind[x.kind][1] }, kind[x.kind][0]) : h('span', {}),
+        h('span', { class: 'meta' }, [x.source, fmt.date(x.publishedAt)].filter(Boolean).join(' · ')))))
       : h('p', { class: 'empty' }, `近 ${e.headlineDays} 天沒有相關標題`));
-  return section('撤僑與駐台館處', sub, h('div', { class: 'grid-2' }, e.missions.map(mission)), h('div', { style: 'margin-top:16px' }, headlines));
+  const title = Number.isFinite(comp?.score) ? `${sub} · 撤僑訊號 ${comp.score.toFixed(1)} 分` : sub;
+  return section('撤僑與駐台館處', title, h('div', { class: 'grid-2' }, e.missions.map(mission)), h('div', { style: 'margin-top:16px' }, headlines));
 }
 
 function finance(d) {

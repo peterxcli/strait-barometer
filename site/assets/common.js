@@ -81,6 +81,7 @@ export async function loadJson(path) {
 export const COMPONENT_NAMES = {
   military: ['軍事動態', '國防部每日通報'],
   markets: ['預測市場', 'Polymarket 定價'],
+  evacuation: ['撤僑訊號', '離境指示、館處公告、新聞'],
   advisories: ['旅遊警示', '五國政府'],
   news: ['新聞熱度', '近 24 小時標題'],
   finance: ['金融市場', '台股與匯率'],

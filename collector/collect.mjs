@@ -6,10 +6,10 @@ import path from 'node:path';
 import { round1 } from './lib/util.mjs';
 import {
   WEIGHTS, BLEND, CORE, TIERS, MILITARY_REF, MARKET_MIN_DAYS, MARKET_FULL_SCALE, tierFor, composite, militaryScore, militaryDayScore,
-  marketsScore, advisoriesScore, newsScore, financeScore, pctChange, drawdown,
+  marketsScore, advisoriesScore, evacuationScore, EVAC, EVAC_FLOOR, newsScore, financeScore, pctChange, drawdown,
 } from './lib/score.mjs';
 import { URLS, ADVISORY_SOURCES, MARKET_RULE, fetchPla, fetchMarkets, fetchSeries, fetchNews, parseNewsRss } from './lib/sources.mjs';
-import { EVAC_URLS, EVAC_NEWS_DAYS, MISSIONS, NOTICE_KEEP_DAYS, NOTICE_TAGS, fetchAitNotices, pickNotices, isEvacuationHeadline } from './lib/evacuation.mjs';
+import { EVAC_URLS, EVAC_NEWS_DAYS, MISSIONS, NOTICE_KEEP_DAYS, NOTICE_TAGS, fetchAitNotices, pickNotices, evacuationHeadlineKind } from './lib/evacuation.mjs';
 import { fetchText } from './lib/util.mjs';
 import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
 import { recordUptime } from './lib/uptime.mjs';
@@ -59,9 +59,10 @@ async function fetchEvacNews() {
   const feeds = await Promise.allSettled([[EVAC_URLS.newsZh, 'zh'], [EVAC_URLS.newsEn, 'en']].map(async ([url, lang]) =>
     parseNewsRss(await fetchText(url), lang, now, EVAC_NEWS_DAYS * 24)));
   if (feeds.every((f) => f.status === 'rejected')) throw feeds[0].reason;
-  return feeds.flatMap((f) => f.value ?? []).filter((h) => isEvacuationHeadline(h.title))
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .map(({ title, source, url, publishedAt, lang }) => ({ title, source, url, publishedAt, lang }));
+  return feeds.flatMap((f) => f.value ?? [])
+    .map(({ title, source, url, publishedAt, lang }) => ({ title, source, url, publishedAt, lang, kind: evacuationHeadlineKind(title) }))
+    .filter((h) => h.kind)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 const [pla, markets, taiex, usdtwd, newsZh, newsEn, wiki, aitNotices, evacNews, ...advisoryRuns] = await Promise.all([
@@ -135,18 +136,37 @@ setComponent('advisories', advisoryResults.some(Boolean) ? advisoriesScore(advis
       : raised.length ? `${names(raised)}已提高警示` : `${advisories.length} 國皆維持最低警示等級，沒有離境指示`,
 });
 
-// -- evacuation and missions (the departure wording above feeds the index; notices and headlines are shown only)
+// -- evacuation: departure wording, notices from offices in Taiwan, and headlines
 const missions = MISSIONS.map((m) => {
   const fresh = missionNotices[m.id];
   const old = prev?.evacuation?.missions?.find((x) => x.id === m.id);
   const all = fresh ?? old?.notices ?? [];
   return { ...m, stale: !fresh, count: fresh ? fresh.length : old?.count ?? 0, flagged: all.filter((n) => n.tag === 'evacuation' || n.tag === 'security').length, notices: fresh ? pickNotices(fresh) : all };
 });
+// Headlines reporting an evacuation under way are listed first so they are never cut off.
+const evacHeadlines = (evacNews ?? prev?.evacuation?.headlines ?? []).map((h) => ({ ...h, kind: h.kind ?? evacuationHeadlineKind(h.title) ?? 'plan' }))
+  .sort((a, b) => (b.kind === 'action') - (a.kind === 'action') || b.publishedAt.localeCompare(a.publishedAt));
+const evac = evacuationScore({
+  departures: advisories.map((a) => a.departure?.level ?? 0),
+  notices: missions.flatMap((m) => m.notices),
+  headlines: evacHeadlines,
+}, now.getTime());
+const evacFetched = advisoryResults.some(Boolean) || Object.values(missionNotices).some(Boolean) || Boolean(evacNews);
+setComponent('evacuation', evacFetched ? evac.score : null, {
+  parts: evac.parts,
+  summary: [
+    told.length && `${names(told)}已要求公民離境`,
+    urged.length && `${names(urged)}建議公民考慮離境`,
+    evac.parts.notice > 0 && '駐台館處發布撤離或安全公告',
+    evac.outlets.action > 0 && `${evac.outlets.action} 家媒體報導撤僑行動`,
+    !evac.outlets.action && evac.outlets.plan > 0 && `${evac.outlets.plan} 家媒體報導撤離演練或計畫`,
+  ].filter(Boolean).join('；') || '沒有撤僑訊號',
+});
 const evacuation = {
   missions,
   noticeDays: NOTICE_KEEP_DAYS,
   noticeTags: NOTICE_TAGS,
-  headlines: (evacNews ?? prev?.evacuation?.headlines ?? []).slice(0, 8),
+  headlines: evacHeadlines.slice(0, 10),
   headlinesStale: !evacNews,
   headlineDays: EVAC_NEWS_DAYS,
 };
@@ -214,7 +234,7 @@ const latest = {
   degraded,
   actions,
   index,
-  config: { weights: WEIGHTS, blend: BLEND, core: CORE, tiers: TIERS, militaryRef: MILITARY_REF, marketMinDays: MARKET_MIN_DAYS, marketFullScale: MARKET_FULL_SCALE, marketRule: MARKET_RULE },
+  config: { weights: WEIGHTS, blend: BLEND, core: CORE, evac: EVAC, evacFloor: EVAC_FLOOR, tiers: TIERS, militaryRef: MILITARY_REF, marketMinDays: MARKET_MIN_DAYS, marketFullScale: MARKET_FULL_SCALE, marketRule: MARKET_RULE },
   components,
   pla: { latest: plaLatest, avg7: { aircraft: avg('aircraft'), crossing: avg('crossing'), vessels: avg('vessels'), official: avg('official') }, days: plaDays },
   markets: marketList,

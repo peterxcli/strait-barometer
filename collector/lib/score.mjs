@@ -1,11 +1,15 @@
 // Scoring model. Pure functions only, so every number on the site can be unit-tested.
 import { clamp01, mean, round1 } from './util.mjs';
 
-export const WEIGHTS = { military: 0.35, markets: 0.25, advisories: 0.15, news: 0.15, finance: 0.1 };
+export const WEIGHTS = { military: 0.3, evacuation: 0.25, markets: 0.2, advisories: 0.1, news: 0.1, finance: 0.05 };
 
 // index = BLEND.weighted * weighted mean + BLEND.peak * highest core component
 export const BLEND = { weighted: 0.7, peak: 0.3 };
-export const CORE = ['military', 'markets', 'advisories'];
+export const CORE = ['military', 'evacuation', 'markets', 'advisories'];
+
+// Evacuations tend to come days to a couple of weeks before fighting, so that component also
+// sets a floor: the index never sits below this share of the evacuation score.
+export const EVAC_FLOOR = 0.8;
 
 // The higher the tier, the shorter the gap between scans.
 export const TIERS = [
@@ -56,6 +60,40 @@ export function marketsScore(markets) {
   const totalVol = usable.reduce((a, m) => a + Math.max(m.volume, 1), 0);
   const p = usable.reduce((a, m) => a + m.p12 * Math.max(m.volume, 1), 0) / totalVol;
   return 100 * clamp01(p / MARKET_FULL_SCALE);
+}
+
+// ---- evacuation: governments, their offices in Taiwan, and the press --------
+
+export const EVAC = {
+  // What a government tells its citizens in Taiwan: nothing / consider leaving / leave.
+  departure: [0, 70, 100],
+  // Notices from offices in Taiwan count in full for a week, then fade out over the next.
+  notice: { evacuation: 100, security: 50 },
+  noticeFullDays: 7,
+  noticeMaxDays: 14,
+  // Headlines can be wrong or planted, so the press alone never reaches the top of the scale,
+  // and reports of drills, plans or denials count for little.
+  headlineDays: 5,
+  actionBySources: [0, 30, 50, 70],
+  planPerSource: 5,
+  planCap: 15,
+};
+
+/** Independent signals reinforce each other without ever passing 100. */
+const either = (...xs) => xs.reduce((acc, x) => acc + x - (acc * x) / 100, 0);
+
+/** departures: levels 0-2; notices: [{ tag, publishedAt }]; headlines: [{ kind, source, publishedAt }]. */
+export function evacuationScore({ departures = [], notices = [], headlines = [] }, now = Date.now()) {
+  const ageDays = (iso) => (now - Date.parse(iso)) / 86400000;
+  const fade = (days) => (days <= EVAC.noticeFullDays ? 1 : clamp01((EVAC.noticeMaxDays - days) / (EVAC.noticeMaxDays - EVAC.noticeFullDays)));
+  const departure = Math.max(0, ...departures.map((level) => EVAC.departure[level] ?? 0));
+  const notice = Math.max(0, ...notices.map((n) => (EVAC.notice[n.tag] ?? 0) * fade(ageDays(n.publishedAt))));
+  const recent = headlines.filter((h) => ageDays(h.publishedAt) <= EVAC.headlineDays);
+  const outlets = (kind) => new Set(recent.filter((h) => h.kind === kind).map((h) => h.source || h.title)).size;
+  const action = EVAC.actionBySources[Math.min(outlets('action'), EVAC.actionBySources.length - 1)];
+  const plan = Math.min(EVAC.planCap, EVAC.planPerSource * outlets('plan'));
+  const press = Math.max(action, plan);
+  return { score: either(departure, notice, press), parts: { departure, notice: round1(notice), press }, outlets: { action: outlets('action'), plan: outlets('plan') } };
 }
 
 // ---- travel advisories ----------------------------------------------------
@@ -132,6 +170,8 @@ export function composite(scores) {
   const core = CORE.filter((k) => have.includes(k));
   const peakComponent = core.length ? core.reduce((a, k) => (scores[k] > scores[a] ? k : a)) : null;
   const peak = peakComponent ? scores[peakComponent] : weighted;
-  const value = clamp01((BLEND.weighted * weighted + BLEND.peak * peak) / 100) * 100;
-  return { value: round1(value), weighted: round1(weighted), peak: round1(peak), peakComponent, tier: tierFor(value).id };
+  const blended = BLEND.weighted * weighted + BLEND.peak * peak;
+  const floor = Number.isFinite(scores.evacuation) ? EVAC_FLOOR * scores.evacuation : 0;
+  const value = clamp01(Math.max(blended, floor) / 100) * 100;
+  return { value: round1(value), weighted: round1(weighted), peak: round1(peak), peakComponent, floored: floor > blended, tier: tierFor(value).id };
 }

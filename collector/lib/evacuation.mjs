@@ -88,16 +88,19 @@ export function withDeparture(advisory, signal) {
 const NOTICE_RULES = [
   ['weather', /weather|typhoon|earthquake|flood|heavy rain|tsunami|natural disaster|台風|地震|大雨|豪雨|津波|噴火/i],
   ['evacuation', /ordered departure|authori[sz]ed departure|evacuat|depart(?:ure)? (?:from )?taiwan|leave taiwan|charter(?:ed)? flight|assisted departure|退避|出国(?:を|の)|チャーター|臨時便|国外へ/i],
-  ['security', /security alert|emergency message|military|missile|air[- ](?:raid|defen[cs]e)|blockade|shelter[- ]in[- ]place|armed conflict|hostilit|demonstration|civil unrest|軍事|ミサイル|有事|武力|攻撃|空襲|封鎖|緊急事態|防空|演習|デモ/i],
+  // Taiwan's yearly civil-defence drill and street protests are routine, whatever the alert is called.
+  ['general', /urban resilience|wan[- ]?an|civil[- ]defen[cs]e|\(?air[- ]defen[cs]e\)? (?:drill|exercise)|demonstration|protest|萬安|防空(?:避難)?(?:演習|訓練)|デモ|抗議/i],
+  ['security', /security alert|emergency message|military|missile|air[- ]raid|blockade|shelter[- ]in[- ]place|armed conflict|hostilit|invasion|軍事|ミサイル|有事|武力|攻撃|空襲|封鎖|緊急事態|侵攻/i],
   ['closure', /\bclosed\b|closure|suspend|閉所|休館|業務(?:を)?(?:停止|休止)/i],
 ];
+// Evacuation and security notices feed the index, so only a title can earn those tags.
+const TITLE_ONLY = new Set(['evacuation', 'security']);
 export const NOTICE_TAGS = { evacuation: '撤離', security: '安全', closure: '休館', weather: '天災', general: '一般' };
 
-/** A notice is tagged by its title first; the lead only decides when the title says nothing. */
+/** A notice is tagged by its title; the lead can only add an unscored tag when the title says nothing. */
 export function classifyNotice(title, lead = '') {
-  for (const text of [title, lead]) {
-    for (const [tag, re] of NOTICE_RULES) if (re.test(text)) return tag;
-  }
+  for (const [tag, re] of NOTICE_RULES) if (re.test(title)) return tag;
+  for (const [tag, re] of NOTICE_RULES) if (!TITLE_ONLY.has(tag) && re.test(lead)) return tag;
   return 'general';
 }
 
@@ -168,7 +171,7 @@ export function pickNotices(notices, max = 6) {
 
 // ---- headlines about evacuating people from Taiwan --------------------------
 
-const EVAC_PLACE = /台灣|臺灣|台海|臺海|在台|在臺|taiwan/i;
+const EVAC_PLACE = /台灣|臺灣|台海|臺海|[在自駐離]台|[在自駐離]臺|taiwan/i;
 const EVAC_ACTION = /撤僑|撤離|撤館|evacuat/i;
 const EVAC_WHO = /僑|國民|公民|居民|日人|日僑|美國人|外國人|外籍|移工|使館|館處|代表處|辦事處|人員|眷屬|有事|citizens?|nationals?|workers?|residents?|embass|staff|diplomat|famil|expat|foreigners?/i;
 // Capital flight, ordinary rescues and Taiwan's own offices abroad use the same verbs.
@@ -176,4 +179,18 @@ const EVAC_NOT = /外資|資金|投信|股|基金|漁船|擱淺|颱風|地震|�
 
 export function isEvacuationHeadline(title) {
   return EVAC_PLACE.test(title) && EVAC_ACTION.test(title) && EVAC_WHO.test(title) && !EVAC_NOT.test(title);
+}
+
+// A headline scores as an evacuation under way only when it reports one happening.
+// Drills, plans, conditionals and denials are far more common, and rumours of evacuation
+// are a staple of disinformation, so anything hedged is kept as 'plan'.
+const EVAC_DENIED = /否認|闢謠|假訊息|假消息|謠言|不實|並無|沒有|未(?:有|曾|啟動)|不會|無需|\bden(?:y|ies|ied|ying)\b|\bno plans?\b|\bnot\b|\brumou?rs?\b|\bfake\b|\bfalse\b|\bhoax\b|disinformation/i;
+const EVAC_HEDGED = /演練|演習|計畫|計劃|規劃|擬定|研擬|模擬|假設|假想|預案|備戰|準備|有事|如果|一旦|恐|\bdrills?\b|\bexercises?\b|\bplans?\b|\bplann|contingency|simulat|scenario|\bprepar|\bread(?:y|ies|ied)\b|\bwould\b|\bcould\b|\bmight\b|\bif\b|\bweighs?\b|\bconsider/i;
+const EVAC_UNDERWAY = /(?:啟動|開始|展開|執行|進行)撤(?:僑|離|館)|撤僑(?:專機|包機|行動)|(?:包機|專機|軍機)[^，。 ]{0,6}撤|下令[^，。 ]{0,6}撤|宣布[^，。 ]{0,6}撤(?:僑|離|館)|緊急撤(?:僑|離)|已撤離|撤出台灣|撤離台灣|撤館|關閉[^，。 ]{0,8}(?:大使館|辦事處|代表處)|\b(?:begins?|began|starts?|started|orders?|ordered|launch(?:es|ed)?|announc(?:es|ed)) (?:the |an )?(?:evacuation|evacuating)|\bevacuat(?:es|ed|ing) (?:its |their |all |some |more )?(?:\w+ )?(?:citizens|nationals|staff|workers|diplomats|personnel|residents)|\b(?:sends?|sent|dispatch(?:es|ed)?) (?:\w+ ){0,3}(?:planes?|aircraft|ships?|flights?) to evacuate|\bcharter(?:ed)? flights?\b|\bairlifts?\b|\bclos(?:es|ed|ing) (?:its |the )?(?:embassy|office|mission)|\bordered departure\b/i;
+
+/** 'action' (an evacuation is reported as happening), 'plan' (anything hedged), or null (not about it). */
+export function evacuationHeadlineKind(title) {
+  if (!isEvacuationHeadline(title)) return null;
+  if (EVAC_DENIED.test(title) || EVAC_HEDGED.test(title)) return 'plan';
+  return EVAC_UNDERWAY.test(title) ? 'action' : 'plan';
 }
