@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T18:59:31.068Z",
- "nextScanAt": "2027-01-01T18:59:31.068Z",
+ "generatedAt": "2026-12-31T19:13:04.432Z",
+ "nextScanAt": "2027-01-01T19:13:04.432Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
   "repo": "peterxcli/strait-barometer",
   "workflow": "scan.yml",
   "requestTemplate": "scan-request.yml",
-  "requestEndpoint": null,
+  "requestEndpoint": "https://strait-scan-request.peterxcli.workers.dev/",
   "requestCooldownMinutes": 15
  },
  "index": {
-  "value": 19.6,
-  "weighted": 18.1,
-  "peak": 23.2,
+  "value": 19.4,
+  "weighted": 17.9,
+  "peak": 23.1,
   "peakComponent": "markets",
   "floored": false,
   "tier": "calm",
-  "delta24h": 0
+  "delta24h": -0.2
  },
  "config": {
   "weights": {
@@ -165,7 +165,7 @@
    "summary": "共機 0 架次（逾越中線 0）、共艦 7 艘、公務船 5 艘"
   },
   "markets": {
-   "score": 23.2,
+   "score": 23.1,
    "weight": 0.2,
    "stale": false,
    "summary": "7 個衝突市場，最高年化機率 18.2%（封鎖台灣）"
@@ -188,10 +188,10 @@
    "summary": "3 家媒體報導撤離演練或計畫"
   },
   "news": {
-   "score": 40.8,
+   "score": 39.1,
    "weight": 0.1,
    "stale": false,
-   "summary": "近 24 小時 66 則標題，17 則含高強度用語、4 則提及軍演"
+   "summary": "近 24 小時 65 則標題，16 則含高強度用語、4 則提及軍演"
   },
   "finance": {
    "score": 40.9,
@@ -579,7 +579,7 @@
    "volume": 5491678.50591,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 365,
-   "p12": 0.10488688206247632,
+   "p12": 0.10488943730327649,
    "scored": true
   },
   {
@@ -603,13 +603,13 @@
    "role": "score",
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
-   "yes": 0.089,
-   "change1d": 0.0245,
-   "change1w": 0.049,
+   "yes": 0.087,
+   "change1d": 0.021,
+   "change1w": 0.047,
    "volume": 879867.464703,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 181,
-   "p12": 0.17103840936903947,
+   "p12": 0.16737988455257735,
    "scored": true
   },
   {
@@ -618,13 +618,13 @@
    "role": "score",
    "word": "blockade",
    "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
-   "yes": 0.004,
-   "change1d": -0.0005,
-   "change1w": 0.0015,
+   "yes": 0.003,
+   "change1d": -0.0015,
+   "change1w": 0.0005,
    "volume": 664876.086107,
    "endDate": "2027-01-01T04:59:00.000Z",
    "daysLeft": 0,
-   "p12": 0.015904255744000007,
+   "p12": 0.01194610791899997,
    "scored": false
   },
   {
@@ -634,12 +634,12 @@
    "word": "blockade",
    "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
    "yes": 0.175,
-   "change1d": -0.045,
+   "change1d": -0.025,
    "change1w": 0.055,
    "volume": 177291.519668,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 365,
-   "p12": 0.17481917060306373,
+   "p12": 0.17482325557503497,
    "scored": true
   },
   {
@@ -654,7 +654,7 @@
    "volume": 55134.243282,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 181,
-   "p12": 0.18198889265410423,
+   "p12": 0.18199742187657098,
    "scored": true
   }
  ],
@@ -721,7 +721,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-31T18:41:19.000Z",
+   "updated": "2026-12-31T18:56:16.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "departure": {
     "level": 0,
@@ -1414,8 +1414,8 @@
  },
  "news": {
   "counts": {
-   "total": 66,
-   "high": 17,
+   "total": 65,
+   "high": 16,
    "mid": 4,
    "calming": 2
   },
@@ -1772,15 +1772,6 @@
     "calming": false
    },
    {
-    "title": "美「中國通」：中共2027攻台機率低 恐因內部政治危機才動武",
-    "source": "自由時報",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQaXlwNEE0WFVEQ2dIcVB1Y2VQdXRrTWFRRlJHcWZ0ZFo0RE9TcllBVEI5b0ZxdUVTNzFLQTdqLTBiLUdmdDRBWTAzYXVmU25lSmRTS0VDLXhKRDJrX0pBN044YnRod9IBa0FVX3lxTE80LTd0TjE3NTV1aWdvdUNqY01NR0JTSV9FRnJqVFM2UlI5aENKWXI1d05OUjU2LU1oYnZVd25RWmFUS2tXMnVpbFp4OFIxUGNoY3pXcXBlYnBWLUZ2ZEVZTU80aWowOENHVnl3?oc=5",
-    "publishedAt": "2026-12-31T04:12:18.000Z",
-    "lang": "zh",
-    "level": "high",
-    "calming": false
-   },
-   {
     "title": "明年中共黨代會攸關第四任期！彭博分析習近平短期很可能先顧國內，不太可能立即攻打台灣| 國際中心| 新聞",
     "source": "風傳媒",
     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1MGVOOVFfX29WYk9PS0U2S1hTTmZ3YUxpWEJsbXR0NldZNUxKUGlZZ2hjcFZlVVgxQlU3cUFfVUl3eWlzU1dvY0NkR3J5QQ?oc=5",
@@ -1791,9 +1782,9 @@
    },
    {
     "title": "美國軍力報告揭中共野心！吳釗燮點名「豪豬法案」：台灣決心捍衛自由",
-    "source": "Yahoo新聞",
-    "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPdnljNmlhUzg4eGNyYzg0VnEwSGhrc1NMYklEY0R5S1RVR1pfRklvc2hLS1BsclF2RGR6RTVPMjhiVThjMzJXZVRXUnFNOXIyN3ZnWEt5RllZZndKZ3V1ZllGc04zU3NMRzZ4aV8zQWJGRUNGc2RVRmRxY2lBRnhrWDBkVXotVTZfb3FTYTRnZ01fdTg4a3NfNDB4SEtuYWgzVHR3SEpNN1hnME1yRXNERmU0MHRfMHFBREdZWU9fTVhVUVNXMjNoNDBoWjk1XzEzTkgyaHhrWXhxUk5SOXc0VFdrLVVwYTNaUE95dXRBT2p0OG52UmZPQWRURmZwQWlodG1VOXlnMFd4ZDRwN2Zjb3pGMlg1b0MtU3BEZDkxYzNFUjBNQ29ad0xXMW05V2tzWTk1OGJCUHIxc0oySzZvV1RSRzA1cWNaZ2F2dHlJTkN0U0Y4QWpCemJJT0ZPNUNtVnA0Z0NNQlk4b016dE5MaVVPb3FPdnZLZHIyRWd5S2RKbWlaTnNQM1pKYjRzQXRHUHBBYVdKa2ZSc2NuMVVSaHl4U2owT1U?oc=5",
-    "publishedAt": "2026-12-31T03:37:18.000Z",
+    "source": "三立新聞",
+    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE43dm1nTEZwR1QwMmdDbjJCWnBVRDRLd1pnUEFTUVJBZWd0UlNWUEZ2dHdvamZzSmxJU1F2SlFrM3hGNGU0RkNIMNIBTEFVX3lxTFB5SmZQUWRld1pZZ1NhMHNLNDEya25PVVZnTTlaZExfVXFGaDNxMExwaGxnM2JvX0k4NGNkR0VPMXFPcHNpTFFUaUhWc0I?oc=5",
+    "publishedAt": "2026-12-31T03:29:00.000Z",
     "lang": "zh",
     "level": "none",
     "calming": false
@@ -2022,98 +2013,98 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 1404
+   "ms": 1540
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 990
+   "ms": 562
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 673
+   "ms": 614
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 1699
+   "ms": 649
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 2148
+   "ms": 1300
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 943
+   "ms": 1040
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 2223
+   "ms": 1655
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
    "ok": true,
-   "ms": 648
+   "ms": 392
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 867
+   "ms": 501
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 838
+   "ms": 538
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 801
+   "ms": 2556
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 585
+   "ms": 302
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 584
+   "ms": 297
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 1116
+   "ms": 854
   }
  ]
 }
