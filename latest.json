@@ -1,23 +1,24 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T11:35:47.933Z",
- "nextScanAt": "2027-01-01T11:35:47.933Z",
+ "generatedAt": "2026-12-31T18:59:31.068Z",
+ "nextScanAt": "2027-01-01T18:59:31.068Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
   "repo": "peterxcli/strait-barometer",
   "workflow": "scan.yml",
   "requestTemplate": "scan-request.yml",
+  "requestEndpoint": null,
   "requestCooldownMinutes": 15
  },
  "index": {
-  "value": 19.4,
-  "weighted": 17.9,
-  "peak": 22.8,
+  "value": 19.6,
+  "weighted": 18.1,
+  "peak": 23.2,
   "peakComponent": "markets",
   "floored": false,
   "tier": "calm",
-  "delta24h": -0.2
+  "delta24h": 0
  },
  "config": {
   "weights": {
@@ -164,7 +165,7 @@
    "summary": "共機 0 架次（逾越中線 0）、共艦 7 艘、公務船 5 艘"
   },
   "markets": {
-   "score": 22.8,
+   "score": 23.2,
    "weight": 0.2,
    "stale": false,
    "summary": "7 個衝突市場，最高年化機率 18.2%（封鎖台灣）"
@@ -187,16 +188,16 @@
    "summary": "3 家媒體報導撤離演練或計畫"
   },
   "news": {
-   "score": 40.5,
+   "score": 40.8,
    "weight": 0.1,
    "stale": false,
-   "summary": "近 24 小時 66 則標題，17 則含高強度用語、2 則提及軍演"
+   "summary": "近 24 小時 66 則標題，17 則含高強度用語、4 則提及軍演"
   },
   "finance": {
-   "score": 40.6,
+   "score": 40.9,
    "weight": 0.05,
    "stale": false,
-   "summary": "加權指數 5 日 +4.2%、距 60 日高點 −22.05%；美元兌新台幣 5 日 +0.07%"
+   "summary": "加權指數 5 日 +1.06%、距 60 日高點 −21.57%；美元兌新台幣 5 日 +0.1%"
   }
  },
  "pla": {
@@ -560,9 +561,9 @@
    "yes": 0.0015,
    "change1d": null,
    "change1w": -0.001,
-   "volume": 51285459.991555,
+   "volume": 51306651.470555,
    "endDate": "2027-01-01T04:59:00.000Z",
-   "daysLeft": 1,
+   "daysLeft": 0,
    "p12": 0.0059865134949372845,
    "scored": false
   },
@@ -573,12 +574,12 @@
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-december-31-2027",
    "yes": 0.105,
-   "change1d": 0.005,
+   "change1d": -0.01,
    "change1w": 0.04,
-   "volume": 5463094.970527,
+   "volume": 5491678.50591,
    "endDate": "2028-01-01T04:59:00.000Z",
-   "daysLeft": 366,
-   "p12": 0.1048033121937787,
+   "daysLeft": 365,
+   "p12": 0.10488688206247632,
    "scored": true
   },
   {
@@ -587,13 +588,13 @@
    "role": "score",
    "word": "military clash",
    "url": "https://polymarket.com/event/china-x-taiwan-military-clash-before-2027",
-   "yes": 0.003,
-   "change1d": -0.0015,
-   "change1w": -0.0025,
-   "volume": 3721612.818671,
+   "yes": 0.0025,
+   "change1d": -0.0025,
+   "change1w": -0.003,
+   "volume": 3725954.693671,
    "endDate": "2027-01-01T04:59:00.000Z",
-   "daysLeft": 1,
-   "p12": 0.01194610791899997,
+   "daysLeft": 0,
+   "p12": 0.009962562460937296,
    "scored": false
   },
   {
@@ -602,13 +603,13 @@
    "role": "score",
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
-   "yes": 0.0815,
-   "change1d": 0.0235,
-   "change1w": 0.039,
-   "volume": 859506.662845,
+   "yes": 0.089,
+   "change1d": 0.0245,
+   "change1w": 0.049,
+   "volume": 879867.464703,
    "endDate": "2027-07-01T03:59:00.000Z",
-   "daysLeft": 182,
-   "p12": 0.15700271404106014,
+   "daysLeft": 181,
+   "p12": 0.17103840936903947,
    "scored": true
   },
   {
@@ -617,13 +618,13 @@
    "role": "score",
    "word": "blockade",
    "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
-   "yes": 0.003,
-   "change1d": -0.001,
-   "change1w": 0.0005,
-   "volume": 662583.097494,
+   "yes": 0.004,
+   "change1d": -0.0005,
+   "change1w": 0.0015,
+   "volume": 664876.086107,
    "endDate": "2027-01-01T04:59:00.000Z",
-   "daysLeft": 1,
-   "p12": 0.01194610791899997,
+   "daysLeft": 0,
+   "p12": 0.015904255744000007,
    "scored": false
   },
   {
@@ -633,12 +634,12 @@
    "word": "blockade",
    "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
    "yes": 0.175,
-   "change1d": 0.02,
+   "change1d": -0.045,
    "change1w": 0.055,
-   "volume": 175457.185816,
+   "volume": 177291.519668,
    "endDate": "2028-01-01T04:59:00.000Z",
-   "daysLeft": 366,
-   "p12": 0.17468556572781113,
+   "daysLeft": 365,
+   "p12": 0.17481917060306373,
    "scored": true
   },
   {
@@ -648,12 +649,12 @@
    "word": "blockade",
    "url": "https://polymarket.com/event/will-china-blockade-taiwan-by-in-2026",
    "yes": 0.095,
-   "change1d": -0.01,
+   "change1d": -0.005,
    "change1w": 0.05,
-   "volume": 54900.719805,
+   "volume": 55134.243282,
    "endDate": "2027-07-01T03:59:00.000Z",
-   "daysLeft": 182,
-   "p12": 0.1817101520755492,
+   "daysLeft": 181,
+   "p12": 0.18198889265410423,
    "scored": true
   }
  ],
@@ -720,7 +721,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-31T11:16:26.000Z",
+   "updated": "2026-12-31T18:41:19.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "departure": {
     "level": 0,
@@ -911,12 +912,16 @@
  },
  "finance": {
   "taiex": {
-   "last": 38835.27,
-   "asOf": "2026-12-31",
-   "change1d": -0.62,
-   "change5d": 4.2,
-   "drawdown60": 22.05,
+   "last": 39075.91,
+   "asOf": "2026-12-30",
+   "change1d": 0.78,
+   "change5d": 1.06,
+   "drawdown60": 21.57,
    "series": [
+    {
+     "d": "2026-10-02",
+     "c": 48475.738
+    },
     {
      "d": "2026-10-05",
      "c": 49712.039
@@ -1152,20 +1157,16 @@
     {
      "d": "2026-12-30",
      "c": 39075.91
-    },
-    {
-     "d": "2026-12-31",
-     "c": 38835.27
     }
    ],
    "stale": false
   },
   "usdtwd": {
-   "last": 33.102,
+   "last": 33.112,
    "asOf": "2026-12-31",
-   "change1d": 0.29,
-   "change5d": 0.07,
-   "drawdown60": 0.26,
+   "change1d": 0.32,
+   "change5d": 0.1,
+   "drawdown60": 0.23,
    "series": [
     {
      "d": "2026-10-07",
@@ -1405,7 +1406,7 @@
     },
     {
      "d": "2026-12-31",
-     "c": 33.102
+     "c": 33.112
     }
    ],
    "stale": false
@@ -1415,17 +1416,125 @@
   "counts": {
    "total": 66,
    "high": 17,
-   "mid": 2,
-   "calming": 0
+   "mid": 4,
+   "calming": 2
   },
   "headlines": [
    {
-    "title": "解放軍2025年實彈射擊彈道飛彈，距離台灣創1996年以來最近！五角大廈揭北京演練拒止美軍| 國際中心| 新聞",
+    "title": "Pentagon: Beijing Sought to Unify Taiwan on Its ‘Preferred Timeline,’ Including by Force",
+    "source": "Vision Times",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTXZPN0JZZGcxOTUxZG5lZDhRVC1FYk9VSnF1U1dSTWE0OVhhREd6VVFPOGxxZGk5emc3UmNIWnQ5dlBVR01EdllIWXVwZU1tb25GYm5JQVkwSllKS1JvSW5RUXB2ZmcxVkN3X1VmYnNhbnFmM2NKUW14SXV5bGhSTWkzY0J5M0pKbnBLMkdIWHIyUFk3RmZWZXZVbEJPclQ1dWloUkw4eEdGRllhdzBBaFhJaktJQjFZVFpzV2JCaGl1UF9vNW9v?oc=5",
+    "publishedAt": "2026-12-31T16:40:27.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Pentagon Says China Refined Taiwan Invasion Options in 2025",
+    "source": "Dosya Haber",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZmVnUGVZelg1T3JuUlJpTDFxOGZ5Y2pYdFNSQjZKd05nSDJ4bzRoc2lfSlA2bm5jaEVmVmJLTV83a3VwVDZBb28waFBvR19sOGRFTWxmUzFCN2FyMGNVZ1l2bGFvRU1qSnlRYXM1NkdlaUFLRXdZejV1MG5Ga2hCUzZIZDJKRWdINEFyaGYtXzVJWU9KRWJYXzVrQUtmbXFHREFyaQ?oc=5",
+    "publishedAt": "2026-12-31T15:34:30.000Z",
+    "lang": "en",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "【新聞大破解】2027台灣防線怎麼守 中共滲透台灣宮廟當地下據點？",
+    "source": "新唐人電視台",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBrVUNmWGxjcXVoZS0xOThmY0JTSHJtVGV0MkVidnEyTTdkeXBTMjNYZDVWOWx3bjRWcVlEaEhnM3JnM2VuRFctNmJsSHZCVV9xSV83WnNydEF1cHNFYmlTNNIBZkFVX3lxTFBXb3lPNU9TY1c0dF8ydm5jcUdYRHpQODVHc2RneF9JWjZrbkJPODIxaE44alEzeFlRQ3k1U3pWMXZjTEdDRExRRXEtSGw3UndvNHg2aW10R1F2UWRIVDltTmxNakZtUQ?oc=5",
+    "publishedAt": "2026-12-31T14:37:50.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "美國對古巴動武卻警告中國別攻台！蘇黎世大學學者：矛盾訊號恐增加台海誤判風險| 德國之聲| 新聞",
     "source": "風傳媒",
-    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFB5UG42a2VtVEQwQ0MtcVRQQUdoUlZ6X2l2a2RsS1VkNG1BVnJtSkFNS0lZdDVTUnVQNjdEQk9QTjRPSEs1VDVORnhIMXJLZw?oc=5",
-    "publishedAt": "2026-12-31T11:17:00.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8tSG5mNVZhS09OTFdtTzNTaVRzN2diemFUcF81WGE1QTlPcFlTMDVyUC0zSlh3Z0g1S1NuUW13SENjdFhSY2lZY0pRRTBVdw?oc=5",
+    "publishedAt": "2026-12-31T14:30:00.000Z",
     "lang": "zh",
     "level": "high",
+    "calming": false
+   },
+   {
+    "title": "解放軍2025年實彈射擊彈道飛彈，距離台灣創1996年以來最近！五角大廈揭北京演練拒止美軍",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMihARBVV95cUxPZDR6Rk40VG5XXzRJVGVyU0pJUms5b3lIMWpWSHg0YkhDckxhNkxHal9FWFotRFJTdlJoTUl4WTZ4LWNMUnA5Wkd3OU83d253QXFxb3lYRTZvblRQenNYR19PbE80dXpvZEwwMkNvbUc0eEx0aHlvU0lKMDk4bkUyYmZQcG9UdHRMY29odTdIX1pQb29YLXJsMG14Um83eVF3cFFtTzFnYlhYMmhaMU1vMWJXOVJCbklock1aR2ppdENIeFpfWnAyZ2xoQmpYXzY3TEIwdVdjamM5dFBuRDlRWUFlck9OUzdiVUlrcHNONmhTXzNQU1YwT2hsSWRBRXpERUNYdEQ2WHJzR0RpZ3dqay1CcHZkX0w4ajVrV1lGbkVQT2RmMmQ4LWhtNVpNU1NxV292WTh3VHh0VV9VWnZMVDQ2TGtkVi1ScGRyOUF0OUZYRl9NYXZ0MC1lTlNJcjNZNlZvZVJtVW9sbTlLcEtubVBtQXNxSkNwaHRWS2Q0S3psYVlGZWhaaUN4ak1BTFVHOW9rTXVMTG5zazFJcER1RTFERGtHVHA0eEcwQVcxUFFwU21IaFRwdzBPc09hN2JsdXNlMzVLOXhiRGlBZi01TVBNUy1NSXBpaXNfWWtTbEJRRmJrcVZ2dXFYWi1NemV4WmxXWnhYWllaNUM1NjBGb0prU2c?oc=5",
+    "publishedAt": "2026-12-31T13:17:37.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "〈社論〉川普一中論 賴政府應回歸中華民國憲法",
+    "source": "中華新聞雲／中華日報",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15MG1kcnVsZElUTUZaSG05aVc3bmY5akRYTDVYRU9lUG9WZUYxcW1sX1VtQ1NaLXh2ZGZFMTVab2dXQnVsUlNJTTJ2XzFkNUdZMFE?oc=5",
+    "publishedAt": "2026-12-31T13:15:43.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "德語媒體：川普“犧牲」台灣，德國只能旁觀？",
+    "source": "DW.com",
+    "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQTXl1ejdtS0JMbzRiaDNnbGhtZVNDc1A2eUVnQXJjTWVFOGJYdXlUU21TOFZuWEZzQVdxUy1STTZqRVBjRDBCRllwSWdvY05GN2lueTZMUFByWUsxZUZkMGd6d3hVTTV0RmtIWkxjdS01ZDFYYjRwSk1pdk9OaXNQMW5yUEw4cjNUN2t0WmZJSjNXS1VpUUU3V2pPS3g1bWRjUmRUQXNSOFUyQ2hvb3E3alpIN0xoSlhzcmFmcWdPRzFSNzNQVF9URlZmLU9GbEpGNk9sN3VIbW5uenVDOTdLbnE5TWxVNEdNVHlDOVpQNEM3NXFxU3hBMGMwcklkYVV1MjZsR0tYbEFKX0ZmekZHRNIBkAJBVV95cUxQOW5rUVB4SnBGTE1jeVl3NjgycF9iYWlRZjhvMzA5YnpmbWlwYVBOLXR1aHFrZ0tLNUZldTdPZ3N5VTlJSDFGUkM5dEg3ZTZVLUZfRm1yNE5McnR0NGZ4Yl9Kc0xRU0R6cGQySDl1NHU5MjVLem1xVXFGS1hydkk4aHdRd1hZbHpFcF9vT3Q1bXo2VFQ3ZEdGd3dmbi1hTDdIVFkwekhLSnM1dXJlSlVjNF92YUVXRE9vLU1aSzRCZkV5X2x4M29zeW1wSTl3TjRyMnZhYV9GcEJlSWt0OFB0c2hMZ29wQm8wbkJHbllTeU1nVHR4VWIwOERlUjhYVlFNYTQ1MWN0Zi1TZF9mWXNxdw?oc=5",
+    "publishedAt": "2026-12-31T13:00:39.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "過去4年共7次環台軍演，共軍今年未宣布大型演習！中國國防部避答原因 | 中央社 | 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9KaUZiQ3pCOE96X3I1ZW9OUHhITGJCTW12VWJxZTFZbVUtbzNsZVVXY0FsS3laYm5PTHp0X1JtbWpiSU95blJRbjZKZmZHQQ?oc=5",
+    "publishedAt": "2026-12-31T12:23:00.000Z",
+    "lang": "zh",
+    "level": "mid",
+    "calming": false
+   },
+   {
+    "title": "Exclusive | PLA activity around Taiwan dropped in 2026. Will this continue in the new year?",
+    "source": "South China Morning Post",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPN2hRalZXcmZmS3A2MjFBZ2c3ZEV5SEQ0QVFFd1dVUHUxbUprM1JvTWsxcE1VaWdBYXViMmxtd2p6WmhxTTBNNkdnbEhpN2xMUzV6MjJIN1hkcXM1aS1zUVVVa0l2OGg4R2I2LUdlWTlfdVp1UkhtLXlRSExDT3lpdC1reG9kaU4ycGhvaVV5SG5NWW5zTUtKYmZaaTZIWnBDMkRmUnlYc2ZtMnRYRGNSVTRDeEtENlV2dmlXOU84YjVMQ0XSAcMBQVVfeXFMT2xTeE40M0hYRnMtMGhXRng5YnRTcGtETFJYZFBSXzdsbldCbkw0bDkwbld6dWl4dVdnRGNHeVBMTnR1Si1rUnJtV2YxOUJIcm5SZHlIZTZJbHRkSXhaSEJtV3NHV2JCeGtIQ3d1QVZmUnBFRVJNM054cmtVV29lc3BUZGxEcmVZdjEzUVhEY1VZUDhkY1lzQ3k4WG1aMy1GTnZJckRJdDFCcHNQSFZ4VHZaQzFQR0hRLWZaR0xTd2lpRmZZ?oc=5",
+    "publishedAt": "2026-12-31T12:08:23.000Z",
+    "lang": "en",
+    "level": "low",
+    "calming": false
+   },
+   {
+    "title": "新聞360》直擊！台海巡嗆中國海警「主權獨立」！北京2027攻台死穴曝！他爆習政權驚見3變",
+    "source": "自由時報",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMGt0TGhERVU4aTZfZTBjVlphUmt3dGFtLWJnSHJ2OHhVVXdFcEZLQ0dIbGlGdFg0ZE54RGppeWJoV2pSSmhDQ2c1eWRoWTdrMzA5QjR1bmdlWjE5enJQTjJGTmw1U2x0RldWaUVsU2ZkMkxzaDVrX1d2N2hiUWRoVjhSbjFMQQ?oc=5",
+    "publishedAt": "2026-12-31T12:07:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
+    "title": "習近平2027新年賀詞》中共二十一大、建軍百年前夕，喊話台灣民眾多參與統一 | 國際中心 | 新聞",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1CUHZ3Y19vR1dpWXJEb2tjRnlhenhEb3R0X0tHQVFxd3FoUk1EMnlXbmdWemY4U00wNG9NWGhUUFJxOVVTdHpIWHdNTDlDQQ?oc=5",
+    "publishedAt": "2026-12-31T12:00:00.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Xi Stresses 'Motherland Reunification' for Fourth Year in New Year's Address, Hopes Taiwan Compatriots Join",
+    "source": "뉴스1",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8yeWZ4anRZWG5HeTJ4UHpBYXVBeDVGSkk1Q29xZ0MtVGlNOUNrRjR5MlVtOXZIampHTkx3R0dtWjVwLXBSbGlfeEQ1WHZKNG0tU1E?oc=5",
+    "publishedAt": "2026-12-31T11:55:37.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "共軍2026無宣布對台大型軍演原因？ 中國國防部不正面回應| 兩岸",
+    "source": "中央社 CNA",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5WYXdUamliM3l3bmd4blF4SDI4dXhkX3dsLTZhbXVTb1JzVjJ6d3RiY204a3ZNTE1lQmdHQWFaaE1XcGtwckhwLTJUOVFOb0VjejJta2R5Q3ExdEsxcUE?oc=5",
+    "publishedAt": "2026-12-31T11:21:00.000Z",
+    "lang": "zh",
+    "level": "mid",
     "calming": false
    },
    {
@@ -1438,7 +1547,16 @@
     "calming": false
    },
    {
-    "title": "Pentagon Says China Kept Refining Taiwan Invasions Options Throughout 2025",
+    "title": "美專家分析2027中國局勢 接班、AI、美中對立、台海問題將成關注焦點",
+    "source": "Newtalk新聞",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9EdEVUUnQyS1cycnUwWHJrZ2lMVG82OE1nS09aZHVjdHE4VVQzYnZLMEk3R3N6ajA4RnVUaDZ1RG5TNktFa3J2VkJsZnUzS2tLQ1ppSTk3SUYwdUE?oc=5",
+    "publishedAt": "2026-12-31T10:30:21.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Pentagon Says China Kept Refining Taiwan Invasion Options Throughout 2025",
     "source": "The Defense Post",
     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1zWFdaaG9zdkg5OEo0Y2VCZFYySkJIWGRaQU9ZbFctdE8zN3VUX2Rua1FSUHJjSG1NOUpqRjhnbEZqTGp2SWpOSkFFdlpISEZrUThyNmFhOURyQzJtSURjcEFBSXk4dThQMWFoMlJyekN5cXN0?oc=5",
     "publishedAt": "2026-12-31T10:01:29.000Z",
@@ -1456,21 +1574,21 @@
     "calming": false
    },
    {
+    "title": "Pentagon Says China Rehearsed Taiwan Invasion Options, Including Blocking US Forces: how 48 outlets framed it",
+    "source": "NewsCord",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNb0NWdHdscGhNVHFockk1Wk85dGE1UVpOb2ZoWm80aWFYZTZVbUVkSHI3WUNnVGl6LU11NDVVVDYweVNPWk9VcS1ONnY0RTJ2VEs2YjRnNms3SEpZVzdrNmVxa0hobENjYWR5QW1xWk1MSkFMM21YSl9EczJJQTJQV2M0RVFOWWt4Ynp0MFJQeWl5MkxIOFhnVHhSZlhackMtUnFHWUlvZ3kwYjdiWHlQYlplOGJDaWZ3dUVvV0ZjNTZ2TS1SOVpmVU5ZbGZaek1QLVcyOGtIRGNQZw?oc=5",
+    "publishedAt": "2026-12-31T09:37:27.000Z",
+    "lang": "en",
+    "level": "high",
+    "calming": false
+   },
+   {
     "title": "解放軍明年在台周邊軍演？　陸國防部回應了",
     "source": "ETtoday新聞雲",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE91SnBXd0xHNTI1RU9TckF1YUwzcTdpbUF5VEpmbS0yX3Z5UVlFT1IwaTVFX1Fqd3MxSFpiV2xoZEt2bmdYUUNtRVV4a1BaVjhoUFRsRXAybUtubVN6QXfSAUtBVV95cUxPbnE0MTVfYWh6a25fT0txdExzaFc4RFRXOEdrdnpZc3hpVjdfWUJ6aGtJZDhZT1FxWmVScE9pbjVXZ2NpWWhBTjdaVEU?oc=5",
     "publishedAt": "2026-12-31T09:08:00.000Z",
     "lang": "zh",
     "level": "mid",
-    "calming": false
-   },
-   {
-    "title": "[Perspective] Commemorating the anniversary of a CCP plenum at a market in Taipei",
-    "source": "联合早报",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbGg2QlBERGJqSC1tcFdlMlF4c2tuUmNuSEhSR1lET2NhelFsX085c2JIRnl2TWJnVHE2dnRBQl96RGFtTkpfS2FVdm4tMGZtM2JBa2lHYWlpTG5wd2ROYzZiN0psQXVOeWM0TnV6RE5mZm9VeEJIT0Q0ck8tSVYtZVc3Qk5fa3VhUHhOQjIxSWN6ZkJXNXpsOEEydVQyVDUxTnhIZ21tczRmTkt2UkNTeC1NaFFPc0l2U1NkNXBad3E?oc=5",
-    "publishedAt": "2026-12-31T08:30:28.000Z",
-    "lang": "en",
-    "level": "none",
     "calming": false
    },
    {
@@ -1519,15 +1637,6 @@
     "calming": false
    },
    {
-    "title": "Trump’s remarks could open Taiwan to increased pressure from Beijing, analysts say",
-    "source": "Stars and Stripes",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVlNNZnRBd1F0eERjT1B2Sk04MEV1bFVpcmxBQ2o1UDRZQXFtZUt4STZmSmExbnRQdVZvX19GMmt4VXJCeDdGWFBEd3FNZ2dveTdaZzluaHdZQmFWeUYzWVA1MnF4NWEyN0xKY1hCTHBDWlBMUGdzNWwyaXRsTWVITUpiQlMxSEVtOS03QjVsUURHYmJaYVdHT29pbw?oc=5",
-    "publishedAt": "2026-12-31T07:23:50.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
     "title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
     "source": "Dunya News",
     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOWM5aEJqUU5xd250S19sV256cVN3SmRrSGJBTE5kTnZwSVdtZ0N4aVBtMHQzenBHMk5WcjZuWVR2NmVhdkZlU0NNTmNGeEUxdkE1c3h2TWRJNG9CWF9DWnZVd05GZTdBbENJZm9DbWZPMVlmTzVBcTEzZlpEaFFycW5lN3BfbzNWcnNMVGVJTkVjUzZrZnYzRmRocU5fSzRLOG5rTVF2OG9SbE10MEHSAVZBVV95cUxNOUdJcWU1dFpsZnJWNVkwelh2T1hOZElOdTAyYXhFVTlkeDNVT1NSRFp6em11cXk0SF9ST2ZNQTRlX01kQ2ctMTdfaERrcmEtQm9BN053UQ?oc=5",
@@ -1547,8 +1656,8 @@
    },
    {
     "title": "五角大廈：中國曾演練阻美軍介入台海 求美介入仍能取勝",
-    "source": "Yahoo新聞",
-    "url": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxPWmhjaGF5cnF6YkIzRHdGZDIwZHN3c1prenc1bldfcTQwbERmb3M5ZUI4dG92T1FpRXpLd3kzTTdTbTRHakppT1lSdFlRd3ltWWxrYmpXRGp5cTJ5OWNaUDIzMWxzRkhRcnBlcHhUTXJNblE4NXZwQ2tKME5JdzFfdEVtYS1neXBrd1BsSGVPNGpVUjlnUHBoN0NSRDRfalhjV3k5SkZrUkR6TjBVM2ZNMGw0MDlmU2dxallkWkRxZ0dpTjFhRjNwLUVrMGNHM0pGSlBCNVh5Q1dFbmxsZ29XT1djdzRfc1FxQk03V2dNWV9nWmUwTG1WamdhR2RNWkdBTEc5OFRudDhwUUw4bWNHR1VUUXlmVkNhcW95b2xsZE02c1pBVzZ0dnA5a05wbGg4U1A4cGJDSFZhNXBfcUtqZ3I3SmxBSEVJUlFkb2dEXzRmQWUtbXlOZ2pGeFUxRElVbXc2N0RyV0tMb0tKakQ4OWQ0S09pdw?oc=5",
+    "source": "Rti 中央廣播電臺",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE43ZXNFelVXOWpRLTVtdFZsdmdyRmRTU2ZjSjRlT3dPRTNmcUZ4aXJjMTh1aHdBTWtLY19BZVNXTkVweXotRnc1Q2JybHZpbExCWUJQNk4yR2U?oc=5",
     "publishedAt": "2026-12-31T06:59:41.000Z",
     "lang": "zh",
     "level": "none",
@@ -1609,6 +1718,24 @@
     "calming": false
    },
    {
+    "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
+    "source": "The Straits Times",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMXVPMjBLTW9zbXlkNHRHSFIzSmQ1aDVaeXZSRlN5WVNIbzMyck9vWUxZTmlPamw4OFFyZmp3WmlRa205QzhzV1oyMVU3cWplSXBuTGtxWUJvVHQ5Y2w2bVdpdUQ5dWNlRnNoNFNGcG5CLU5NcXhDMXFDcW1EZW5HX2gxLWhJQ1RjNnl1UUcyaFBENV9OQ29rZ0RxeXNTMFNMSEpIZQ?oc=5",
+    "publishedAt": "2026-12-31T05:41:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "川普簽「豪豬法案」 外交部：對維護台海和平具重要意義 | 中央廣播電臺",
+    "source": "LINE TODAY",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1BOVJkTzUzWkJoMVNUZ3RnemFSVjRvMk5SSDd0Qi00aUF3VVd3RldGdUtZTG4yb0VUTWxOMmNuUzZfMUtJYjcyYjFZMDR2YWtnemN0bW93?oc=5",
+    "publishedAt": "2026-12-31T05:30:11.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": true
+   },
+   {
     "title": "Taiwan Coast Guard Shadows and Drives Off China Coast Guard Vessel 3107 at Dongsha; Closest Approach Just 1.5 Nautical Miles, Radio War Erup",
     "source": "VOCO News",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9Dd0luMVdELUh3XzhweFJmNzZfWWxkbV9adWpxRkh6eDRxZnNEaWlubjJKeFlCX2hCd2czUURhNlkxOEIxNzlnQ0prTC1iWEw3ak1HS3ZjbUFyUFViQi1MWjFkdEQwUVlpRWFoU3NGdkYxdDdIVFRIQWo0SQ?oc=5",
@@ -1642,6 +1769,15 @@
     "publishedAt": "2026-12-31T04:24:00.000Z",
     "lang": "zh",
     "level": "none",
+    "calming": false
+   },
+   {
+    "title": "美「中國通」：中共2027攻台機率低 恐因內部政治危機才動武",
+    "source": "自由時報",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQaXlwNEE0WFVEQ2dIcVB1Y2VQdXRrTWFRRlJHcWZ0ZFo0RE9TcllBVEI5b0ZxdUVTNzFLQTdqLTBiLUdmdDRBWTAzYXVmU25lSmRTS0VDLXhKRDJrX0pBN044YnRod9IBa0FVX3lxTE80LTd0TjE3NTV1aWdvdUNqY01NR0JTSV9FRnJqVFM2UlI5aENKWXI1d05OUjU2LU1oYnZVd25RWmFUS2tXMnVpbFp4OFIxUGNoY3pXcXBlYnBWLUZ2ZEVZTU80aWowOENHVnl3?oc=5",
+    "publishedAt": "2026-12-31T04:12:18.000Z",
+    "lang": "zh",
+    "level": "high",
     "calming": false
    },
    {
@@ -1717,12 +1853,30 @@
     "calming": false
    },
    {
+    "title": "天亮論政-川普緊急召開國安會議 幾天內大規模打擊伊朗？1230",
+    "source": "美洲台灣日報",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5EelJhTm15OTdSaUZTX3ZBcEVGRHRqYmpnRzZaLTFGVHBTSXNpOFlhN21RaEJ5V20yaHc3WVVMM1h2d2dKOTZ6Y0toVVM4R3E2c2phSWNnSkZKU3lHQjctQ0NMMUpwRFBKbHB0a2h6UWprV0NPMjVJ?oc=5",
+    "publishedAt": "2026-12-31T01:49:51.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
     "title": "川普私下曝解放軍侵台美無能為力！ 學者這麼看...",
     "source": "Newtalk新聞",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuYkM3RFM1ZFZlN21ZUWJSZElzb1hRVDZCQ09oMFQxQXRvZjFKdXR6QnhuNmlYRzBhaHBXbHloM3FwcGw2WlZQUXh5czNUbmtMdWNuS282WGxpaUU?oc=5",
     "publishedAt": "2026-12-31T01:33:28.000Z",
     "lang": "zh",
     "level": "low",
+    "calming": false
+   },
+   {
+    "title": "Trump’s remarks could open Taiwan to increased pressure from Beijing, analysts say",
+    "source": "Stars and Stripes",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVlNNZnRBd1F0eERjT1B2Sk04MEV1bFVpcmxBQ2o1UDRZQXFtZUt4STZmSmExbnRQdVZvX19GMmt4VXJCeDdGWFBEd3FNZ2dveTdaZzluaHdZQmFWeUYzWVA1MnF4NWEyN0xKY1hCTHBDWlBMUGdzNWwyaXRsTWVITUpiQlMxSEVtOS03QjVsUURHYmJaYVdHT29pbw?oc=5",
+    "publishedAt": "2026-12-31T01:24:43.000Z",
+    "lang": "en",
+    "level": "none",
     "calming": false
    },
    {
@@ -1744,9 +1898,9 @@
     "calming": false
    },
    {
-    "title": "五角大廈「中國軍力報告」警告 中國持續強化攻台選項、無變更武統跡象",
-    "source": "上報Up Media",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5mYnppcmFPYUx6dUJKaHEtQVZVdlJlbmpCMlJqY001cHdmclpEMnZFWjNaNjJmZXY4VXNHN2NuVnJBQTdfc0ZUOHAzeDFBbU5RaXBxaUFmbjk3SE5fWnJlVXFhVzFwRE0?oc=5",
+    "title": "五角大廈警告解放軍持續強化攻台軍事選項 封鎖與登島作戰愈趨「逼真」",
+    "source": "Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMivgNBVV95cUxORUY2TWwxd0R3eUVzTWFKbEIwMElBR3ZLeFAxM2M2Z2ZLUEJHa1VQdm1ZNTNpUjBLNzdBVEFvYk8tc3pWZ2o0VW1vdm9sMW1rYjB2OE1pNGtsQ0JrYm04dEZkYWxxNUtxRG0xZ0lkV0VQaDVucURJQzJIblZMWWxZY1JoTGI4WGR5OEZPclJ0ZGNYWGM2VG1CZHFWa0Q3TjBuSFA1Q1Bjc2NXc0RkTGRnMDdTQUVzU3FlY2I0ckc1MXEzdWZfRGkzN3N3T3B5NzNneWpGRWsxSER3eF8wc1JyUHlhNXNsTnlGeUNtaXpWRmUwZmp1aHpOalZHWF9UT2ZjTlBnbF9WOTZadWpJOWk2SFQzVzNMcGx1bUVIUlBIdkNOMC1sLU5QQnp1UW1lYkFtbHlwRmRnWHF2R3VjNEJmakZ0cDJaY3ltbnBDWGliaXNUWm9QQ19jZl9XU1ZXMzQ2VS1nd3pKenlTT3V4NUZzU0FnekliUGZpSndabVlydkIxX2xrTDEtSk02V1liTDZaQmxPbjZtSXV1Tmx0dzk5ZjhlZ1MzUkFkMFEwTWcxVXhzTTRhX0EwTjVnRGRIdw?oc=5",
     "publishedAt": "2026-12-30T23:54:00.000Z",
     "lang": "zh",
     "level": "high",
@@ -1816,6 +1970,24 @@
     "calming": false
    },
    {
+    "title": "針對川普一系列「台灣是中國的一部分」言論，賴清德表示，「台海和平直接關係全球安全」。|韓國・Dong-A Ilbo怎麼報導台灣",
+    "source": "The Taiwan Times",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVDhIYzE5OVlSVmhINHBsb2ZFX19jd21CREZ4N1EzVU14WjJRNFl2SzNPNTNURkJzRU9kSi0xSmZrOHM0UjV0MVdLWEdBQ3JlODZ1TkZKNG1JMDMzbzJkOFlZdVFRMUViZUxaNEtLWmtFRGQ2RnRGMlVyRHBQV2JpbHczOV9LSXBMNFJ3aDFXOFRBeVhwY0k5ODV6dDc?oc=5",
+    "publishedAt": "2026-12-30T21:55:37.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": true
+   },
+   {
+    "title": "陸文浩觀點：共軍圍台之外─ 中國海警正在另築封鎖線",
+    "source": "風傳媒",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5iR3J5YWtTZWRhbXBvWWl6NXZrWlZqQ3kyV05MRTBrRmhjdndrcXE2NXJaQnRTajc3R09vQVZPbVhFcTJSSllKSzVFdkZCdw?oc=5",
+    "publishedAt": "2026-12-30T21:40:00.000Z",
+    "lang": "zh",
+    "level": "high",
+    "calming": false
+   },
+   {
     "title": "Beijing Advances Preparations for Possible Taiwan Invasion, Pentagon Warns",
     "source": "Vision Times",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTXBOeVlDa2N5X3NWWmthcEU5WUtsaDdGNFZ1dkxwYUtMUHpON0k1c2pTR183T2dTNGxiRmtiUEJkQVNscVhBRElKX0RlSUUzc3RiYWtYQjVWRFlZUGh0dWFpN2dWU3d4Uzh4dUtmekx6UkJMRFJaTkw2NFhaMWxlWmxEYW9XUWNKelBUM2dzNTNONXplYkpDVlVVaGRFQVZjeldoYThiRlhNcHNpVVQ1OG9DY3ZrTUtT?oc=5",
@@ -1825,7 +1997,7 @@
     "calming": false
    },
    {
-    "title": "China is Racing Toward Taiwan Invasion Capability… Without Locking in a Launch Date, New Pentagon Report Says",
+    "title": "China Racing Toward Taiwan Invasion Capability… Without Locking in a Launch Date, New Pentagon Report Says",
     "source": "EurAsian Times",
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBvU0hMNi00dmc5eFI1RG5uWnJUMlE2bVZqWjJJR29WWnVfcnFBY1k4YTVzcU1XWmI5TDRQU2tvUkF5TEtPek5HaHQ3eTY0QTNyQVpmRm1lZmNHRXc1NGZvSk1GY3hsekpmUWZIeDlqNVhqQjNxT1HSAXZBVV95cUxQb1NITDYtNHZnOXhSNURublpyVDJRNm1WaloySUdvVlp1X3JxQWNZOGE1c3FNV1piOUw0UFNrb1JBeUxLT3pOR2h0N3k2NEEzckFaZkZtZWZjR0V3NTRmb0pNRmN4bHpKZlFmSHg5ajVYakIzcU9R?oc=5",
     "publishedAt": "2026-12-30T21:21:16.000Z",
@@ -1841,177 +2013,6 @@
     "lang": "en",
     "level": "none",
     "calming": false
-   },
-   {
-    "title": "美戰爭部發表《2026中國軍力報告》 指解放軍對軍事升級信心日益增強",
-    "source": "追光者 Pulse HK News",
-    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zZjNRODZlVWJiZWxVUFhyZHJxQVlKb01UTF9MbHVkZU91Z0h1WHVGMWFRTkVzTGJOU2tPczJhTy1jUG4wcmhUVjhrMlpZT0FBbGRGaG1YaWlOYWNJWThQcQ?oc=5",
-    "publishedAt": "2026-12-30T18:17:48.000Z",
-    "lang": "zh",
-    "level": "low",
-    "calming": false
-   },
-   {
-    "title": "China Rejects Taiwan Independence Amid Rising Regional Military Tension",
-    "source": "MenaFN",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaEVQcjNxT0w5TkNxVkNKcW5NdWoxNm5ONWxiVlhhUWluYm5XYlpsY0hPSFRoS25sQTRtVkxUYzhNSGh5UVhJcGFZY1VFLUUybWlLaFZVWm5Wa2h6Rk5vY3lOclRXZzNCMDY2TTBGS05hVnRKU0NXSWVjUDFKdmxLWjdQbmlVdDctZ0Q1M2ktanNEdTg0Z0wyUHVoWmdwQlJwdDZn?oc=5",
-    "publishedAt": "2026-12-30T17:45:52.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "美國防部：解放軍續推武統戰力 肯定台灣增國防支出",
-    "source": "世界新聞網",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1BWElZaVFkMEh2N0N4cmM4bXdJNHdTTElHTkNtcnowOUdvdmZXVS16eGxmS2l2Rkt1S1kzc1hSOGxpa2FsV0V1dFppUXVXVWxLU1BwUXRqeDEtVXVRZ1pBMkVLYUxwUWPSAWdBVV95cUxNQVhJWWlRZDBIdjdDeHJjOG13STR3U0xJR05DbXJ6MDlHb3ZmV1UtenhsZktpdkZLdUtZM3NYUjhsaWthbFdFdXRaaVF1V1VsS1NQcFF0angxLVV1UWdaQTJFS2FMcFFj?oc=5",
-    "publishedAt": "2026-12-30T16:32:11.000Z",
-    "lang": "zh",
-    "level": "low",
-    "calming": false
-   },
-   {
-    "title": "[VIDEO] China’s PHL-191 Targets Mock HIMARS in Warning for Taiwan",
-    "source": "Defence Security Asia",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWXFFdGk2cjlHcG8zbXJ1U2l5VDlVdmZ4Q1RuSC1keFg5aldsbkItTVdwS0ZIMVZVNzljMkpuSGRfSzg1bjg3Q2hneVZCQlU3U2hWUGhfdXJ6Qm96bXRFT3ZCZkFLYnBCM2NqMFZGaXA3ZVl1MXliaXR3NjBzUGd1Sg?oc=5",
-    "publishedAt": "2026-12-30T16:30:38.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "黃齊元／外在因素交錯 台海危機升高",
-    "source": "udn",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBDR1QydTd5ekR4WkNmdW5STEliUjlkZ3Q3UEJBYzkzdDRHWHFPOFVEOGJ3YUlkcUZqejIwVDlMLXN0WF81RDMwZXBGUlpMb3YzSm56a2o1NkM2Y1ZWaVVwVEdYWWhkUG5scU1oUzhZM2JidkFw?oc=5",
-    "publishedAt": "2026-12-30T16:15:26.000Z",
-    "lang": "zh",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "Pentagon Says China Advanced Taiwan Invasion Plans and Practiced Blocking U.S. Support",
-    "source": "SSBCrack",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORm00a3NTcHNoVEJ0ZEJySkgtQVZBdm5JazM0SE9LLWFQaUgwNWczZkk1QmthMS1MX2psNkxXM2RkQ0Fzc3NFUFlyQUNBdWtkYmdFNUZIbGNWU3NCRzdrNWNLSnQ2MmdnZ3lOWVljcXhRM2RzdFZiYi01YlRTc0JjMGNXYXBFMWNoNHVkVzFQUl8wT09WNzhoQ085eUFsS1FPcVFXVGpLdFlwVGtmOFVjcF9R?oc=5",
-    "publishedAt": "2026-12-30T14:15:11.000Z",
-    "lang": "en",
-    "level": "high",
-    "calming": false
-   },
-   {
-    "title": "共軍精進武統3選項 美報告點名「入侵駁船」民用登陸平台船",
-    "source": "自由時報",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE92bUN2V3dhd2U3MTZiOGpyRmRrcTVUVEVxTGF4al9uQUt0US1OcFkxMzNaZV9PRDhsQ296dEZiUXBVaUZxcVpqZFJGdkhUbWVRbHhiMFZtQmE4REI3S2xEX2tDLVJtQdIBa0FVX3lxTFA2TFBRTnllU2pHYThBamJDejNISFAwU2VUcVc4U2J1ZHR1UTFvd2NRLUhuVUY5RlBfSU5yc19MUUx1NW5KYlpqYVNtYS1DLXVuV1lsZXVURW9PRlpIRjVSMVVma0w0a0RueG5R?oc=5",
-    "publishedAt": "2026-12-30T14:14:19.000Z",
-    "lang": "zh",
-    "level": "high",
-    "calming": false
-   },
-   {
-    "title": "川普把台灣當籌碼？外媒估台海開戰首年全球損失10.6兆美元 美中都難全身而退",
-    "source": "Yahoo新聞",
-    "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxNTTZ1RTBfTTdlbXk0M25pamRzclB1b2dOMWZjRjl0TXF1dm85QVI1U0VOQUowSmFUNHhfbF9fcXFjczFfb1dYZTBrbG9MRzExQTg1ZWl4ZkEwU1pESHgwWFpoaGJJQWd3MWp4TThkWFVlcWVqOUg1MEl1SWh6UUhZTDgydmY0aEI5NjdhY0c5MUxjN3M5UDkyYUFxTFdrRlhGdXdISzJrOFo5aVZscy1XU0xJR2FGekM1VTNOdEVrRjhFUmprc2VsTFB0X3R2NzJTTXBlWGpid0ZwdEZ2ellMOGloYVIwZk9USlFReENFUVJxeVJIZmZEeXlMblJPMWpzd1ZJU0Y0aXVpd1Y2UlMtU0dsdDVOOUJCb2QtclNON0MxUlViN05mcXllZ1U1aVBBWWdQekktWEVuRzRCSHdXTmd6SnhtUURJeVhOVVh1N3R6OEotTmVUdl96d1JyNmtaUlBMTVVQMElWbTFwQ0xpb0lpREtSc0RWcDdvWUdIMVg3QU1RekxPQlJtdFJyQVMzOFhzaV9GRERzOVpSbXN0N3VVMUdKREtBRkZ2UjR6bWFfaFdaSjJ2V0tHZEF4a3FEWkJGdVB1WWJFRTRiYmNWSEFBSG1YUk1USWFZ?oc=5",
-    "publishedAt": "2026-12-30T14:05:31.000Z",
-    "lang": "zh",
-    "level": "high",
-    "calming": false
-   },
-   {
-    "title": "美揭共軍3大戰略目標 力求以可接受代價攻台",
-    "source": "大紀元",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAwTWVLcFphaFhYNzdJNzlobFRmM2tfNkJkU0JlQW0zSlRwalBUVHZQd0ZIMUtGNWZuR3B4MmYtTW9ZWHl4TTg4SHdjNV9uNXg2SlF1YW1lRW5NQndtYzBOaWln0gFnQVVfeXFMTU1td09pc1JndVhpWEliRVFtNmh1S05TR3praGRxcHFFRC12U2paalA0a2lGZEwzcnZZdzZCcWhhMFBPMnhvSFh2WmN6VVlUczFYSjM3R3ZIRVhyRGFidkxhVkxKUUtoYw?oc=5",
-    "publishedAt": "2026-12-30T13:56:00.000Z",
-    "lang": "zh",
-    "level": "high",
-    "calming": false
-   },
-   {
-    "title": "Conflict in the Taiwan Strait Could Impact the U.S. Economy; Research Firm Estimates 6.6% GDP Contraction in First Year",
-    "source": "BigGo Finance",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBTeEhDQWt1QnBSUnY3YWRQNUw2Y05Ycl93OS1GenN0SWhiVmh3bllvWHhURzZRaVhDU1I2aWhSeEVFSzJuSTlieEZQcUlRZVFUbkpQNDc1MTllVHpxR2MwWVRTWnVST2lkNlNaOVVrOC1VX1RHWXc?oc=5",
-    "publishedAt": "2026-12-30T13:55:00.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "台海若開戰 全球市場會怎樣？分析師示警：美GDP恐減6.6% 還不只科技股遭殃",
-    "source": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5LX0p1WEVWVi1ONjJmV2Y4NW95cTlwMWVQYnhjRkNnNVgzSkhOUWoxaGNqTHQ3czRaSTF2YVowNTRQS1V6bUxucFFwVm0zQ1l3TS0zNTNVd2xYMGdUX3plVUZ4Z3o?oc=5",
-    "publishedAt": "2026-12-30T13:24:39.000Z",
-    "lang": "zh",
-    "level": "high",
-    "calming": false
-   },
-   {
-    "title": "China making strides in options for invading Taiwan, Pentagon report says",
-    "source": "The Japan Times",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWGhiY2kxMFpBMjhFLTIwSEFIeXZKaUF3U3J5b2dUa0V3MUJSLUdCOUlJVWZCVHdXNDRNLTQwWVhnTk0xRU1VNEZHbWl6N3djTlNxNVdTUlRyWHFZLUVITWlNT0otZmRuLXRQdFl0Mm4xNWtOd3BlcE1SWExoeGtXM3JPR0RwbXFvcThydUp2cXdISlk1bVJrUGsyLUhHVU1ReVE?oc=5",
-    "publishedAt": "2026-12-30T13:22:06.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "台海震撼彈！川普認了「中國若攻台，美軍無能為力」 背後原因曝光",
-    "source": "Yahoo新聞",
-    "url": "https://news.google.com/rss/articles/CBMikANBVV95cUxOb3N3WDRFMmdGN1RLUVVhMHVXc010LTNRRGpibmZWNlplc1ljeE9tdWFTR3VjcWMydHlHSnlTcFplNW9zdmE4MF9nWTRDNG5pbHJfQW5ZbUNFVVFhS1Fsa1NkV3ZLdWlHSU14dDJwQTFiUWQyWU5Ud05KdzNPcXJWY2s1cUhLb081VGtsc0phRnN0aWhNN1RLMDNMcU9acHVYSF82YVRCSHNIcUdxZWxsbjNUU2hNRUJkUDAwclFPUDdjUG1DdXl5ZUpaOHdwQU1tVWpoZHVvSTM5RUNFMDFXTW8xRzJkcWdnR2F6d0ZGdV9Oc0toRjVzaUg4dnNTWnFzb1VQMUozU2U0QnYxaUJfSmdacmp3Q1YzQjI0WVVKWDU1OEQ3eHZkWllNdFRQenJycExlVE92NGJVN2VmSHd2Z1loYkJEU3JpckJVcXJ2dGlMcHN0dzNSMkdPamI4SUJ2YlZRbTZLZjk4WktCYlZfTnI4VHpBSGE4RHpuYUNuY090QjJOY0lMREk4eFl2RGhX?oc=5",
-    "publishedAt": "2026-12-30T13:00:00.000Z",
-    "lang": "zh",
-    "level": "high",
-    "calming": false
-   },
-   {
-    "title": "賴清德:台灣須承擔自我防衛責任",
-    "source": "中華新聞雲／中華日報",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5WQ2dlcTJMVlZ6UDUtdjdRZDRXemJSTTQ4RkIzbVN6Q1RYejlmamJ4S1NLYTRqcjlaVzNVeTlVTHVYeFU3ckhGeE9RVERfa1FINkE?oc=5",
-    "publishedAt": "2026-12-30T12:59:21.000Z",
-    "lang": "zh",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "川普敢打古巴 習近平就敢打台灣？外媒揭北京3大顧忌",
-    "source": "鉅亨網",
-    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9RTWhzcUdPc0U4RHp2eF9YWENwNzBLOGVoS3Z5Zm9SNjFzWHdKMjVyNDBwZ3lLbXU5dXJCLUFNNUh1WE5pWldBQ1ZibFZ4eWM?oc=5",
-    "publishedAt": "2026-12-30T12:21:33.000Z",
-    "lang": "zh",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "US chip bill: China turns its fire on Taiwan",
-    "source": "Al-Bawaba",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQS2o0WWR2WEFTS0JHZm5HckNCOHFabW1tNk8wN1FBeHFMSDFlbHpMRGtJYjVaaXBVVGZoMjVmTDVhTE1LN1l3blVrLU5VNUtZcmJaMExIMUdPRXN1RFpZMDRqSVZEa1MwLXpYNURfRlpvaENjZHUwaHRTZExfR1J4aGdWcUxvQTlOUnc?oc=5",
-    "publishedAt": "2026-12-30T12:19:10.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "美「共軍」報告85頁提台88次 高度關注台海",
-    "source": "東森新聞",
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QVHkwd3RaNjg3dHVtN0pqbmN5ZTA1Y2h3STVVQTRPNERqdDhuWHJMZlo5NDNhZG5CZjdmNy1ONFp6RzNxU29jZGkzV0ZFLUxjQmxB?oc=5",
-    "publishedAt": "2026-12-30T12:13:00.000Z",
-    "lang": "zh",
-    "level": "low",
-    "calming": false
-   },
-   {
-    "title": "Suspected 1-Tonne Chinese Underwater Drone Washes Ashore In Taiwan",
-    "source": "Marine Insight",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOanMxZUpabVFPVWRkQVdPMUowVjMwUFdKMHNDdUthbGdra0kybEtXYzgzLV91N0pMUHlPZHU3ZmEwd0xNc3RTR3lydXQwYXVtVEhsSmdNY29jSm1zbzRJRnFYbGhGdjEyMHR1MkNoMTFEVVJNYlNQcjBWSXIwUWtuQjdJTW51VFJqdUhqZFdWaw?oc=5",
-    "publishedAt": "2026-12-30T12:10:41.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "中國海警船跨區調派南海 東海、台海局勢連動升溫",
-    "source": "美洲台灣日報",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1qWW4wOUZQOGhZSExnQlZ4eUIyMkNja2JNaGdNbEdQME41R1ZLaUxjZEFmOGNoR3dWaHNaSWlUVU96UDlCUy0wVUdZMzc1c0RUc0d6dVpEVWg5NVRNQl9XYThtOU1QRm5kRWNCdkFOTmZncVV3ZkFJ?oc=5",
-    "publishedAt": "2026-12-30T12:06:57.000Z",
-    "lang": "zh",
-    "level": "low",
-    "calming": false
    }
   ]
  },
@@ -2021,98 +2022,98 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 3532
+   "ms": 1404
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 448
+   "ms": 990
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 261
+   "ms": 673
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 719
+   "ms": 1699
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 887
+   "ms": 2148
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 1249
+   "ms": 943
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1598
+   "ms": 2223
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
    "ok": true,
-   "ms": 175
+   "ms": 648
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 341
+   "ms": 867
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 360
+   "ms": 838
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 376
+   "ms": 801
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 117
+   "ms": 585
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 116
+   "ms": 584
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 624
+   "ms": 1116
   }
  ]
 }
