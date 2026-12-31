@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T19:13:04.432Z",
- "nextScanAt": "2027-01-01T19:13:04.432Z",
+ "generatedAt": "2026-12-31T19:28:43.271Z",
+ "nextScanAt": "2027-01-01T19:28:43.271Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
@@ -561,7 +561,7 @@
    "yes": 0.0015,
    "change1d": null,
    "change1w": -0.001,
-   "volume": 51306651.470555,
+   "volume": 51329802.470555,
    "endDate": "2027-01-01T04:59:00.000Z",
    "daysLeft": 0,
    "p12": 0.0059865134949372845,
@@ -579,7 +579,7 @@
    "volume": 5491678.50591,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 365,
-   "p12": 0.10488943730327649,
+   "p12": 0.1048923868873336,
    "scored": true
   },
   {
@@ -609,7 +609,7 @@
    "volume": 879867.464703,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 181,
-   "p12": 0.16737988455257735,
+   "p12": 0.16738902287961022,
    "scored": true
   },
   {
@@ -639,7 +639,7 @@
    "volume": 177291.519668,
    "endDate": "2028-01-01T04:59:00.000Z",
    "daysLeft": 365,
-   "p12": 0.17482325557503497,
+   "p12": 0.1748279709588061,
    "scored": true
   },
   {
@@ -654,7 +654,7 @@
    "volume": 55134.243282,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 181,
-   "p12": 0.18199742187657098,
+   "p12": 0.1820072678645871,
    "scored": true
   }
  ],
@@ -721,7 +721,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2026-12-31T18:56:16.000Z",
+   "updated": "2026-12-31T19:11:16.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "departure": {
     "level": 0,
@@ -1495,7 +1495,7 @@
    {
     "title": "Exclusive | PLA activity around Taiwan dropped in 2026. Will this continue in the new year?",
     "source": "South China Morning Post",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPN2hRalZXcmZmS3A2MjFBZ2c3ZEV5SEQ0QVFFd1dVUHUxbUprM1JvTWsxcE1VaWdBYXViMmxtd2p6WmhxTTBNNkdnbEhpN2xMUzV6MjJIN1hkcXM1aS1zUVVVa0l2OGg4R2I2LUdlWTlfdVp1UkhtLXlRSExDT3lpdC1reG9kaU4ycGhvaVV5SG5NWW5zTUtKYmZaaTZIWnBDMkRmUnlYc2ZtMnRYRGNSVTRDeEtENlV2dmlXOU84YjVMQ0XSAcMBQVVfeXFMT2xTeE40M0hYRnMtMGhXRng5YnRTcGtETFJYZFBSXzdsbldCbkw0bDkwbld6dWl4dVdnRGNHeVBMTnR1Si1rUnJtV2YxOUJIcm5SZHlIZTZJbHRkSXhaSEJtV3NHV2JCeGtIQ3d1QVZmUnBFRVJNM054cmtVV29lc3BUZGxEcmVZdjEzUVhEY1VZUDhkY1lzQ3k4WG1aMy1GTnZJckRJdDFCcHNQSFZ4VHZaQzFQR0hRLWZaR0xTd2lpRmZZ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNWkZxWS1mQWlpaGZHYlJfNUp0ZDdXTWpleDVMdnFXN0FnN0Z3VEoxZFZ6U0NXMWJHT0pHX3JZM3l4SmRDakpmaHExRklxN2R1N3dQSHJUclBnQ2pEc2hJMFBtb3p4RXcyQV8wUlY0djY1S3ZyWUlKempYV3JjczlsdVI2SGV4QWQ5aEVXeUNPNU10eVJtT214czc3TmdtbjJKSDNkeC16emlia1N4dS04ZTdseVFlVFMtMzh2eHU5RU5MZ3ZydDcta04wakx5ZUZsbDgzTQ?oc=5",
     "publishedAt": "2026-12-31T12:08:23.000Z",
     "lang": "en",
     "level": "low",
@@ -1862,15 +1862,6 @@
     "calming": false
    },
    {
-    "title": "Trump’s remarks could open Taiwan to increased pressure from Beijing, analysts say",
-    "source": "Stars and Stripes",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVlNNZnRBd1F0eERjT1B2Sk04MEV1bFVpcmxBQ2o1UDRZQXFtZUt4STZmSmExbnRQdVZvX19GMmt4VXJCeDdGWFBEd3FNZ2dveTdaZzluaHdZQmFWeUYzWVA1MnF4NWEyN0xKY1hCTHBDWlBMUGdzNWwyaXRsTWVITUpiQlMxSEVtOS03QjVsUURHYmJaYVdHT29pbw?oc=5",
-    "publishedAt": "2026-12-31T01:24:43.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
     "title": "Taiwan Recovers Chinese Surveillance Drone on an Island in Taiwan Strait",
     "source": "The Maritime Executive",
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQXE1LXVfTmlWckRydE4tOVJaeUtlQW5pbWR3eUdHOF9KWW9uZ0ZhZDQxTmllWGg0N1RsM0NvREhlcU9MM1ViWlBZcTFJcVZiLW54aWpIUjVqT1RLU1pkaUcwZ3JLS0JhOUF6Z3dHc0huWkFkTzQ3VlV1a0taRU44bUFmQkQtT2RvVm9tbGl2eFpLa05tMHNhQjlHQ2hfblF6T0phQV95VDhjWGdzWm9XVQ?oc=5",
@@ -1997,6 +1988,15 @@
     "calming": false
    },
    {
+    "title": "Trump’s remarks could open Taiwan to increased pressure from Beijing, analysts say",
+    "source": "Stars and Stripes",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVlNNZnRBd1F0eERjT1B2Sk04MEV1bFVpcmxBQ2o1UDRZQXFtZUt4STZmSmExbnRQdVZvX19GMmt4VXJCeDdGWFBEd3FNZ2dveTdaZzluaHdZQmFWeUYzWVA1MnF4NWEyN0xKY1hCTHBDWlBMUGdzNWwyaXRsTWVITUpiQlMxSEVtOS03QjVsUURHYmJaYVdHT29pbw?oc=5",
+    "publishedAt": "2026-12-30T20:24:43.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
     "title": "Pentagon Warns China Could Be Ready to Fight and Win a Taiwan War by 2027",
     "source": "Hoodline",
     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeUZ5TWRWRE1DTlV3b1owSGItd2JCRU1mek84dUQyZjRLWmJHNS1FVFE5YllIS0dLT1JPYkk3QjZOV2ZNY19IVFQxYm1VMjZWS0ZseUFGS0VlX2M4UV9lWUJraERfc0s0X09Ha09qOVk5TGVlOUVaVWVxa1JBWG5udk8zSnhnelJYWEE3WHFWVTUyS3dCSW5oTjdfbFZ6bThDbXVrZTh3?oc=5",
@@ -2013,98 +2013,98 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 1540
+   "ms": 1803
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 562
+   "ms": 595
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 614
+   "ms": 444
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 649
+   "ms": 536
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 1300
+   "ms": 1270
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 1040
+   "ms": 1056
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1655
+   "ms": 1735
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
    "ok": true,
-   "ms": 392
+   "ms": 312
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 501
+   "ms": 467
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 538
+   "ms": 434
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 2556
+   "ms": 532
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 302
+   "ms": 216
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 297
+   "ms": 280
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 854
+   "ms": 924
   }
  ]
 }
