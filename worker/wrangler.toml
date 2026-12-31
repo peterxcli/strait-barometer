@@ -1,0 +1,19 @@
+# Relay for the "要求立即掃描" button. Deploy from this directory:
+#
+#   wrangler login
+#   wrangler deploy
+#   wrangler secret put GITHUB_TOKEN   # fine-grained token: this repository only, Actions: Read and write
+#
+# Then put the URL that `wrangler deploy` prints into the repository variable SCAN_REQUEST_URL.
+name = "strait-scan-request"
+main = "scan-request.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+REPO = "peterxcli/strait-barometer"
+WORKFLOW = "scan.yml"
+REF = "main"
+DATA_BRANCH = "data"
+# Comma-separated. Browsers on any other origin are refused.
+ALLOWED_ORIGIN = "https://strait.peterxcli.dev"

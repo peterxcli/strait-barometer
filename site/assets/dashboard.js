@@ -49,18 +49,30 @@ function hero(d) {
 
 // ---- scan workflow: is it enabled, and ask it for a scan ----------------------
 
-const RUN_EVENT = { schedule: '排程', push: '程式更新', workflow_dispatch: '手動', issues: '訪客要求' };
+const RUN_EVENT = { schedule: '排程', push: '程式更新', workflow_dispatch: '訪客要求或手動', issues: '訪客要求' };
 const WORKFLOW_STATE = { active: '已啟用', disabled_manually: '已被手動停用', disabled_inactivity: '儲存庫 60 天沒有活動，已被 GitHub 自動停用' };
 const ACTIONS_TTL = 60000;
 
+/** The relay that takes scan requests: https only, apart from a local one while developing. */
+const endpointOf = (value) => {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' || (u.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(u.hostname)) ? u.href : null;
+  } catch {
+    return null;
+  }
+};
+
 const actionsConfig = (d) => {
   const a = d.actions;
-  return a && /^[\w.-]+\/[\w.-]+$/.test(a.repo) && /^[\w.-]+$/.test(a.workflow) && /^[\w.-]+$/.test(a.requestTemplate) ? a : null;
+  if (!(a && /^[\w.-]+\/[\w.-]+$/.test(a.repo) && /^[\w.-]+$/.test(a.workflow) && /^[\w.-]+$/.test(a.requestTemplate))) return null;
+  return { ...a, requestEndpoint: endpointOf(a.requestEndpoint) };
 };
+const actionsKey = (a) => `actions:${a.repo}/${a.workflow}`;
 
 /** Workflow state and recent runs from GitHub's public API: no token, so 60 requests an hour per visitor. */
 async function loadActions(a) {
-  const key = `actions:${a.repo}/${a.workflow}`;
+  const key = actionsKey(a);
   try {
     const hit = JSON.parse(sessionStorage.getItem(key));
     if (hit && Date.now() - hit.t < ACTIONS_TTL) return hit.v;
@@ -99,30 +111,92 @@ function renderActions(box, d, a, info, failed) {
     rows.push(h('dd', {}, failed ? link(workflowUrl, '暫時查不到，到 GitHub 查看') : '查詢中…'));
   }
 
-  const waitMin = Math.ceil(a.requestCooldownMinutes - (Date.now() - Date.parse(d.generatedAt)) / 60000);
-  const request = info && info.state !== 'active'
-    ? h('p', { class: 'request-note' }, '工作流程停用期間不會掃描，也無法要求掃描，需由維護者到 GitHub 重新啟用。')
-    : waitMin > 0
-      ? h('p', { class: 'request-note' }, `剛掃描過，約 ${waitMin} 分鐘後可以再要求一次。`)
-      : [link(`${repoUrl}/issues/new?template=${a.requestTemplate}`, '要求立即掃描 ↗', { class: 'request-btn', onclick: pollAfterRequest }),
-        h('p', { class: 'request-note' }, '會開啟 GitHub 的 issue 表單（需登入 GitHub），送出後約 2 分鐘完成，本頁會自動換上新資料。')];
-
-  box.replaceChildren(h('dl', { class: 'cadence-times' }, rows), ...[request].flat());
+  const { nodes, waitMin } = requestControls(d, a, info);
+  box.replaceChildren(h('dl', { class: 'cadence-times' }, rows), ...nodes);
+  panel = { d, a, info, failed };
   clearTimeout(cooldownTimer);
   if (waitMin > 0) cooldownTimer = setTimeout(() => updateActions(d), waitMin * 60000 + 1000);
 }
 
+// What the relay answered to this visitor's last click: { kind, at, waitMinutes }.
+// kind is 'sending', 'queued', 'running', 'cooldown' or 'error'.
+let asked = null;
+const ASKED_MINUTES = { sending: 1, queued: 8, running: 3, cooldown: 15, error: 2 };
+
+function requestControls(d, a, info) {
+  const issueUrl = `https://github.com/${a.repo}/issues/new?template=${a.requestTemplate}`;
+  const note = (...kids) => h('p', { class: 'request-note', role: 'status' }, kids);
+  if (info && info.state !== 'active') return { nodes: [note('工作流程停用期間不會掃描，也無法要求掃描，需由維護者到 GitHub 重新啟用。')], waitMin: 0 };
+
+  // An answer stands until newer data arrives or it gets old.
+  const said = asked && Date.parse(d.generatedAt) < asked.at && Date.now() - asked.at < ASKED_MINUTES[asked.kind] * 60000 ? asked : null;
+  if (said?.kind === 'queued') return { nodes: [note('已送出要求，約 2 分鐘後完成，本頁會自動換上新資料。')], waitMin: 0 };
+  if (said?.kind === 'running') return { nodes: [note('已經有一輪掃描在進行，完成後本頁會自動換上新資料。')], waitMin: 0 };
+
+  const waitMin = Math.max(
+    Math.ceil(a.requestCooldownMinutes - (Date.now() - Date.parse(d.generatedAt)) / 60000),
+    said?.kind === 'cooldown' ? Math.ceil(said.waitMinutes - (Date.now() - said.at) / 60000) : 0);
+  if (waitMin > 0) return { nodes: [note(`剛掃描過，約 ${waitMin} 分鐘後可以再要求一次。`)], waitMin };
+
+  if (!a.requestEndpoint) {
+    return { waitMin: 0, nodes: [
+      link(issueUrl, '要求立即掃描 ↗', { class: 'request-btn', onclick: pollAfterRequest }),
+      note('會開啟 GitHub 的 issue 表單（需登入 GitHub），送出後約 2 分鐘完成，本頁會自動換上新資料。')] };
+  }
+  const sending = said?.kind === 'sending';
+  return { waitMin: 0, nodes: [
+    h('button', { class: 'request-btn', type: 'button', disabled: sending, onclick: () => requestScan(a) }, sending ? '送出中…' : '要求立即掃描'),
+    said?.kind === 'error'
+      ? note('這次沒有送出去，請稍後再試，或改用 ', link(issueUrl, 'GitHub 的 issue 表單'), '（需登入）。')
+      : note('不需要登入。送出後約 2 分鐘完成，本頁會自動換上新資料。')] };
+}
+
+/** Ask the relay for a scan. It answers queued, running (one is already under way) or cooldown. */
+async function requestScan(a) {
+  if (asked?.kind === 'sending' && Date.now() - asked.at < 20000) return;
+  asked = { kind: 'sending', at: Date.now() };
+  redrawActions();
+  let kind = 'error';
+  let waitMinutes = 0;
+  try {
+    const res = await fetch(a.requestEndpoint, { method: 'POST', signal: AbortSignal.timeout(20000) });
+    const body = await res.json();
+    if (['queued', 'running', 'cooldown'].includes(body?.status)) {
+      kind = body.status;
+      waitMinutes = Number(body.waitMinutes) || 0;
+    }
+  } catch (e) {
+    console.warn(e);
+  }
+  asked = { kind, at: Date.now(), waitMinutes };
+  redrawActions();
+  if (kind === 'error') return;
+  try {
+    sessionStorage.removeItem(actionsKey(a));
+  } catch { /* nothing cached then */ }
+  // A cooldown means a newer scan exists than the one on screen: fetch it now. Otherwise give the new run a moment to appear.
+  setTimeout(() => refresh().catch(() => {}), kind === 'cooldown' ? 0 : 6000);
+  if (kind !== 'cooldown') pollAfterRequest();
+}
+
+let panel = null;
 let cooldownTimer = null;
+function redrawActions() {
+  const box = $('#actions');
+  if (box && panel) renderActions(box, panel.d, panel.a, panel.info, panel.failed);
+}
+
 async function updateActions(d) {
   const box = $('#actions');
   const a = actionsConfig(d);
   if (!box || !a) return;
   if (!box.hasChildNodes()) renderActions(box, d, a, null, false);
   try {
-    renderActions(box, d, a, await loadActions(a), false);
+    const info = await loadActions(a);
+    renderActions($('#actions') ?? box, d, a, info, false);
   } catch (e) {
     console.warn(e);
-    renderActions(box, d, a, null, true);
+    renderActions($('#actions') ?? box, d, a, null, true);
   }
 }
 
@@ -133,7 +207,7 @@ function pollAfterRequest() {
   const until = Date.now() + 8 * 60000;
   fastPoll = setInterval(() => {
     if (Date.now() > until) clearInterval(fastPoll);
-    else refresh({ runs: false }).catch(() => {});
+    else refresh({ runs: false }).then(redrawActions, () => {});
   }, 30000);
 }
 

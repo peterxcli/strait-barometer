@@ -4,16 +4,23 @@ name: Scan and publish
 # interval picked by the previous scan has elapsed: the higher the index, the shorter that
 # interval (24 h / 6 h / 1 h / 15 min). Pushes and manual runs always scan.
 #
-# Anyone can also ask for a scan by opening an issue whose title starts with "[scan]" (the
-# "Request a scan" issue form does this). Such a request scans unless the last scan is only
-# minutes old, and the issue is answered and closed by the run. Nothing from the issue is
-# ever passed to a shell: the title is only compared in expressions.
+# Anyone can also ask for a scan. The button on the site calls a small relay (worker/), which
+# starts this workflow with `request: true`; no GitHub account is needed. Without the relay,
+# opening an issue whose title starts with "[scan]" does the same (the "Request a scan" issue
+# form), and the run answers and closes that issue. Either way the request scans unless the
+# last scan is only minutes old. Nothing from an issue is ever passed to a shell: the title is
+# only compared in expressions.
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      request:
+        description: 'Visitor request: skip the scan if the last one is only minutes old'
+        type: boolean
+        default: false
   issues:
     types: [opened]
 
@@ -41,15 +48,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          VISITOR: ${{ github.event_name == 'issues' || inputs.request == true || inputs.request == 'true' }}
         run: |
-          case "$EVENT" in
-            schedule) mode="" ;;
-            issues) mode="--request" ;;
-            *)
-              echo "scan: triggered by $EVENT"
-              echo "due=true" >> "$GITHUB_OUTPUT"
-              exit 0 ;;
-          esac
+          if [ "$EVENT" = "schedule" ]; then
+            mode=""
+          elif [ "$VISITOR" = "true" ]; then
+            mode="--request"
+          else
+            echo "scan: triggered by $EVENT"
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # No data branch yet means no previous scan; the gate treats empty input as "scan now".
           (gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/latest.json?ref=data" 2>/dev/null || true) \
             | node collector/gate.mjs $mode
@@ -84,6 +93,9 @@ jobs:
 
       - name: Collect
         id: collect
+        env:
+          # Where the site's "request a scan" button posts; empty until the relay is deployed.
+          SCAN_REQUEST_URL: ${{ vars.SCAN_REQUEST_URL }}
         run: |
           node collector/collect.mjs --out data
           node -e "const d = require('./data/latest.json'); const t = d.config.tiers.find((x) => x.id === d.index.tier); console.log('summary=' + d.index.value.toFixed(1) + '（' + t.label + '）')" >> "$GITHUB_OUTPUT"

@@ -3,3 +3,5 @@
 /site/data/
 /_site/
 .DS_Store
+/worker/.wrangler/
+/worker/node_modules/

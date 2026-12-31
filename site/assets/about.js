@@ -56,9 +56,11 @@ function render(d) {
       h('tbody', {}, c.tiers.map((t) => h('tr', {},
         h('td', {}, tierIcon(t.id), ' ', t.label, h('span', { style: 'color:var(--ink-2)' }, `　${t.en}`)), h('td', {}, `${t.min} – ${t.max}`), h('td', {}, fmt.interval(t.intervalMinutes))))))),
     h('p', {}, `目前指數 ${d.index.value.toFixed(1)}，${fmt.interval(d.intervalMinutes)}掃描一次。GitHub 的排程在尖峰時段可能延遲數分鐘到數十分鐘；若半數以上來源同時失敗，會在一小時內重試。`),
-    d.actions ? h('p', {}, '首頁的「掃描節奏」會直接向 GitHub 查詢這個工作流程是否仍然啟用，以及排程上次被喚醒的時間。任何人也可以按「要求立即掃描」：它會開啟 ',
-      link(`https://github.com/${d.actions.repo}/issues/new?template=${d.actions.requestTemplate}`, 'GitHub 的 issue 表單'),
-      `，送出後工作流程會重新掃描、回覆結果並關閉該 issue；距離上次掃描不到 ${d.actions.requestCooldownMinutes} 分鐘時則不會重複掃描。`) : null,
+    d.actions ? h('p', {}, '首頁的「掃描節奏」會直接向 GitHub 查詢這個工作流程是否仍然啟用，以及排程上次被喚醒的時間。任何人也可以按「要求立即掃描」',
+      d.actions.requestEndpoint
+        ? '，不需要登入：按鈕把要求送到一個只會做這件事的中繼端點，由它代為啟動工作流程。要求本身不帶任何內容，也不記錄是誰按的'
+        : ['：它會開啟 ', link(`https://github.com/${d.actions.repo}/issues/new?template=${d.actions.requestTemplate}`, 'GitHub 的 issue 表單'), '，送出後工作流程會重新掃描、回覆結果並關閉該 issue'],
+      `。距離上次掃描不到 ${d.actions.requestCooldownMinutes} 分鐘，或已經有一輪在進行時，不會重複掃描，所以這個按鈕最多只能讓掃描變得和最高級距一樣頻繁。`) : null,
 
     h('h2', {}, '資料來源'),
     h('ul', {}, d.sources.map((x) => h('li', {}, link(x.url, x.name)))),

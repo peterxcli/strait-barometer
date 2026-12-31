@@ -13,7 +13,7 @@ import { EVAC_URLS, EVAC_NEWS_DAYS, MISSIONS, NOTICE_KEEP_DAYS, NOTICE_TAGS, fet
 import { fetchText } from './lib/util.mjs';
 import { WIKI, SURGE_MIN_SCORE, fetchWikiExercises, buildTimeline, backfillStats } from './lib/exercises.mjs';
 import { recordUptime } from './lib/uptime.mjs';
-import { REQUEST_COOLDOWN_MIN } from './gate.mjs';
+import { REQUEST_COOLDOWN_MIN } from './lib/request.mjs';
 
 const HISTORY_MAX = 2000;
 const PLA_KEEP_DAYS = 120;
@@ -223,6 +223,8 @@ const actions = repo && {
   repo,
   workflow: /\/([\w.-]+\.ya?ml)@/.exec(process.env.GITHUB_WORKFLOW_REF ?? '')?.[1] ?? 'scan.yml',
   requestTemplate: 'scan-request.yml',
+  // The relay (worker/) that takes scan requests from visitors; without it the site falls back to the issue form.
+  requestEndpoint: /^https:\/\/[\w.-]+(?:\/[\w./-]*)?$/.test(process.env.SCAN_REQUEST_URL ?? '') ? process.env.SCAN_REQUEST_URL : null,
   requestCooldownMinutes: REQUEST_COOLDOWN_MIN,
 };
 

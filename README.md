@@ -20,6 +20,7 @@
 ```
 .github/workflows/scan.yml   每 15 分鐘喚醒 → gate 判斷是否到期 → 收集 → 發布
 collector/gate.mjs           讀上次掃描寫下的 nextScanAt，決定這次要不要跑
+worker/scan-request.mjs      讓訪客免登入要求掃描的中繼端點（Cloudflare Worker）
 collector/collect.mjs        抓資料、計分、寫出 latest.json / history.json / pla.json / exercises.json / uptime.json
 collector/lib/score.mjs      計分模型與級距（純函式，有測試）
 collector/markets.config.mjs  Polymarket 市場自動納入的字詞規則
@@ -32,11 +33,34 @@ site/                        靜態頁面，無建置步驟、無相依套件
 - GitHub 的 cron 不能動態改，所以排程固定每 15 分鐘觸發一次；`gate` 工作只花幾秒，沒到期就直接結束，到期才會執行後面的掃描與部署。
 - 每次掃描會依當下指數寫下 `nextScanAt`，下一輪的 `gate` 就照它判斷。
 - 首頁的「掃描節奏」會直接向 GitHub API 查詢這個工作流程是否仍然啟用、排程上次何時被喚醒。
-- 任何人都能要求立即掃描：開一張標題以 `[scan]` 開頭的 issue（首頁按鈕會開啟 `.github/ISSUE_TEMPLATE/scan-request.yml` 表單），工作流程就會掃描、回覆結果並關閉 issue；距離上次掃描不到 15 分鐘則不重複掃描。
+- 任何人都能要求立即掃描，不需要 GitHub 帳號：首頁按鈕把要求送到 `worker/` 的中繼端點，由它以 `request: true` 啟動工作流程；距離上次掃描不到 15 分鐘或已有一輪在進行時不重複掃描（設定方式見下方「免登入的掃描要求」）。
+- 沒有設定中繼端點時，按鈕改為開啟 `[scan]` issue 表單（`.github/ISSUE_TEMPLATE/scan-request.yml`），工作流程掃描後會回覆並關閉該 issue。
 - 產生的資料存在 `data` 分支，`main` 只放程式碼；部署時把 `site/` 與資料合併成 Pages 產物。
 - 某個來源失敗時，該分項沿用上次的分數並標示；半數以上來源失敗時，一小時內重試。
 
 計分公式、權重與限制都寫在網站的「方法」頁，數值來自 `collector/lib/score.mjs`。
+
+## 免登入的掃描要求
+
+GitHub 沒有不需憑證就能啟動工作流程的方法，所以由一個 Cloudflare Worker 代持憑證。它只接受不帶內容的 POST，只會啟動這一個工作流程，並且自己先檢查冷卻時間，工作流程的 `gate` 再檢查一次。
+
+1. 到 GitHub 建立 fine-grained personal access token：Repository access 只選這個儲存庫，權限只給 **Actions: Read and write**。
+2. 部署並放入憑證（免費方案即可）：
+
+   ```sh
+   cd worker
+   wrangler login
+   wrangler deploy                    # 會印出 https://strait-scan-request.<帳號>.workers.dev
+   wrangler secret put GITHUB_TOKEN   # 貼上第 1 步的 token
+   ```
+
+3. 把網址存成儲存庫變數，下一次掃描後首頁按鈕就會改用它：
+
+   ```sh
+   gh variable set SCAN_REQUEST_URL --body "https://strait-scan-request.<帳號>.workers.dev/"
+   ```
+
+分支出去自己架站時，記得改 `worker/wrangler.toml` 的 `REPO` 與 `ALLOWED_ORIGIN`。這個 token 外洩的最壞情況是有人能啟動、取消或停用這個儲存庫的工作流程，碰不到程式碼；到 GitHub 撤銷 token 即可讓端點失效。
 
 ## 本機執行
 
