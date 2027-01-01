@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T16:22:09.579Z",
- "nextScanAt": "2027-01-02T16:22:09.579Z",
+ "generatedAt": "2027-01-01T17:41:51.842Z",
+ "nextScanAt": "2027-01-02T17:41:51.842Z",
  "intervalMinutes": 1440,
  "degraded": false,
  "actions": {
@@ -12,13 +12,13 @@
   "requestCooldownMinutes": 15
  },
  "index": {
-  "value": 13.5,
-  "weighted": 11.5,
+  "value": 13.2,
+  "weighted": 11.2,
   "peak": 18,
   "peakComponent": "markets",
   "floored": false,
   "tier": "calm",
-  "delta24h": -6.1
+  "delta24h": -6.4
  },
  "config": {
   "weights": {
@@ -188,10 +188,10 @@
    "summary": "3 家媒體報導撤離演練或計畫"
   },
   "news": {
-   "score": 3.2,
+   "score": 0,
    "weight": 0.1,
    "stale": false,
-   "summary": "近 24 小時 66 則標題，3 則含高強度用語、1 則提及軍演"
+   "summary": "近 24 小時 64 則標題，2 則含高強度用語、0 則提及軍演"
   },
   "finance": {
    "score": 40,
@@ -561,10 +561,10 @@
    "yes": 0.085,
    "change1d": -0.02,
    "change1w": 0.01,
-   "volume": 5944777.591028,
+   "volume": 5945545.5519,
    "endDate": "2028-01-01T04:59:00.000Z",
-   "daysLeft": 365,
-   "p12": 0.08510577749723391,
+   "daysLeft": 364,
+   "p12": 0.08511813572079874,
    "scored": true
   },
   {
@@ -574,12 +574,12 @@
    "word": "invade",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
    "yes": 0.0515,
-   "change1d": -0.019,
+   "change1d": -0.0445,
    "change1w": 0.012,
-   "volume": 922378.922446,
+   "volume": 923711.638746,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 180,
-   "p12": 0.10140982719171043,
+   "p12": 0.1014393026989816,
    "scored": true
   },
   {
@@ -591,10 +591,10 @@
    "yes": 0.165,
    "change1d": -0.01,
    "change1w": 0.055,
-   "volume": 192384.531211,
+   "volume": 194765.452976,
    "endDate": "2028-01-01T04:59:00.000Z",
-   "daysLeft": 365,
-   "p12": 0.16519593845325742,
+   "daysLeft": 364,
+   "p12": 0.1652188288625105,
    "scored": true
   },
   {
@@ -606,10 +606,10 @@
    "yes": 0.08,
    "change1d": -0.015,
    "change1w": 0.035,
-   "volume": 63499.307326,
+   "volume": 63571.927326,
    "endDate": "2027-07-01T03:59:00.000Z",
    "daysLeft": 180,
-   "p12": 0.1551752206559448,
+   "p12": 0.15521892196572762,
    "scored": true
   }
  ],
@@ -676,7 +676,7 @@
    "maxLevel": 4,
    "severity": 0,
    "label": "未發布危險情報",
-   "updated": "2027-01-01T15:56:23.000Z",
+   "updated": "2027-01-01T17:21:17.000Z",
    "url": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
    "departure": {
     "level": 0,
@@ -1369,12 +1369,30 @@
  },
  "news": {
   "counts": {
-   "total": 66,
-   "high": 3,
-   "mid": 1,
+   "total": 64,
+   "high": 2,
+   "mid": 0,
    "calming": 6
   },
   "headlines": [
+   {
+    "title": "Xi calls for peaceful Taiwan ties in New Year address",
+    "source": "Goa Chronicle",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR1lya0xfYy0wbzBBQktES1JXbWFmUFFNV0k5NHdKQjJUbFl4clJScmRCdi1GYm9XOFpqWUtTTWpjUzE4RVpJelJiSDJwQS1PVF82UnRVWm0zaFlpVzhBel9IZENKRjUtZ3dFa2pZaFFTQnM5Q3FQTXN0SHpUakRQN19vNG9Ndw?oc=5",
+    "publishedAt": "2027-01-01T16:50:11.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "‘Maintain the peaceful status quo’: Taiwan's Lai calls for peace with China, says island must strengthen",
+    "source": "The Times of India",
+    "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOWmxqMV9KV0FWYm5kYWdSaGJTMkJmX1IzZVd0ZUU2QXcyU3U1ZHVMTGtyeWVMSEwxU0lOemRQdlVNOFFpdzN0V3NLRnNZOWVFWHp2dFZrRWVCWlZaWlFJYkIwVXVwR0k3d2ZFcTJOYXNfLVZIS2VoZnBzREJQT0ZWSFVvMHFrQjc5UkxqclI5ZWZiZHpyMmZqLWg3SkpYNUtUUUJ4SEVFOUIwbDlSMXJZNlhyZzduTkMzaVJFaVB0ZGJtVXhncm5QeXpHbjN5Q1lkYkdGcV9KWWdxZjA5RUxnOXFHWldacmhVSXJZa1NWX1drZ3BKQXFWUGVBRkxVYnVDaGM1aHkxZnZONUtubVE5MGY2MHhEZFJVTFHSAZ8CQVVfeXFMTmZ3OWljTTBMaTNqTnRhX3pWS3FvTFpZaGpCd2dtbEt5ZThiTEQ4aDVJZGo3RU1fTklqb1FmWWczeXhjbk9kYjNIOHVoeG9XWEpJNF84MGRlMGI3d1kzUjNpN1JlZDJ3RU5hNkdVSnNOMkhhNjJ4RlV5U0dSYVRuR1ZOUXJlTzBONkhWRjZtZjg0am9nQ0RwR3NvbE1OSHRucWJkMzdLa3pYQ3oxaEV1UEtqZjlUYnRZZEJqbmV3MFI1ZWc0VGtnQjFNbGd4dUQ3cDhEOVZOcnF2Y01SeHlkd3IybVFDWkJJamNscm1mTnFrdE1BNmpLY2lKTVZTNWx0NXlfaVVnSXZBSmpCTlkwdDBnYjl0YWlHX2xnenU2WjQ?oc=5",
+    "publishedAt": "2027-01-01T16:46:00.000Z",
+    "lang": "en",
+    "level": "none",
+    "calming": false
+   },
    {
     "title": "Taiwan freedom not provocation: Lai",
     "source": "Taipei Times",
@@ -1389,6 +1407,15 @@
     "source": "藍雀新傳媒",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9NOUtwYm1ReTh4bDV6V2hYQWtYVTlfSzBMb1Vtc2RacnBDNzQzVERpRHo3NE1hZ0ZNdlRnU3hqdGlKLW1GN3NZR1VNb1h5S0EtY0tIUjVB?oc=5",
     "publishedAt": "2027-01-01T15:36:23.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "歐盟重申反對任一方改變台海現狀稱中國海域活動危及航運安全- 國際",
+    "source": "中時新聞網",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1TQm1wRWRPXzgxLTBJNXVLaURBWkxXOUxBaGhjcGF0dm45UzNXbGdidVE4SzJCWHF3ODZoUzZXSV9iaERHOVE2TVBtbUhZOFRZaWdQbC1VZFFKc0JmYWp3dUxMLWlfOHY4bEkwTmt3?oc=5",
+    "publishedAt": "2027-01-01T14:56:01.000Z",
     "lang": "zh",
     "level": "none",
     "calming": false
@@ -1421,6 +1448,15 @@
     "calming": false
    },
    {
+    "title": "專家認川普在台灣議題上玩火：真正動搖台海嚇阻的，不是空襲古巴，而是白宮的退讓訊號| Newtalk",
+    "source": "LINE TODAY",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5fbDN4ZGlWSWxnNEhZdEo0OXZibmF6S01Ramc4YkxiUlgxdjVzZnFRa01wOFBLVTZKYVppM2RfcE96SUxEeE02Yll2Sk01U2JxajV2UkVfWWFmY09qSDA4cVd5anVXcWEweDRSLVlORXI?oc=5",
+    "publishedAt": "2027-01-01T13:27:49.000Z",
+    "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
     "title": "EU says China's activities near Taiwan risk regional stability, shipping safety",
     "source": "Anadolu Ajansı",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaGl0VkE0Z0ZWMHBZb2JqX0ZtMmxrN19McHJMS0tHQnZ2MWJoWEl6TDM3U29reUZLMEZJLVVtQ09zN1liak9rN2JPV3pBODdmTGdWUGI3MUdEREJ4djl3cVRQc3VvZlVKUkplR1Q4THkyaEFMNmJQM2xzLUF6aWQtZFhTRGVNc1JibGkwMEEwdl9OaGhzcU44WFpydEF1Y1gxWDVoY0ZFdF9PVG9iMzVmTlViSnl3a3FP?oc=5",
@@ -1430,11 +1466,11 @@
     "calming": false
    },
    {
-    "title": "專家認川普在台灣議題上玩火：真正動搖台海嚇阻的，不是空襲古巴，而是白宮的退讓訊號",
-    "source": "Newtalk新聞",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4zZEpyX1FUajlDSVpJWlNRYk9OcGlTbm9uNmlGRXA3bVgwdXVEdEhfOEpIdTVOeFlNYXNSR2JwV0xmejhZNTBRVERGODdjTWNWZ08wbElOVXVaXzg?oc=5",
-    "publishedAt": "2027-01-01T12:59:07.000Z",
-    "lang": "zh",
+    "title": "Taiwan vows to strengthen defences after Xi Jinping’s reunification call",
+    "source": "The News International",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOUluNERyY3hTSURPNDNSbWhjYVNpSWJaUmZKSF9KRU9zTTUtMTZYc2N6TDE1cTdHY1BjcWNGR0cwZ2NLY19xTlhhQXZmYjlLVklOd0w1aW9MT2RzZWtjM2NUaDhvX3R5ZXUtMWh3bkQxVHUzN2Z6VHBWUVI4aTRGSk4yai1lWWE5S01DLUtpSUdUSnFMZ2poaFZrb3U2V2JSLXdWSFhrQ1gxM2VfcTJudDZXQdIBrwFBVV95cUxPWVNQZnpxYlhMLTFSaEllWVBydUI2dmItNUJzOUtNN1FRSVNGNnQ4NGhlT0luNXhzYnhOMHBTOGJaRGp5ZHo2YXdRdDBfQlowWkU1ZUVsOWxLMHZrckkwc1BzU1VNYTJIMnJBMnZMOUJTM2tCZkp5NFFWMDNXZVdBRGJ4X1dTb1NkSXJIVUVRMjNrZ2toM3paVGhWd18yYlhPbzFheTRVakhvcUF1SU5z?oc=5",
+    "publishedAt": "2027-01-01T12:58:00.000Z",
+    "lang": "en",
     "level": "none",
     "calming": false
    },
@@ -1444,15 +1480,6 @@
     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE91R0l3amRac3RTTWhOb0cxR2dvbmduSGFSUUlsbTBTdWhwYldFS1d3ekx4YnZQY3VwTTFaVkhlYzZIQTUweUFZcXBUem5jVTVVaFlxcA?oc=5",
     "publishedAt": "2027-01-01T12:57:00.000Z",
     "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "歐盟：反對片面改變台海現狀大陸近期活動恐危及區域穩定| 國際焦點| 全球",
-    "source": "UDN",
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE03S1lCTTJmeXpGanFvVHoxRjkyTWlteWZXazRoa0VWS0lyQzM3RE4tSGdRdEQwdGVFUFJfNG5WTmVzRjg4eW5GYk5iNHBVOHd2?oc=5",
-    "publishedAt": "2027-01-01T12:51:01.000Z",
-    "lang": "zh",
     "level": "none",
     "calming": false
    },
@@ -1497,15 +1524,6 @@
     "source": "The Taiwan Times",
     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSmpVcVZITy1VTWpaU2c1NnFBdUxNR1NrTmdUMzBTMnFOckNpd0FOTjZJdk44Rk5DeVc1aU8xcy1uczZzNXNqb0hxZFdUSVBHYWtGT2x3N3d5aklsR3JlQ001eFJlQ19QTnVjWWpvNkk3REVfdzVrSWdKUXJoazk2TnI0emI4YVI1QjJVRXNRVkhWbW92cEhCZWVhNUFsbHJKaU9haQ?oc=5",
     "publishedAt": "2027-01-01T11:47:52.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
-    "title": "President Lai Inspects Defense Expo, Taiwan's Indigenous Submarine Enters Deep-Water Testing",
-    "source": "The Taiwan Times",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNejdFb25Jd1ZneE1NYVdseWNtZmVzYmYwNDJhSzBndTE5ZmFkeEF4dm1uUjdPelZxQmVQT3NhOXVIcDhWeE9rTFNYUW1SblRLN09TOUZSd1VCSjJfa2YtSkM0cEE4OE9DcWpFU21SVzhXX21obVd5cGlDZzEyd0RDZDdxRnM3SnBtbGQ2TFl2cnlVNl9nQlhpNThTSTZjMUVNSEJTdw?oc=5",
-    "publishedAt": "2027-01-01T11:47:51.000Z",
     "lang": "en",
     "level": "none",
     "calming": false
@@ -1556,15 +1574,6 @@
     "calming": false
    },
    {
-    "title": "How the US Porcupine Act will fast-track Taiwan arms sales and allied transfers",
-    "source": "South China Morning Post",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQNlo1WHltYnFjR05nYnRhMFgzVEFkUll3Skt3czJkSUc4Q2RVWlYzTnUzb2xGY3paM1RvTGljNjAzaUo0bUFPc0FpVHhuWkZmTXMtVjI0RkhxWEpMNDluc3ZsbUlHUGJiWXlTeGhmdDYzd0VqWlpKQnV6MmRUd0o4R3JTUnZKVFhRYUtscG1DWloxSkcxODM0MFpVWTFGZkJOdlZ2VW1WZm9aRXliS0FHMnM2bGFDVDB1Y3QyT1NTVmlEQWp4MjhBb3VFYWNXd9IBzgFBVV95cUxNOE94NllraVM4anp3QmhqbUl1YThpV0tUMVBtWV9CQjhWTkhkcTlfb3U3UnVFX29qZ1pKZXdjTFpPUDRLWlV0SVFKNVFFT2U3UVItVThfenNveDhaU093OEU1NVFzNU5ZTmJseEZVdG5VaFRfTm85QlVOUkFndk5aVTdpWnpXUVRTNTlYaExvVjN1cHhYRXloaC1iSWRNN214dmwzOXZDRFp1OENhR01maVZMSk0weExFenFNSXZoX3E0T08zSjVpZEFMc28tdw?oc=5",
-    "publishedAt": "2027-01-01T11:00:10.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
     "title": "EU opposes any unilateral change across Taiwan Strait, spokesperson says",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
@@ -1576,19 +1585,10 @@
    {
     "title": "EU warns China’s activities near Taiwan pose risks to regional stability and global shipping",
     "source": "Business Upturn",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUGdOSDZHNTNZWS14YlhXU1pnVE5vQVNuLW0zZzRZV2tyVTdpQ3FpZ1otV1VMS0lGQVRkbjVDZWJmWVRyWnlfR1R6YlJqVzB0Y0pDbjdwY1lUOTdKcF9vQmhhc2t1WDVtVVJJQkJSZ0VrbnV2TnFHajFJY2hqWmZjdVV0OW5OanByRWNEVkF1Y21Tc0lxb2ZfeFNoYi1oZS1aZ2tRV2VmY1FUUGpCSGxocUVqbkhrSXlNOHpWbVk3SXBjMDktM0dMRw?oc=5",
-    "publishedAt": "2027-01-01T10:57:12.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbDFLT2JhN2w0Yl9KMnl5T3lxN0dHQ2Rua0xpZkF0UTdlcktuQVNXUm8wcDVuRWp4LURWN0VuX2E5LXhORVhIMl9ERWZEN2dBZ0Z5TmhfbGhSNEh2UUFkUXRtSHVKMVhRdDAyOUluSTd0ekJrV3phWlhPNW1rOWpiTUZDVHI5Nnp2YVFJeklpY0cxSzNyd0xsbEdObXRBc25fcEluMUI3VG1ybnFMZ3dUdXZDQUw4azc0UlVrQkR1aXdKMmM?oc=5",
+    "publishedAt": "2027-01-01T10:56:53.000Z",
     "lang": "en",
     "level": "none",
-    "calming": false
-   },
-   {
-    "title": "五角大廈最新報告：中國演練三大犯台作戰 擾台軍機年增逾兩成",
-    "source": "蕃新聞",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9OZ2tuOURseUx1Q3BoVU1DMzB0OHd6bTNlLWh3ZkFpeDRNNmxNVl9faEpEVE1WdnEzbFVJOS02M0hOMzlUQlpVQzlQSUU5dnBFV2c?oc=5",
-    "publishedAt": "2027-01-01T10:48:49.000Z",
-    "lang": "zh",
-    "level": "high",
     "calming": false
    },
    {
@@ -1916,20 +1916,20 @@
     "calming": false
    },
    {
-    "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
-    "source": "Daily Sun",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSHRXWFhubklqMU44d3JxWWpUNFV3SThBYzBxejEyT3Y0YnQ2bDJpTEE2ejc3TktwSjhtNmFnb05OZjVvUjc1Yk9DdWtqSV9sRXhjVWVVclFRdHo3N2Q2cjN4UXlfUnBKalVILThVUXZ6cl9CTzhXUmxxTDh2QmoyaGtZM2xxZW44aW16MHNiQTdxdWkyYXVPQXMyTVhtZF9tQkhlRUdPV0VHZTMxMFJF?oc=5",
-    "publishedAt": "2026-12-31T23:48:50.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
-   },
-   {
     "title": "社論》打造民主與韌性 讓台灣就是台灣 | 自由電子報",
     "source": "LINE TODAY",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE15MHdRQUVLc244Q1R5RzB0eDE0SHBYaE9Xd1RvaENpbTZrcWFBM2ZuVDdiZ1pfa1RzdkoweG5MOXViSk9CWUIwYi1YeE53aDFidUdwc1FB?oc=5",
     "publishedAt": "2026-12-31T22:27:28.000Z",
     "lang": "zh",
+    "level": "none",
+    "calming": false
+   },
+   {
+    "title": "Xi calls for peaceful Taiwan ties, ‘reunification’",
+    "source": "www.daily-sun.com",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBCRmhSaXEtSF9LcXhnSWwzYV9TZjEzbHdtRlZNQWN4bVpuUDN1MDJKTXg4YVZ5LTNWNVhlZE0wMm42RWxySG0zSHQ2Zkt5MEVpQWRDd24tUQ?oc=5",
+    "publishedAt": "2026-12-31T21:54:28.000Z",
+    "lang": "en",
     "level": "none",
     "calming": false
    },
@@ -1950,24 +1950,6 @@
     "lang": "en",
     "level": "none",
     "calming": false
-   },
-   {
-    "title": "共軍2026無宣布對台大型軍演原因？ 中國國防部不正面回應",
-    "source": "放言Fount Media",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5fdUpoem9QeDNGdDhCMkR0VmNYOTNNQmhvN2VKSTlFNFpxVDgyaWY3d20wU3lSeGNtY2FmQUF4TXVreFVmZEQ4dl9FYUdhd21HMXc?oc=5",
-    "publishedAt": "2026-12-31T17:01:56.000Z",
-    "lang": "zh",
-    "level": "mid",
-    "calming": false
-   },
-   {
-    "title": "Pentagon: Beijing Sought to Unify Taiwan on Its ‘Preferred Timeline,’ Including by Force",
-    "source": "Vision Times",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTXZPN0JZZGcxOTUxZG5lZDhRVC1FYk9VSnF1U1dSTWE0OVhhREd6VVFPOGxxZGk5emc3UmNIWnQ5dlBVR01EdllIWXVwZU1tb25GYm5JQVkwSllKS1JvSW5RUXB2ZmcxVkN3X1VmYnNhbnFmM2NKUW14SXV5bGhSTWkzY0J5M0pKbnBLMkdIWHIyUFk3RmZWZXZVbEJPclQ1dWloUkw4eEdGRllhdzBBaFhJaktJQjFZVFpzV2JCaGl1UF9vNW9v?oc=5",
-    "publishedAt": "2026-12-31T16:40:27.000Z",
-    "lang": "en",
-    "level": "none",
-    "calming": false
    }
   ]
  },
@@ -1977,98 +1959,98 @@
    "name": "中華民國國防部 即時軍事動態",
    "url": "https://www.mnd.gov.tw/news/plaactlist",
    "ok": true,
-   "ms": 968
+   "ms": 869
   },
   {
    "id": "polymarket",
    "name": "Polymarket 預測市場",
    "url": "https://polymarket.com/search?_q=taiwan",
    "ok": true,
-   "ms": 633
+   "ms": 574
   },
   {
    "id": "advisory-us",
    "name": "美國國務院旅遊警示",
    "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
    "ok": true,
-   "ms": 289
+   "ms": 238
   },
   {
    "id": "advisory-uk",
    "name": "英國 FCDO 旅遊建議",
    "url": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
    "ok": true,
-   "ms": 1143
+   "ms": 352
   },
   {
    "id": "advisory-ca",
    "name": "加拿大旅遊建議",
    "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
    "ok": true,
-   "ms": 2106
+   "ms": 1820
   },
   {
    "id": "advisory-jp",
    "name": "日本外務省海外安全情報",
    "url": "https://www.ezairyu.mofa.go.jp/opendata/country/0886L.xml",
    "ok": true,
-   "ms": 727
+   "ms": 800
   },
   {
    "id": "advisory-de",
    "name": "德國外交部旅遊警告",
    "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
    "ok": true,
-   "ms": 1994
+   "ms": 1761
   },
   {
    "id": "mission-us",
    "name": "美國在台協會（AIT）公告",
    "url": "https://www.ait.org.tw/category/alert/",
    "ok": true,
-   "ms": 152
+   "ms": 119
   },
   {
    "id": "news-zh",
    "name": "Google 新聞（中文）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 463
+   "ms": 351
   },
   {
    "id": "news-en",
    "name": "Google News (English)",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 497
+   "ms": 357
   },
   {
    "id": "news-evac",
    "name": "Google 新聞（撤僑相關標題）",
    "url": "https://news.google.com/",
    "ok": true,
-   "ms": 368
+   "ms": 314
   },
   {
    "id": "taiex",
    "name": "台股加權指數（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/%5ETWII",
    "ok": true,
-   "ms": 189
+   "ms": 134
   },
   {
    "id": "usdtwd",
    "name": "美元兌新台幣（Yahoo Finance）",
    "url": "https://finance.yahoo.com/quote/TWD%3DX",
    "ok": true,
-   "ms": 188
+   "ms": 136
   },
   {
    "id": "wikipedia",
    "name": "中文維基百科 環台軍演條目",
    "url": "https://zh.wikipedia.org/w/index.php?search=incategory%3A%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9B%E4%BA%8B%E6%BC%94%E4%B9%A0%20incategory%3A%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&ns0=1",
    "ok": true,
-   "ms": 644
+   "ms": 580
   }
  ]
 }
